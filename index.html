@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1590,7 +1590,7 @@ $('#btnGuest').onclick=()=>doLogin(true);
 $('#inName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#inPin').focus()});
 $('#inPin').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin(false)});
 
-const TIPS=['Use members matching the song\'s attribute for higher scores.','Long notes: hold until the end for full combo.','Festival Scout has double the UR rate.','Complete Daily Missions every day to earn free Gems.','Read Story chapters to unlock rewards.','Keyboard: A S D F SPACE J K L ; (left to right).'];
+const TIPS=['Use members matching the song\'s attribute for higher scores.','Long notes: hold until the end for full combo.','Master Slide chains: tap the first circle and slide across the glowing trail!','Festival Scout has double the UR rate.','Complete Daily & Weekly Missions to earn free Gems.','Keyboard: A S D F SPACE J K L ; (left to right).'];
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.src=src})}
 function setLoad(p,txt){const v=Math.round(p*100);$('#ldBar').style.width=v+'%';$('#ldPct').textContent=v+'%';if(txt)$('#ldStep').textContent=txt}
 async function runLoading(){
@@ -1646,63 +1646,103 @@ const misWClaimable=()=>{misWSync();return MIS_W.some(m=>(DB.misW.p[m[4]]||0)>=m
 const freeScout=()=>DB.free!==today();
 const totalClears=()=>Object.values(DB.rec).reduce((a,r)=>a+(r.cc||0),0);
 function hasRankS(){return Object.values(DB.rec).some(r=>r.rank==='S')}
+function hasRankAorS(){return Object.values(DB.rec).some(r=>r.rank==='S'||r.rank==='A')}
 const STORY=[
- {id:1,t:'Chapter 1: First Stage',who:[0,2,1],bg:'linear-gradient(#ffd6a8,#ff9ac8)',cd:'Always open',cond:()=>true,lines:[
-  [-1,'Morning at Hoshizora Academy. The rehearsal hall is still empty, only soft footsteps echo.'],
-  [0,'One, two, three... oh no, wrong step again!'],
-  [2,'Aoi! You came this early? I thought I was the first.'],
-  [0,'Hina! I-I just wanted to practice a bit before the school festival.'],
-  [2,'The school festival, huh... What if we perform together? All three of us with Mika!'],
-  [1,'Did someone call my name? Don\'t cheat and start without me!'],
-  [0,'Mika... But I still can\'t dance well.'],
-  [1,'No one starts out perfect. What matters is that we start now.'],
-  [2,'Agreed! Our group name... Aurora Eight! How\'s that?'],
-  [-1,'That day, three girls promised to stand on the same stage. Their journey had just begun.']]},
- {id:2,t:'Chapter 2: The Lost Voice',who:[3,0,5],bg:'linear-gradient(#a8c8ff,#c8a8ff)',cd:'Read Chapter 1 & clear 1 Live',cond:()=>!!DB.story[1]&&totalClears()>=1,lines:[
-  [-1,'One week before the festival. Practice grows harder, but something feels off.'],
-  [3,'The high note in the chorus is too heavy for me... my voice cracked again.'],
-  [5,'Sora, you\'re pale. Rest for a moment, okay? I\'ll get you some water.'],
-  [3,'Thanks, Nene. I\'m afraid I\'ll let everyone down.'],
-  [0,'You\'re not letting anyone down, Sora. We\'ll find a way together.'],
-  [5,'How about we lower the song\'s key by one note? We can rearrange it.'],
-  [3,'Is that allowed? I thought songs couldn\'t be changed...'],
-  [0,'That song belongs to us. If we can sing it with a smile, that\'s the best.'],
-  [3,'Alright. I\'ll try again. This time, without fear.'],
-  [-1,'Sora\'s voice returned, clearer than ever before.']]},
- {id:3,t:'Chapter 3: Stars Above the Beach',who:[4,2,1,6],bg:'linear-gradient(#ffb36b,#6a5acd)',cd:'Read Chapter 2 & reach Lv. 3',cond:()=>!!DB.story[2]&&DB.plv>=3,lines:[
-  [-1,'Over the weekend, the idol club camped at the beach for outdoor training.'],
-  [2,'The sea is so beautiful! Let\'s practice here!'],
-  [4,'Hina, wait until the sand dries. Warm up first before running around.'],
-  [1,'Yuki is always so serious. But that\'s why we can perform so well.'],
-  [6,'Hey everyone! I brought fairy lights. Tonight we\'ll make a little stage!'],
-  [4,'Kaho... where did you get all this?'],
-  [6,'It\'s a secret. Anyway, tonight the sky belongs to us.'],
-  [2,'The stars look so close. It feels like there\'s an audience up there.'],
-  [1,'Then we should sing as best we can for them.'],
-  [-1,'They sang until late into the night, accompanied by softly clapping waves.']]},
- {id:4,t:'Chapter 4: Winter Festival',who:[0,2,3,1],bg:'linear-gradient(#bfe4ff,#7a6aff)',cd:'Read Chapter 3 & own 9+ members',cond:()=>!!DB.story[3]&&DB.own.length>=Math.min(10,MEM.length),lines:[
-  [-1,'The first snow fell. The great hall glowed with light, and Aurora Eight\'s name was on the board.'],
-  [0,'I\'m trembling... this is the biggest stage we\'ve ever stepped on.'],
-  [2,'Relax, Aoi. Remember when you missed a step on the first day?'],
-  [0,'Don\'t remind me! That was embarrassing!'],
-  [3,'But that\'s exactly where everything started, right?'],
-  [1,'We\'ve come a long way. Now it\'s time to enjoy it.'],
-  [4,'Everyone ready? Take your positions.'],
-  [0,'Hina, Mika, Sora, Yuki... thank you for being with me.'],
-  [2,'Those are words we should be saying too! Let\'s go!'],
-  [-1,'Lights came on, cheers echoed. The dream stage finally opened wide.']]},
- {id:5,t:'Chapter 5: New Sky',who:[2,0,4,6],bg:'linear-gradient(#ffe0a8,#ff8ad0 60%,#8a6aff)',cd:'Read Chapter 4 & earn Rank S',cond:()=>!!DB.story[4]&&hasRankS(),lines:[
-  [-1,'After the winter festival, Aurora Eight\'s name began to spread. Invitations poured in.'],
-  [2,'Aoi! Look at this! We\'re invited to the inter-school summer festival!'],
-  [0,'The inter-school festival... that\'s a much bigger stage, isn\'t it.'],
-  [4,'We need to prepare a new song. Something we\'ve never performed before.'],
-  [6,'I already have an idea! A song about the night sky and dreams.'],
-  [0,'A new sky... that sounds beautiful.'],
-  [2,'If we\'re together, any sky will feel close!'],
-  [4,'Alright. Starting tomorrow, intensive practice. We\'ll perform as best we can.'],
-  [6,'I\'ll prepare the new costumes!'],
-  [0,'Thank you, everyone. I\'ll practice even harder.'],
-  [-1,'They looked at the evening sky, imagining the new stage awaiting them. Aurora Eight\'s journey was still long.']]}
+ {id:1,t:'Chapter 1: Dream of Nine Stars',who:[0,4,1],bg:'linear-gradient(#ffd6a8,#ff9ac8)',cd:'Always open',cond:()=>true,lines:[
+  [-1,'Spring morning at Uranohoshi Girls\' High School in Uchiura. Sunlight sparkles across Suruga Bay.'],
+  [0,'I\'ve made up my mind! I\'m going to start a school idol club right here at Uranohoshi!'],
+  [4,'Full speed ahead as always, Chika-chan! Count me in if we get to wear awesome stage outfits.'],
+  [0,'Really, You-chan?! Wait—we also need someone who can write songs! Look, there\'s Riko-chan!'],
+  [1,'M-me? I just transferred from Otonokizaka in Akihabara... I haven\'t played piano on stage in a while.'],
+  [0,'That\'s okay! We\'re starting from zero together. Let\'s shine in our own way!'],
+  [4,'Aye-aye, Captain! Our first three members are ready for takeoff!'],
+  [1,'If you two are this serious... alright. Let\'s see what kind of melody we can create together.'],
+  [-1,'With bright sea breezes cheering them on, the first step of Aqours had officially begun.']]},
+ {id:2,t:'Chapter 2: The Locked Clubroom',who:[0,3,8,1],bg:'linear-gradient(#c6d8ff,#f7b7d2)',cd:'Read Chapter 1 & clear 1 Live',cond:()=>!!DB.story[1]&&totalClears()>=1,lines:[
+  [-1,'Full of excitement, Chika brings the club application form to the Student Council office.'],
+  [3,'Rejected. Five members are required to form an official club, and you have no concrete plan.'],
+  [0,'Ehh?! President Dia-san, please reconsider! We\'ll gather members right away!'],
+  [3,'Passion alone does not make a school idol. First, prove you understand the discipline it takes.'],
+  [8,'P-please wait, Onee-chan... Chika-san and the others worked really hard on that form...'],
+  [3,'Ruby! Do not speak out of turn during council business.'],
+  [1,'Dia-san is strict, yet she knows so much about school idols... Almost like she truly loves them.'],
+  [0,'Alright! We won\'t give up! Let\'s recruit more friends and show everyone what we can do!'],
+  [-1,'Though turned away once, Ruby\'s quiet smile gave Chika all the courage she needed.']]},
+ {id:3,t:'Chapter 3: Rooftop Practice',who:[0,1,4],bg:'linear-gradient(#ffe3a8,#8ac6ff)',cd:'Read Chapter 2 & reach Lv. 2',cond:()=>!!DB.story[2]&&DB.plv>=2,lines:[
+  [-1,'After school, the trio gathers on the rooftop overlooking fishing boats and orange groves.'],
+  [4,'One, two, spin! Whew, dancing to a full song takes way more stamina than swimming!'],
+  [1,'I drafted the chorus melody from the sound of the waves. Try humming along with this rhythm.'],
+  [0,'Ooh! It feels like jumping straight into a clear blue sky!'],
+  [1,'Still, our formation feels slightly off whenever we move to the outer edges.'],
+  [4,'Let\'s mark nine spots with chalk so we can practice smoothly switching left and right!'],
+  [0,'Yes! Once all nine spots are filled, our stage will feel unstoppable!'],
+  [-1,'Their voices carried cleanly across Uchiura Bay until the evening bell rang.']]},
+ {id:4,t:'Chapter 4: Little Demon on Stage',who:[5,6,8,0],bg:'linear-gradient(#9ea8ff,#d89eff)',cd:'Read Chapter 3 & clear 3 Lives',cond:()=>!!DB.story[3]&&totalClears()>=3,lines:[
+  [-1,'Word spreads quickly among the first-years, drawing three colorful personalities to the courtyard.'],
+  [5,'Kukuku... Behold! Fallen angel Yohane shall bless this fledgling unit with dark radiance!'],
+  [6,'Zura! Yoshiko-chan means she wants to join the school idol club too!'],
+  [5,'It\'s YOHANE, Zuramaru!'],
+  [8,'Pigii! I-I brought handmade ribbons for everyone! Please let me practice with you too!'],
+  [0,'Yoshiko-chan, Hanamaru-chan, Ruby-chan! Welcome aboard—our group just doubled in size!'],
+  [6,'I\'m not very confident at fast steps, zura... but reading music in the choir taught me rhythm!'],
+  [8,'Ganbaruby! If we hold hands and match the beat, we can do it together!'],
+  [-1,'Laughter echoed around the courtyard as the first-years added lively new sparks to the team.']]},
+ {id:5,t:'Chapter 5: Morning Swim at Uchiura',who:[2,7,0,4],bg:'linear-gradient(#7fe8d6,#5b9eff)',cd:'Read Chapter 4 & reach Lv. 3',cond:()=>!!DB.story[4]&&DB.plv>=3,lines:[
+  [-1,'At dawn by the pier, Kanan stretches beside the water before diving in, when a helicopter hums overhead.'],
+  [7,'Good morning, darling Kanan! Surprise—the new chairwoman of Uranohoshi has arrived!'],
+  [2,'Mari?! Don\'t land so close to the pier, you\'ll blow Chika\'s mikan crates into the sea!'],
+  [0,'Kanan-chan! Mari-san! Will you two join our idol club too?'],
+  [4,'With Kanan-chan leading core training, nobody will ever run out of breath mid-chorus!'],
+  [2,'If you\'re serious, keep up with my jog up to the shrine steps first. Ready?'],
+  [7,'It\'s joke—just kidding, it\'s for real! Come on, girls, let\'s make this shiny!'],
+  [-1,'With third-years watching their back, the team\'s rhythm grew steadier and stronger.']]},
+ {id:6,t:'Chapter 6: Sunset Melody',who:[1,3,7],bg:'linear-gradient(#ffb085,#9e6be8)',cd:'Read Chapter 5 & clear 5 Lives',cond:()=>!!DB.story[5]&&totalClears()>=5,lines:[
+  [-1,'Before their first seaside mini-live, Riko lingers alone by the music room piano at dusk.'],
+  [1,'What if my fingers freeze in front of the whole town just like at my old recital...?'],
+  [7,'Playing alone is scary, isn\'t it? Back then, the three of us learned that too.'],
+  [3,'Remember why you came to Uchiura, Sakurauchi-san. You are no longer standing on stage alone.'],
+  [1,'Dia-san... Mari-san... Even you two had moments of doubt?'],
+  [3,'Of course. That is why eight other voices now support every note you play.'],
+  [7,'Trust your friends, Riko! When the lights turn on, just listen to their footsteps beside you.'],
+  [1,'Thank you both... I\'m ready to finish the arrangement tonight!'],
+  [-1,'The final chord rang warmly through the hallway as twilight faded into indigo.']]},
+ {id:7,t:'Chapter 7: Rainy Day Choreography',who:[4,8,6,5],bg:'linear-gradient(#8fd3ff,#7a88e8)',cd:'Read Chapter 6 & clear 3 different songs',cond:()=>!!DB.story[6]&&Object.values(DB.rec).filter(r=>r.cc>0).length>=3,lines:[
+  [-1,'Heavy afternoon rain forces rehearsal into the gymnasium, raindrops drumming on the high windows.'],
+  [4,'Since we\'re indoors, let\'s test the new marine-blue ribbons and jacket silhouettes!'],
+  [8,'Wah! Look at the gold trim along the sleeves—it shimmers even under gym lights!'],
+  [5,'Hmph! A true fallen angel demands dramatic cape movement—and a slide across all nine positions!'],
+  [6,'Oho, sliding smoothly from left to right actually matches the chorus bridge really well, zura!'],
+  [4,'Wait, that\'s genius! Tap on the downbeat, then glide cleanly across the arc together!'],
+  [8,'Let\'s practice the slide timing slowly first so nobody bumps elbows!'],
+  [-1,'By the time the clouds cleared, a rainbow stretched across Uchiura outside the gym doors.']]},
+ {id:8,t:'Chapter 8: Festival of Lights',who:[0,2,3,7],bg:'linear-gradient(#ffd180,#ff6eb4)',cd:'Read Chapter 7 & reach Lv. 5',cond:()=>!!DB.story[7]&&DB.plv>=5,lines:[
+  [-1,'Lanterns glow along Numazu Harbor as all nine members gather backstage before the summer festival.'],
+  [3,'Nine matching costumes, nine tuned microphones, and zero regrets. Are we all ready?'],
+  [2,'Hard to believe the three of us are back on stage together—and with six amazing juniors too.'],
+  [7,'Everything we wished for two years ago is shining right in front of us! Let\'s go shiny!'],
+  [0,'Everyone put your hands in! From zero to one, and from Uchiura to the whole country!'],
+  [0,'One, two, three...'],
+  [-1,'"Aqours!! Sunshine!!" Their unified shout rang louder than the harbor fireworks.']]},
+ {id:9,t:'Chapter 9: Blue Sky Jumping Heart',who:[0,1,2,4,3],bg:'linear-gradient(#6ec8ff,#ff7ac6)',cd:'Read Chapter 8 & earn Rank A or S',cond:()=>!!DB.story[8]&&hasRankAorS(),lines:[
+  [-1,'The opening synth bursts across the seaside stage. Thousands of glowsticks sway like ocean waves.'],
+  [0,'Look at all those lights! Everyone is smiling right back at us!'],
+  [1,'Don\'t lose focus—here comes the fast chorus transition!'],
+  [4,'Got it! Left to right, smooth and sharp—feel the beat!'],
+  [2,'Keep breathing steady! Carry the energy all the way to the final jump!'],
+  [3,'Magnificent! Every single voice is perfectly in harmony!'],
+  [-1,'As the final pose landed, thunderous applause washed over the stage like a rising tide.']]},
+ {id:10,t:'Chapter 10: Beyond the Horizon',who:[0,1,2,3,4,5,6,7,8],bg:'linear-gradient(#ffe2a8,#ff7fb8 55%,#7c72ff)',cd:'Read Chapter 9 & earn Rank S',cond:()=>!!DB.story[9]&&hasRankS(),lines:[
+  [-1,'The morning after their triumphant live, all nine members meet on the sandy beach overlooking the bay.'],
+  [6,'Even the sea breeze feels gentler today, zura. Look how bright the horizon is!'],
+  [8,'Ruby wants to challenge even harder songs next—Master stages and beyond!'],
+  [5,'Hehehe, with my little demons cheering us on, no rhythm pattern can defeat Aqours!'],
+  [2,'We\'ve only just caught our first big wave. Wait until they see what\'s next.'],
+  [7,'Yes! A shiny new tour, new songs, and endless skies waiting ahead!'],
+  [3,'Then let us promise to give every single rehearsal and live performance our utmost best.'],
+  [1,'Each note we\'ve played brought us here—and now we\'re ready to write the next song.'],
+  [4,'Captain Chika, give the signal!'],
+  [0,'Let\'s keep running toward our brightest melody—together forever, Aqours!!'],
+  [-1,'Nine shadows stretched across the golden shoreline, chasing a dream that had only just begun.']]}
 ];
 const nextStory=()=>STORY.find(s=>!DB.story[s.id]);
 const storyNew=()=>STORY.some(s=>!DB.story[s.id]&&s.cond());
@@ -2282,7 +2322,7 @@ $('#svSkip').onclick=()=>{if(SV){SV.i=SV.s.lines.length;svNext()}};
 
 /* ================= select ================= */
 $('#btnBack').onclick=()=>go('home');
-$('#btnHelp').onclick=()=>showModal('How to Play','Notes fly from the center toward 9 circles. Tap a circle when its note arrives.<br>Long notes: <b>hold</b> until the end.<br>Keyboard: <b>A S D F SPACE J K L ;</b> (left to right).<br>Match the song attribute with your unit for higher scores. Skills activate automatically (SCORE UP).');
+$('#btnHelp').onclick=()=>showModal('How to Play','Notes fly from the center toward 9 circles. Tap a circle when its note arrives.<br>Long notes: <b>hold</b> until the end.<br>Master Slide notes: <b>tap the first note</b> and <b>slide</b> along the connected arrow trail!<br>Keyboard: <b>A S D F SPACE J K L ;</b> (left to right).<br>Match the song attribute with your unit for higher scores. Skills activate automatically (SCORE UP).');
 function buildTabs(){
   $('#tabs').innerHTML='';
   DIFFS.forEach((d,i)=>{const t=document.createElement('div');t.className='tab'+(i===curDiff?' sel':'');t.textContent=d;t.onclick=()=>{curDiff=i;renderAll()};$('#tabs').appendChild(t)});
@@ -2524,6 +2564,30 @@ function pickChartList(chartData, diffIdx) {
   return [];
 }
 
+function linkSlideChains(notes) {
+  const byGroup = new Map();
+  for (const n of notes) {
+    if (n.slide && n.slideGroup != null) {
+      if (!byGroup.has(n.slideGroup)) byGroup.set(n.slideGroup, []);
+      byGroup.get(n.slideGroup).push(n);
+    }
+  }
+  for (const grp of byGroup.values()) {
+    grp.sort((a, b) => (a.slideIdx ?? 0) - (b.slideIdx ?? 0) || a.t - b.t);
+    for (let i = 0; i < grp.length; i++) {
+      grp[i].slideIdx = i;
+      grp[i].prevLane = i > 0 ? grp[i - 1].lane : -1;
+      grp[i].nextLane = i + 1 < grp.length ? grp[i + 1].lane : -1;
+      if (grp[i].slideDir == null) {
+        if (grp[i].nextLane >= 0) grp[i].slideDir = Math.sign(grp[i].nextLane - grp[i].lane) || 1;
+        else if (grp[i].prevLane >= 0) grp[i].slideDir = Math.sign(grp[i].lane - grp[i].prevLane) || 1;
+        else grp[i].slideDir = 1;
+      }
+    }
+  }
+  return notes;
+}
+
 function parseJsonChart(chartData, diffIdx, song) {
   const list = pickChartList(chartData, diffIdx);
   if (!list.length) return [];
@@ -2539,16 +2603,24 @@ function parseJsonChart(chartData, diffIdx, song) {
     t = Math.max(0, t + offset);
     const laneRaw = item.lane ?? item.target ?? item.pos ?? item.position ?? 0;
     const lane = clamp(Number(laneRaw) || 0, 0, 8);
+    const isSlide = item.type === 'slide' || item.type === 'sweep' || Boolean(item.slide);
     const rawDur = item.duration ?? item.len ?? (item.endTime != null ? Number(item.endTime) - t : 0);
-    const isHold = item.type === 'hold' || item.type === 'double-hold' || item.type === 'slide' || Number(rawDur) > 0;
+    const isHold = !isSlide && (item.type === 'hold' || item.type === 'double-hold' || Number(rawDur) > 0);
     const len = isHold ? Math.max(0, Number(rawDur) || 0) : 0;
-    out.push({ t, lane, len, endT: t + len, state: 0 });
+    const slideGroup = isSlide ? (item.chainId ?? item.slideGroup ?? null) : null;
+    const slideIdx = isSlide ? Number(item.chainIndex ?? item.slideIdx ?? 0) : 0;
+    const slideDir = isSlide && item.dir != null ? Number(item.dir) : (isSlide && item.slideDir != null ? Number(item.slideDir) : null);
+    out.push({
+      t, lane, len, endT: +(t + len).toFixed(3), state: 0,
+      slide: isSlide, slideGroup, slideIdx, slideDir, prevLane: -1, nextLane: -1
+    });
     if (item.target2 != null) {
       const lane2 = clamp(Number(item.target2) || 0, 0, 8);
-      if (lane2 !== lane) out.push({ t, lane: lane2, len, endT: t + len, state: 0 });
+      if (lane2 !== lane) out.push({ t, lane: lane2, len, endT: +(t + len).toFixed(3), state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 });
     }
   }
-  return out.sort((a, b) => a.t - b.t || a.lane - b.lane);
+  out.sort((a, b) => a.t - b.t || a.lane - b.lane);
+  return linkSlideChains(out);
 }
 
 async function loadExternalChart(song, diffIdx) {
@@ -2585,6 +2657,222 @@ function getChartNotes(song, diffIdx) {
 }
 
 /* ================= chart (fallback generator) ================= */
+function refineNoteLanes(notes, d, seed) {
+  const R = rng32(seed);
+  notes.sort((a, b) => a.t - b.t || a.lane - b.lane);
+  const groups = [];
+  for (const n of notes) {
+    n.slide = false; n.slideGroup = null; n.slideIdx = 0; n.slideDir = null; n.prevLane = -1; n.nextLane = -1;
+    const lastG = groups[groups.length - 1];
+    if (lastG && Math.abs(lastG[0].t - n.t) <= 0.004) lastG.push(n);
+    else groups.push([n]);
+  }
+
+  // On Master (d === 3), detect smooth fast single-note runs to shape into SIF Slide chains
+  const slidePlan = new Map(); // groupIdx -> { gid, idx, len, dir }
+  if (d === 3) {
+    let gid = 1;
+    let i = 0;
+    while (i < groups.length) {
+      const g0 = groups[i];
+      if (g0.length === 1 && g0[0].len === 0) {
+        let j = i + 1;
+        while (
+          j < groups.length &&
+          groups[j].length === 1 &&
+          groups[j][0].len === 0 &&
+          (groups[j][0].t - groups[j - 1][0].t) >= 0.06 &&
+          (groups[j][0].t - groups[j - 1][0].t) <= 0.235 &&
+          (j - i + 1) < 5
+        ) {
+          j++;
+        }
+        const runLen = j - i;
+        if (runLen >= 3 && R() < 0.48) {
+          const curId = gid++;
+          for (let k = 0; k < runLen; k++) {
+            slidePlan.set(i + k, { gid: curId, idx: k, len: runLen });
+          }
+          i = j + 2; // leave breathing room after each slide chain
+          continue;
+        }
+      }
+      i++;
+    }
+  }
+
+  const minSameGap = [0.34, 0.29, 0.24, 0.21][d];
+  const holdUntil = Array(9).fill(-9);
+  const lastUsed = Array(9).fill(-9);
+  const pairChoices = [[2,6],[1,7],[3,5],[0,8],[2,7],[1,6],[3,6],[2,5],[1,8],[0,7]];
+  let lastLeft = 2, lastRight = 6, lastLane = 4, lastT = -9, sidePref = 1;
+  let activeSlide = null;
+
+  const isFree = (l, t, gap = minSameGap) => t >= holdUntil[l] - 0.001 && (t - lastUsed[l]) >= gap;
+  const pickSideLane = (side, t, dt, preferDifferent = true) => {
+    const candidates = side < 0 ? [3,2,1,0] : [5,6,7,8];
+    const anchor = side < 0 ? lastLeft : lastRight;
+    const scored = [];
+    for (const l of candidates) {
+      if (!isFree(l, t)) continue;
+      const dist = Math.abs(l - anchor);
+      let s = dist * (dt < 0.3 ? 2.4 : 1.3);
+      if (preferDifferent && l === anchor && dt < 0.42) s += 1.8;
+      if (l === 0 || l === 8) s += 0.9; // slightly favor inner comfortable circles over extreme top edges
+      s += R() * 0.45;
+      scored.push([s, l]);
+    }
+    if (scored.length) {
+      scored.sort((a, b) => a[0] - b[0]);
+      return scored[0][1];
+    }
+    // fallback: any non-hold-blocked lane
+    let best = -1, bestGap = -1;
+    for (let l = 0; l < 9; l++) {
+      if (t >= holdUntil[l] - 0.001) {
+        const g = t - lastUsed[l];
+        if (g > bestGap) { bestGap = g; best = l; }
+      }
+    }
+    return best >= 0 ? best : clamp(anchor, 0, 8);
+  };
+
+  for (let gi = 0; gi < groups.length; gi++) {
+    const grp = groups[gi];
+    const t = grp[0].t;
+    const dt = t - lastT;
+    const sp = slidePlan.get(gi);
+
+    if (grp.length === 1) {
+      const n = grp[0];
+      if (sp) {
+        if (sp.idx === 0) {
+          // Pick a clean starting lane and direction where all sp.len lanes are free of active holds
+          const opts = [];
+          for (let startL = 0; startL < 9; startL++) {
+            for (const dir of [-1, 1]) {
+              const endL = startL + dir * (sp.len - 1);
+              if (endL < 0 || endL > 8) continue;
+              let ok = true;
+              for (let k = 0; k < sp.len; k++) {
+                const lt = groups[gi + k][0].t;
+                const ll = startL + dir * k;
+                if (lt < holdUntil[ll] - 0.001) { ok = false; break; }
+              }
+              if (!ok) continue;
+              if (!isFree(startL, t, 0.14)) continue;
+              const jumpCost = Math.abs(startL - lastLane) * 0.4 + (startL === lastLane ? 1.5 : 0);
+              const centerBias = (startL >= 1 && startL <= 7 && endL >= 1 && endL <= 7) ? -0.4 : 0;
+              opts.push([jumpCost + centerBias + R() * 0.8, startL, dir]);
+            }
+          }
+          if (opts.length) {
+            opts.sort((a, b) => a[0] - b[0]);
+            activeSlide = { gid: sp.gid, startL: opts[0][1], dir: opts[0][2] };
+          } else {
+            activeSlide = null;
+          }
+        }
+        if (activeSlide && activeSlide.gid === sp.gid) {
+          const lane = activeSlide.startL + activeSlide.dir * sp.idx;
+          n.lane = lane;
+          n.slide = true;
+          n.slideGroup = sp.gid;
+          n.slideIdx = sp.idx;
+          n.slideDir = activeSlide.dir;
+          lastUsed[lane] = t;
+          lastLane = lane;
+          if (lane < 4) lastLeft = lane;
+          else if (lane > 4) lastRight = lane;
+          sidePref = lane <= 4 ? 1 : -1;
+          lastT = t;
+          continue;
+        }
+      }
+
+      // Regular comfortable single-note placement
+      let lane;
+      if (n.len > 0) {
+        // Holds feel cleanest in inner lanes 1..3 or 5..7, alternating sides
+        sidePref = (lastLane <= 4) ? 1 : -1;
+        lane = pickSideLane(sidePref, t, dt, true);
+        if (lane === 0 && isFree(1, t)) lane = 1;
+        if (lane === 8 && isFree(7, t)) lane = 7;
+      } else if (dt < 0.25) {
+        // Fast sequential taps: alternate hands smoothly OR take 1-lane step along same hand
+        if (R() < 0.72 || lastLane === 4) {
+          sidePref = lastLane < 4 ? 1 : lastLane > 4 ? -1 : -sidePref;
+          lane = pickSideLane(sidePref, t, dt, true);
+        } else {
+          const stepDir = (lastLane <= 1) ? 1 : (lastLane >= 7) ? -1 : (lastLane < 4 ? (lastLane === 3 ? -1 : 1) : (lastLane === 5 ? 1 : -1));
+          const stepCand = lastLane + stepDir;
+          if (stepCand >= 0 && stepCand <= 8 && isFree(stepCand, t)) lane = stepCand;
+          else { sidePref = lastLane < 4 ? 1 : -1; lane = pickSideLane(sidePref, t, dt, true); }
+        }
+      } else if (dt < 0.55) {
+        if (R() < 0.14 && isFree(4, t) && lastLane !== 4) {
+          lane = 4;
+        } else {
+          sidePref = lastLane < 4 ? 1 : lastLane > 4 ? -1 : -sidePref;
+          lane = pickSideLane(sidePref, t, dt, true);
+        }
+      } else {
+        // Relaxed tempo: gentle musical phrasing across inner & outer arc
+        if (R() < 0.16 && isFree(4, t)) lane = 4;
+        else {
+          sidePref = (R() < 0.55) ? (lastLane <= 4 ? 1 : -1) : -sidePref;
+          lane = pickSideLane(sidePref, t, dt, true);
+        }
+      }
+
+      n.lane = lane;
+      lastUsed[lane] = t;
+      if (n.len > 0) holdUntil[lane] = n.endT + 0.16;
+      lastLane = lane;
+      if (lane < 4) lastLeft = lane;
+      else if (lane > 4) lastRight = lane;
+      lastT = t;
+    } else {
+      // Simultaneous chord/pair (or more): place cleanly on opposite hands
+      const usedNow = new Set();
+      let pickedPair = null;
+      const startOff = (R() * 4) | 0;
+      for (let pass = 0; pass < 2 && !pickedPair; pass++) {
+        const gapCheck = pass === 0 ? minSameGap : 0.08;
+        for (let idx = 0; idx < pairChoices.length; idx++) {
+          const [lL, lR] = pairChoices[(idx + startOff) % pairChoices.length];
+          if (isFree(lL, t, gapCheck) && isFree(lR, t, gapCheck)) {
+            pickedPair = [lL, lR];
+            break;
+          }
+        }
+      }
+      if (!pickedPair) pickedPair = [2, 6];
+      grp.forEach((n, idx) => {
+        let l = idx < 2 ? pickedPair[idx] : -1;
+        if (l < 0 || usedNow.has(l)) {
+          for (let c = 0; c < 9; c++) {
+            const cc = (c + idx * 3) % 9;
+            if (!usedNow.has(cc) && t >= holdUntil[cc] - 0.001) { l = cc; break; }
+          }
+          if (l < 0) l = idx % 9;
+        }
+        usedNow.add(l);
+        n.lane = l;
+        lastUsed[l] = t;
+        if (n.len > 0) holdUntil[l] = n.endT + 0.16;
+      });
+      lastLeft = pickedPair[0];
+      lastRight = pickedPair[1];
+      lastLane = pickedPair[1];
+      lastT = t;
+    }
+  }
+
+  notes.sort((a, b) => a.t - b.t || a.lane - b.lane);
+  return linkSlideChains(notes);
+}
+
 function genChart(song,d){
   const R=rng32(song.seed*131+d*17+5),bpm=song.bpm||140,beat=60/bpm;
   const dur=getSongDuration(song);
@@ -2679,8 +2967,7 @@ function genChart(song,d){
     notes.push({t:finT,lane:2,len:0,endT:finT,state:0});
     if(d>=1)notes.push({t:finT,lane:6,len:0,endT:finT,state:0});
   }
-  notes.sort((a,b)=>a.t-b.t||a.lane-b.lane);
-  return notes;
+  return refineNoteLanes(notes, d, song.seed*131+d*17+99);
 }
 
 /* ================= live engine ================= */
@@ -2750,7 +3037,7 @@ async function startLive(){
      score:0,combo:0,maxCombo:0,hpMax:st.hp+2,hp:st.hp+2,cnt:[0,0,0,0,0],
      down:Array(9).fill(0),press:Array(9).fill(-9),fx:[],jtxt:null,jt:-9,
      order:order.slice(),state:'play',now:-3,skillMul:1,skillUntil:-1,banner:-9,bannerIdx:0,bannerSide:1,
-     nextSkill:MEM.map((m,i)=>6+i*1.3+Math.random()*4),R:rng32(song.seed+diff),pointers:new Map(),flashSk:Array(9).fill(-9),
+     nextSkill:MEM.map((m,i)=>6+i*1.3+Math.random()*4),R:rng32(song.seed+diff),pointers:new Map(),slideActive:new Set(),flashSk:Array(9).fill(-9),
      endT:Math.max(audioDur,chartDur,lastNoteEnd+1.5)};
   $('#ovPause').classList.remove('on');
   showScreen('#scrLive');
@@ -2783,9 +3070,11 @@ function applyJudge(j,lane){
   if(j<4)hitSound(j);
   if(G.hp<=0)finish(false);
 }
-function hitNote(n,dt){
-  const j=judgeIdx(Math.abs(dt));
+function hitNote(n,dt,isSlideStep){
+  const effDt=isSlideStep?Math.abs(dt)*0.55:Math.abs(dt);
+  const j=judgeIdx(effDt);
   applyJudge(j,n.lane);
+  if(n.slide&&n.slideGroup!=null&&j<4)G.slideActive.add(n.slideGroup);
   if(n.len>0&&j<3)n.state=1;else n.state=2;
 }
 function press(lane){
@@ -2797,7 +3086,18 @@ function press(lane){
     if(n.lane!==lane||n.state!==0)continue;
     const d=Math.abs(n.t-now);if(d<=0.25&&d<bd){bd=d;best=n}
   }
-  if(best)hitNote(best,now-best.t);else hitSound(3);
+  if(best)hitNote(best,now-best.t,best.slide&&best.slideIdx>0);else hitSound(3);
+}
+function slideHit(lane){
+  if(!G||G.state!=='play'||G.auto)return;
+  const now=gt();
+  let best=null,bd=9;
+  for(const n of G.notes){
+    if(n.t-now>0.26)break;
+    if(n.lane!==lane||n.state!==0||!n.slide||n.slideIdx<=0)continue;
+    const d=Math.abs(n.t-now);if(d<=0.25&&d<bd){bd=d;best=n}
+  }
+  if(best)hitNote(best,now-best.t,true);
 }
 function release(lane){
   if(!G)return;G.down[lane]=Math.max(0,G.down[lane]-1);
@@ -2827,7 +3127,10 @@ function update(){
   }
   for(const n of G.notes){
     if(n.state===0){
-      if(G.auto&&now>=n.t){G.press[n.lane]=ac.currentTime;hitNote(n,0);if(G.state!=='play')return}
+      if(G.auto&&now>=n.t){G.press[n.lane]=ac.currentTime;hitNote(n,0,n.slide&&n.slideIdx>0);if(G.state!=='play')return}
+      else if(n.slide&&n.slideIdx>0&&G.down[n.lane]>0&&now>=n.t-0.045&&now<=n.t+0.25&&(G.slideActive.has(n.slideGroup)||G.pointers.size>0)){
+        G.press[n.lane]=ac.currentTime;hitNote(n,0,true);if(G.state!=='play')return;
+      }
       else if(now>n.t+0.25){n.state=2;applyJudge(4,-1);if(G.state!=='play')return}
     }else if(n.state===1){
       if(now>=n.endT+(G.auto?0:0.04)&&(G.auto||G.down[n.lane]>0)){n.state=2;G.fx.push({lane:n.lane,t:ac.currentTime,j:0});hitSound(1)}
@@ -2912,13 +3215,51 @@ function finish(clear){
 
 /* ---------- input ---------- */
 function toStage(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width-OX,(e.clientY-r.top)*cv.height/r.height]}
-function laneAt(x,y){let b=-1,bd=1e9;TARGETS.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=i}});return bd<122?b:-1}
+function laneAt(x,y,rad=128){let b=-1,bd=1e9;TARGETS.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=i}});return bd<rad?b:-1}
+function lanesAlongSeg(x0,y0,x1,y1){
+  const dx=x1-x0,dy=y1-y0,len2=dx*dx+dy*dy,hits=[];
+  TARGETS.forEach((p,i)=>{
+    const u=len2>1?clamp(((p[0]-x0)*dx+(p[1]-y0)*dy)/len2,0,1):1;
+    const d=Math.hypot(p[0]-(x0+dx*u),p[1]-(y0+dy*u));
+    if(d<96)hits.push([u,i]);
+  });
+  hits.sort((a,b)=>a[0]-b[0]);
+  const res=hits.map(h=>h[1]);
+  const endL=laneAt(x1,y1,128);
+  if(endL>=0&&!res.includes(endL))res.push(endL);
+  return res;
+}
 cv.addEventListener('pointerdown',e=>{
   if(!G)return;e.preventDefault();
-  const[x,y]=toStage(e),l=laneAt(x,y);
-  if(l>=0){G.pointers.set(e.pointerId,l);try{cv.setPointerCapture(e.pointerId)}catch(_){}press(l)}
+  const[x,y]=toStage(e),l=laneAt(x,y,128);
+  if(l>=0||y>80){
+    G.pointers.set(e.pointerId,{lane:l,x,y});
+    try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(l>=0)press(l);
+  }
 });
-function pUp(e){if(!G)return;const l=G.pointers.get(e.pointerId);if(l!==undefined){G.pointers.delete(e.pointerId);release(l)}}
+cv.addEventListener('pointermove',e=>{
+  if(!G||G.state!=='play'||G.auto)return;
+  const pt=G.pointers.get(e.pointerId);
+  if(!pt)return;
+  const[nx,ny]=toStage(e);
+  const crossed=lanesAlongSeg(pt.x,pt.y,nx,ny);
+  for(const nl of crossed){
+    if(nl!==pt.lane){
+      if(pt.lane>=0)release(pt.lane);
+      pt.lane=nl;
+      G.down[nl]++;
+      G.press[nl]=ac.currentTime;
+      slideHit(nl);
+    }
+  }
+  if(crossed.length===0&&pt.lane>=0){
+    const[tx,ty]=TARGETS[pt.lane];
+    if(Math.hypot(tx-nx,ty-ny)>142){release(pt.lane);pt.lane=-1}
+  }
+  pt.x=nx;pt.y=ny;
+});
+function pUp(e){if(!G)return;const pt=G.pointers.get(e.pointerId);if(pt){G.pointers.delete(e.pointerId);if(pt.lane>=0)release(pt.lane)}}
 cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);
 addEventListener('keydown',e=>{
   if(e.repeat)return;
@@ -2942,7 +3283,7 @@ function resume(){
     else{
       document.getElementById('pauseCountdown').style.display='none';
       document.getElementById('ovPause').classList.remove('on');
-      G.down.fill(0);
+      G.down.fill(0);G.pointers.clear();
       ac.resume().then(()=>{
         if(G!==g0||G.state!=='pause')return;
         G.t0=ac.currentTime-G.now;
@@ -3078,13 +3419,40 @@ function drawTargets(){
 }
 function pos(lane,p){const T=TARGETS[lane];return[SPAWN[0]+(T[0]-SPAWN[0])*p,SPAWN[1]+(T[1]-SPAWN[1])*p]}
 const RING_TINT={smile:'#ff4aa2',pure:'#3cc45a',cool:'#45b6ff'};
-function drawNoteCircle(x,y,r,songAttr,isHold,isActiveHold,alpha,rot){
+function drawSlideArrow(x,y,r,ang,isHead){
+  cx.save();
+  cx.translate(x,y);
+  cx.rotate(ang);
+  cx.strokeStyle='#fff';
+  cx.lineCap='round';
+  cx.lineJoin='round';
+  cx.lineWidth=Math.max(2.6,r*0.13);
+  const s=r*0.38;
+  if(isHead){
+    cx.beginPath();
+    cx.moveTo(-s*0.55,-s*0.72);cx.lineTo(s*0.35,0);cx.lineTo(-s*0.55,s*0.72);
+    cx.stroke();
+    cx.fillStyle='#ffe875';
+    cx.beginPath();cx.arc(s*0.72,0,Math.max(2.2,r*0.09),0,7);cx.fill();
+  }else{
+    cx.beginPath();
+    cx.moveTo(-s*0.78,-s*0.66);cx.lineTo(-s*0.04,0);cx.lineTo(-s*0.78,s*0.66);
+    cx.moveTo(s*0.04,-s*0.66);cx.lineTo(s*0.78,0);cx.lineTo(s*0.04,s*0.66);
+    cx.stroke();
+  }
+  cx.restore();
+}
+function drawNoteCircle(x,y,r,songAttr,isHold,isActiveHold,alpha,rot,slideInfo){
   const col=RING_TINT[songAttr]||'#3cc45a';
   const ringImg=GAMEPLAY_RINGS[songAttr];
   cx.save();
   cx.globalAlpha=alpha;
   const g=cx.createRadialGradient(x,y,r*.08,x,y,r*.94);
-  if(isHold){
+  if(slideInfo){
+    g.addColorStop(0,slideInfo.isHead?'rgba(255,255,235,0.92)':'rgba(220,252,255,0.88)');
+    g.addColorStop(0.55,slideInfo.isHead?hexA(col,0.56):'rgba(72,216,255,0.52)');
+    g.addColorStop(1,hexA(col,0.18));
+  }else if(isHold){
     g.addColorStop(0,isActiveHold?'rgba(255,255,225,0.92)':'rgba(255,250,210,0.78)');
     g.addColorStop(0.55,hexA(col,isActiveHold?0.58:0.42));
     g.addColorStop(1,hexA(col,0.16));
@@ -3100,27 +3468,73 @@ function drawNoteCircle(x,y,r,songAttr,isHold,isActiveHold,alpha,rot){
     cx.save();
     cx.translate(x,y);
     cx.rotate(rot);
-    cx.shadowColor=isHold?'#ffe57f':col;
-    cx.shadowBlur=isActiveHold?18:10;
+    cx.shadowColor=slideInfo?'#6eeeff':(isHold?'#ffe57f':col);
+    cx.shadowBlur=slideInfo?16:(isActiveHold?18:10);
     cx.drawImage(ringImg,-sz/2,-sz/2,sz,sz);
     cx.restore();
   }else{
     cx.strokeStyle='#fff';cx.lineWidth=Math.max(2.5,r*.12);
     cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();
   }
-  if(isHold){
+  if(slideInfo){
+    cx.strokeStyle=slideInfo.isHead?'rgba(255,236,140,0.95)':'rgba(130,242,255,0.95)';
+    cx.lineWidth=Math.max(2.2,r*.09);
+    cx.beginPath();cx.arc(x,y,r*.72,0,7);cx.stroke();
+  }else if(isHold){
     cx.strokeStyle='rgba(255,244,170,0.88)';
     cx.lineWidth=Math.max(1.8,r*.075);
     cx.beginPath();cx.arc(x,y,r*.66,0,7);cx.stroke();
   }
   cx.shadowColor='rgba(0,0,0,0.45)';cx.shadowBlur=4;
-  drawNoteGlyph(x,y,Math.max(9,r*.54),'#fff');
+  if(slideInfo)drawSlideArrow(x,y,r,slideInfo.ang,slideInfo.isHead);
+  else drawNoteGlyph(x,y,Math.max(9,r*.54),'#fff');
   cx.restore();
 }
 function drawNotes(now){
   const A=G.approach;
   const songAttr=(G.song&&G.song.attr)||'pure';
   const beamCol=RING_TINT[songAttr]||'#3cc45a';
+
+  // First pass: draw glowing connecting trails between sequential Master slide notes
+  const slideGroups=new Map();
+  for(const n of G.notes){
+    if(!n.slide||n.slideGroup==null)continue;
+    const p=(now-(n.t-A))/A;
+    if(p<0)continue;
+    if(p>1.35&&n.state===2)continue;
+    if(!slideGroups.has(n.slideGroup))slideGroups.set(n.slideGroup,[]);
+    slideGroups.get(n.slideGroup).push(n);
+  }
+  for(const grp of slideGroups.values()){
+    grp.sort((a,b)=>a.slideIdx-b.slideIdx);
+    for(let i=0;i<grp.length-1;i++){
+      const a=grp[i],b=grp[i+1];
+      if(b.state!==0)continue;
+      const pa=(now-(a.t-A))/A,pb=(now-(b.t-A))/A;
+      if(pb<0||pb>1.25)continue;
+      const ppa=a.state===2?1:clamp(pa,0,1.08);
+      const ppb=clamp(pb,0,1.08);
+      const[ax,ay]=pos(a.lane,ppa);
+      const[bx,by]=pos(b.lane,ppb);
+      const ra=10+42*clamp(ppa,0,1),rb=10+42*clamp(ppb,0,1);
+      const alpha=pb>1?clamp(1-(pb-1)/.25,0,1):1;
+      cx.save();
+      cx.globalAlpha=alpha*0.85;
+      const tr=cx.createLinearGradient(ax,ay,bx,by);
+      tr.addColorStop(0,'rgba(110,240,255,0.58)');
+      tr.addColorStop(0.5,'rgba(255,244,175,0.68)');
+      tr.addColorStop(1,hexA(beamCol,0.56));
+      cx.strokeStyle=tr;
+      cx.lineCap='round';
+      cx.lineWidth=Math.max(10,(ra+rb)*0.55);
+      cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(bx,by);cx.stroke();
+      cx.strokeStyle='rgba(255,255,255,0.75)';
+      cx.lineWidth=3;
+      cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(bx,by);cx.stroke();
+      cx.restore();
+    }
+  }
+
   for(const n of G.notes){
     if(n.state===2)continue;
     const p=(now-(n.t-A))/A;
@@ -3131,6 +3545,18 @@ function drawNotes(now){
     const[bx,by]=pos(n.lane,Math.min(pp,1.15));
     const rFront=10+42*clamp(pp,0,1);
     const rot=now*1.35+n.lane*0.5;
+    let slideInfo=null;
+    if(n.slide){
+      let ang=n.slideDir<0?Math.PI:0;
+      if(n.nextLane>=0){
+        const T0=TARGETS[n.lane],T1=TARGETS[n.nextLane];
+        ang=Math.atan2(T1[1]-T0[1],T1[0]-T0[0]);
+      }else if(n.prevLane>=0){
+        const T0=TARGETS[n.prevLane],T1=TARGETS[n.lane];
+        ang=Math.atan2(T1[1]-T0[1],T1[0]-T0[0]);
+      }
+      slideInfo={isHead:n.slideIdx===0,ang};
+    }
     if(n.len){
       const pe=clamp((now-(n.endT-A))/A,0,1);
       const[ax,ay]=pos(n.lane,pe);
@@ -3161,10 +3587,10 @@ function drawNotes(now){
         cx.stroke();
         cx.restore();
       }
-      drawNoteCircle(ax,ay,rBack,songAttr,true,n.state===1,alpha,rot);
-      drawNoteCircle(bx,by,rFront,songAttr,true,n.state===1,alpha,rot);
+      drawNoteCircle(ax,ay,rBack,songAttr,true,n.state===1,alpha,rot,null);
+      drawNoteCircle(bx,by,rFront,songAttr,true,n.state===1,alpha,rot,null);
     }else{
-      drawNoteCircle(bx,by,rFront,songAttr,false,false,alpha,rot);
+      drawNoteCircle(bx,by,rFront,songAttr,false,false,alpha,rot,slideInfo);
     }
   }
 }
