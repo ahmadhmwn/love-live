@@ -1,0 +1,71 @@
+[
+{
+    "id": "aozora-jumping-heart",
+    "title": "Aozora Jumping Heart",
+    "artist": "Aqours",
+        "type": "smile",
+    "icon": "assets/type/Smile.png",
+    "duration": 90,
+    "file": "assets/songs/Aozora_Jumping_Heart.m4a",
+    "cover": "assets/album/jumpingheart.png",
+    "album": "Aozora Jumping Heart",
+    "bpm": 128,
+    "charts": {
+      "expert": "assets/songs/charts/aozora-jumping-heart-expert.json",
+      "master": "assets/songs/charts/aozora-jumping-heart-master.json"
+    },
+    "difficulties": {
+      "easy": { "notes": 60, "speed": 1.0 },
+      "normal": { "notes": 90, "speed": 1.3 },
+      "hard": { "notes": 130, "speed": 1.6 },
+      "expert": { "notes": 180, "speed": 2.0 },
+      "master": { "notes": 230, "speed": 2.5 }
+        }
+  },
+  {
+    "id": "mirai-no-bokura",
+    "title": "Mirai no Bokura wa Shitteru yo",
+    "artist": "Aqours",
+    "type": "pure",
+    "icon": "assets/type/Pure.png",
+    "duration": 90,
+    "file": "assets/songs/Mirai_no_bokura_wa_shitteruyo.m4a",
+    "cover": "assets/album/mirainobokura.jpg",
+    "album": "Mirai no Bokura",
+    "bpm": 150,
+    "charts": {
+      "expert": "assets/songs/charts/mirai-no-bokura-expert.json",
+      "master": "assets/songs/charts/mirai-no-bokura-master.json"
+    },
+    "difficulties": {
+      "easy": { "notes": 60, "speed": 1.0 },
+      "normal": { "notes": 90, "speed": 1.3 },
+      "hard": { "notes": 130, "speed": 1.6 },
+      "expert": { "notes": 180, "speed": 2.0 },
+      "master": { "notes": 230, "speed": 2.5 }
+    }
+  },
+  {
+    "id": "koi-ni-naritai-aquarium",
+    "title": "Koi ni Naritai AQUARIUM",
+    "artist": "Aqours",
+    "type": "cool",
+    "icon": "assets/type/Cool.png",
+    "duration": 90,
+    "file": "assets/songs/Koi_ni_Naritai_AQUARIUM.m4a",
+    "cover": "assets/album/aquarium.png",
+    "album": "Aquarium",
+    "bpm": 140,
+    "charts": {
+      "expert": "assets/songs/charts/koi-ni-naritai-aquarium-expert.json",
+      "master": "assets/songs/charts/koi-ni-naritai-aquarium-master.json"
+    },
+    "difficulties": {
+      "easy": { "notes": 60, "speed": 1.0 },
+      "normal": { "notes": 90, "speed": 1.3 },
+      "hard": { "notes": 130, "speed": 1.6 },
+      "expert": { "notes": 180, "speed": 2.0 },
+      "master": { "notes": 230, "speed": 2.5 }
+    }
+  }
+]

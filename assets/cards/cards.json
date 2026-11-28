@@ -1,0 +1,27 @@
+{
+  "pure": {
+    "R": [
+      { "name": "Chika", "file": "786Chika.png", "color": "#ff8c1a", "lv": 1 },
+      { "name": "Riko", "file": "787Riko.png", "color": "#ff9fc8", "lv": 1 },
+      { "name": "Kanan", "file": "788Kanan.png", "color": "#2fd1a8", "lv": 1 },
+      { "name": "Dia", "file": "789Dia.png", "color": "#e60044", "lv": 1 },
+      { "name": "You", "file": "790You.png", "color": "#3fa9f5", "lv": 40 },
+      { "name": "Yoshiko", "file": "791Yoshiko.png", "color": "#c9ccd6", "lv": 1 },
+      { "name": "Hanamaru", "file": "792Hanamaru.png", "color": "#ffd400", "lv": 1 },
+      { "name": "Mari", "file": "793Mari.png", "color": "#b36bd6", "lv": 1 },
+      { "name": "Ruby", "file": "794Ruby.png", "color": "#ff5fa8", "lv": 1 }
+    ],
+    "SR": [],
+    "UR": []
+  },
+  "smile": {
+    "R": [],
+    "SR": [],
+    "UR": []
+  },
+  "cool": {
+    "R": [],
+    "SR": [],
+    "UR": []
+  }
+}

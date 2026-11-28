@@ -1,0 +1,32 @@
+{
+  "notes": [
+    { "time": 4, "type": "tap", "target": 4 },
+    { "time": 6, "type": "tap", "target": 2 },
+    { "time": 8, "type": "tap", "target": 6 },
+    { "time": 11, "type": "tap", "target": 0 },
+    { "time": 13, "type": "hold", "target": 4, "duration": 1.5 },
+    { "time": 16, "type": "tap", "target": 8 },
+    { "time": 18, "type": "tap", "target": 1 },
+    { "time": 21, "type": "tap", "target": 3 },
+    { "time": 24, "type": "hold", "target": 7, "duration": 2 },
+    { "time": 28, "type": "tap", "target": 5 },
+    { "time": 31, "type": "tap", "target": 4 },
+    { "time": 34, "type": "tap", "target": 6 },
+    { "time": 37, "type": "hold", "target": 2, "duration": 1.5 },
+    { "time": 41, "type": "tap", "target": 0 },
+    { "time": 44, "type": "tap", "target": 8 },
+    { "time": 47, "type": "tap", "target": 3 },
+    { "time": 50, "type": "hold", "target": 1, "duration": 1.8 },
+    { "time": 54, "type": "tap", "target": 5 },
+    { "time": 57, "type": "tap", "target": 7 },
+    { "time": 60, "type": "tap", "target": 4 },
+    { "time": 63, "type": "tap", "target": 2 },
+    { "time": 66, "type": "hold", "target": 6, "duration": 2 },
+    { "time": 70, "type": "tap", "target": 0 },
+    { "time": 73, "type": "tap", "target": 8 },
+    { "time": 76, "type": "tap", "target": 1 },
+    { "time": 79, "type": "tap", "target": 3 },
+    { "time": 82, "type": "hold", "target": 4, "duration": 1.5 },
+    { "time": 86, "type": "tap", "target": 4 }
+  ]
+}
