@@ -3021,6 +3021,7 @@ function drawText(now){
   }
   if(G.auto){cx.font='700 18px sans-serif';cx.fillStyle='rgba(255,255,255,.7)';cx.textAlign='left';cx.fillText('PRACTICE (AUTO)',28,92)}
 }
+
 function drawSkillCutin(){
   const nowA=ac.currentTime,el=nowA-G.banner,dur=1.7;
   if(el<0||el>dur)return;
@@ -3030,39 +3031,43 @@ function drawSkillCutin(){
     :((m.img&&m.img.complete&&m.img.naturalWidth>0)?m.img:null);
   if(!img)return;
   const side=G.bannerSide||-1;
-  const inP=clamp(el/0.22,0,1),outP=clamp((dur-el)/0.32,0,1);
+  const inP=clamp(el/0.25,0,1),outP=clamp((dur-el)/0.32,0,1);
   const ease=1-Math.pow(1-inP,3);
-  const alpha=Math.min(inP,outP)*0.84;
-  const slide=(1-ease)*160*side;
+  const alpha=Math.min(inP,outP)*0.9;
+  /* masuk dari tepi kiri/kanan (slide jauh), berhenti di posisi lebih ke tengah */
+  const slide=(1-ease)*460*side;
   const col=m.col||'#ff7cc0';
   const iw=img.naturalWidth,ih=img.naturalHeight;
-  const dh=640,dw=Math.round(dh*(iw/ih));
-  const cxPos=side<0?195:W-195;
-  const dx=cxPos-dw/2+slide,dy=H-dh+34;
+  const dh=780,dw=Math.round(dh*(iw/ih));          /* sebelumnya 640 */
+  const cxPos=side<0?320:W-320;                      /* sebelumnya 195 / W-195 */
+  const dx=cxPos-dw/2+slide,dy=H-dh+40;
   cx.save();
   cx.globalAlpha=alpha;
-  const glow=cx.createRadialGradient(cxPos+slide,420,20,cxPos+slide,420,300);
+  const glow=cx.createRadialGradient(cxPos+slide,420,20,cxPos+slide,420,380);
   glow.addColorStop(0,hexA(col,0.58));
   glow.addColorStop(0.6,hexA(col,0.2));
   glow.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=glow;
-  cx.fillRect(side<0?-OX:W-520,80,520+OX,H-80);
-  cx.shadowColor=col;cx.shadowBlur=24;
+  cx.fillRect(side<0?-OX:W-700,60,700+OX,H-60);
+  cx.shadowColor=col;cx.shadowBlur=30;
   cx.drawImage(img,dx,dy,dw,dh);
   cx.shadowBlur=0;
-  const bx=side<0?28+slide:W-298+slide,by=108;
-  const bg=cx.createLinearGradient(bx,0,bx+270,0);
-  bg.addColorStop(0,side<0?hexA(col,0.88):'rgba(20,14,48,0)');
-  bg.addColorStop(0.5,hexA(col,0.88));
-  bg.addColorStop(1,side<0?'rgba(20,14,48,0)':hexA(col,0.88));
+  /* banner nama skill, ikut membesar dan bergeser ke tengah */
+  const bw=340,bh=52;
+  const bx=(side<0?150:W-150-bw)+slide,by=112;
+  const bg=cx.createLinearGradient(bx,0,bx+bw,0);
+  bg.addColorStop(0,side<0?hexA(col,0.92):'rgba(20,14,48,0)');
+  bg.addColorStop(0.5,hexA(col,0.92));
+  bg.addColorStop(1,side<0?'rgba(20,14,48,0)':hexA(col,0.92));
   cx.fillStyle=bg;
-  rr(bx,by,270,42,10);cx.fill();
-  cx.fillStyle='#fff';cx.font='italic 800 19px sans-serif';
+  rr(bx,by,bw,bh,12);cx.fill();
+  cx.fillStyle='#fff';cx.font='italic 800 24px sans-serif';
   cx.textAlign=side<0?'left':'right';cx.textBaseline='middle';
-  cx.fillText(`${m.n.toUpperCase()} - SKILL!`,side<0?bx+34:bx+254,by+21);
-  star(side<0?bx+18:bx+24,by+21,9,'#ffe97a');
+  cx.fillText(`${m.n.toUpperCase()} - SKILL!`,side<0?bx+44:bx+bw-44,by+bh/2);
+  star(side<0?bx+22:bx+bw-22,by+bh/2,11,'#ffe97a');
   cx.restore();
 }
+
 function loop(){
   raf=requestAnimationFrame(loop);
   if(!G)return;
