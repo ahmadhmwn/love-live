@@ -1071,11 +1071,13 @@ const SONGS=[
     artist:'Aqours',
     cat:'Other',
     attr:'smile',
-    bpm:128,
+    bpm:180,
     key:3,
     seed:15,
     lv:[5,8,11,13],
-    dur:93, // 1 menit 33 detik (disesuaikan otomatis jika durasi file audio berbeda)
+    dur:94,
+    startSec:3.75,
+    endSec:91.2,
     cover:'assets/album/jumpingheart.png',
     file:'assets/songs/Aozora_Jumping_Heart.m4a',
     chart:'aozora.json'
@@ -1090,10 +1092,11 @@ const SONGS=[
     key:0,
     seed:27,
     lv:[5,8,11,13],
-    dur:123, // 2 menit 3 detik
+    dur:124,
+    startSec:2.2,
+    endSec:119.0,
     cover:'assets/album/aquarium.png',
     file:'assets/songs/Koi_ni_Naritai_AQUARIUM.m4a'
-    // Tambahkan chart: 'aquarium.json' jika file chart sudah ada di assets/songs/charts/
   },
   {
     id:13,
@@ -1101,14 +1104,159 @@ const SONGS=[
     artist:'Aqours',
     cat:'Other',
     attr:'pure',
-    bpm:150,
+    bpm:181,
     key:7,
     seed:39,
     lv:[5,8,11,13],
-    dur:93, // 1 menit 33 detik
+    dur:94,
+    startSec:3.3,
+    endSec:89.8,
     cover:'assets/album/mirainobokura.jpg',
     file:'assets/songs/Mirai_no_bokura_wa_shitteruyo.m4a'
-    // Tambahkan chart: 'mirai.json' jika file chart sudah ada di assets/songs/charts/
+  },
+  {
+    id:14,
+    title:'Kimi no Kokoro wa Kagayaiteru kai?',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'smile',
+    bpm:182,
+    key:2,
+    seed:45,
+    lv:[4,7,10,12],
+    dur:121,
+    startSec:4.4,
+    endSec:115.5,
+    cover:'assets/album/Kimi_no_Kokoro_wa_Kagayaiteru_kai.avif',
+    file:'assets/songs/Kimino_kokoro_kagayaiteru_kai_.m4a'
+  },
+  {
+    id:15,
+    title:'Mattete Ai no Uta',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'pure',
+    bpm:146,
+    key:5,
+    seed:53,
+    lv:[4,7,9,12],
+    dur:126,
+    startSec:3.7,
+    endSec:120.8,
+    cover:'assets/album/mattete_ai_no_uta.avif',
+    file:'assets/songs/Mattete_ai_no_uta.m4a'
+  },
+  {
+    id:16,
+    title:'HAPPY PARTY TRAIN',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'pure',
+    bpm:170,
+    key:4,
+    seed:61,
+    lv:[5,8,10,13],
+    dur:114,
+    startSec:2.2,
+    endSec:110.2,
+    cover:'assets/album/HAPPY_PARTY_TRAIN.avif',
+    file:'assets/songs/Happy_party_train.m4a'
+  },
+  {
+    id:17,
+    title:'Yuuki wa doko ni? Kimi no Mune ni!',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'smile',
+    bpm:167,
+    key:9,
+    seed:73,
+    lv:[5,8,10,12],
+    dur:104,
+    startSec:2.5,
+    endSec:98.0,
+    cover:'assets/album/Yuuki_wa_doko_ni_Kimi_no_Mune_ni.avif',
+    file:'assets/songs/Yuuki_wa_dokoni__kimi_wa_mune_ni.m4a'
+  },
+  {
+    id:18,
+    title:'MIRACLE WAVE',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'smile',
+    bpm:183,
+    key:6,
+    seed:81,
+    lv:[6,9,11,13],
+    dur:103,
+    startSec:2.3,
+    endSec:99.8,
+    cover:'assets/album/miracle_wave.avif',
+    file:'assets/songs/Miracle_wave.m4a'
+  },
+  {
+    id:19,
+    title:'WATER BLUE NEW WORLD',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'cool',
+    bpm:175,
+    key:1,
+    seed:95,
+    lv:[6,9,11,13],
+    dur:110,
+    startSec:2.1,
+    endSec:105.5,
+    cover:'assets/album/WATER_BLUE_NEW_WORLD.avif',
+    file:'assets/songs/Water_blue_new_world.m4a'
+  },
+  {
+    id:20,
+    title:'Kimi no Hitomi o Meguru Bouken',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'cool',
+    bpm:151,
+    key:8,
+    seed:103,
+    lv:[5,8,10,13],
+    dur:116,
+    startSec:3.8,
+    endSec:111.0,
+    cover:'assets/album/kimino_hitomi_bouken.avif',
+    file:'assets/songs/Kimino_hitomi_bouken.m4a'
+  },
+  {
+    id:21,
+    title:'Brightest Melody',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'smile',
+    bpm:185,
+    key:11,
+    seed:115,
+    lv:[5,8,11,13],
+    dur:115,
+    startSec:3.7,
+    endSec:110.0,
+    cover:'assets/album/Brightest_melody.avif',
+    file:'assets/songs/Brightest_melody.m4a'
+  },
+  {
+    id:22,
+    title:'Mitaiken HORIZON',
+    artist:'Aqours',
+    cat:'Other',
+    attr:'pure',
+    bpm:178,
+    key:10,
+    seed:127,
+    lv:[5,8,11,13],
+    dur:116,
+    startSec:2.7,
+    endSec:112.0,
+    cover:'assets/album/Mitaken_Horizon.avif',
+    file:'assets/songs/Mitaiken_horizon.m4a'
   }
 ];
 function getSongDuration(s){return(s&&(s.audioDur||s.dur))||93}
@@ -1474,7 +1622,7 @@ function dailyBonus(){
 
 /* ================= event / missions / story data ================= */
 const EV_REW=[[800,{g:50},'50 Gems'],[2000,{d:20000},'20,000 G'],[4000,{g:100},'100 Gems'],[7000,{d:50000},'50,000 G'],[12000,{g:250},'250 Gems']];
-const EV_SONGS=[11,12,13];
+const EV_SONGS=[11,12,13,16,19,21];
 const MIS=[['play','Complete 3 Lives',3,{g:30}],['rank','Reach Rank A or better (1x)',1,{g:50}],['combo','Reach Max Combo 50',50,{g:40}],['scout','Perform 1 Scout',1,{g:20}]];
 const MIS_W=[
   ['play','Complete 10 Lives (weekly)',10,{g:120},'play'],
@@ -2438,41 +2586,98 @@ function getChartNotes(song, diffIdx) {
 
 /* ================= chart (fallback generator) ================= */
 function genChart(song,d){
-  const R=rng32(song.seed*131+d*17+5),beat=60/song.bpm;
-  const bpmScale=song.bpm/120;
-  const maxNoteEnd=Math.max(8,getSongDuration(song)-4);
-  const startBeat=8,endBeat=Math.min((song.bars-2)*4,maxNoteEnd/beat),step=[1,.5,.5,.25][d]*bpmScale;
-  const holdP=[.14,.13,.1,.08][d],pairP=[0,.06,.16,.24][d];
-  const noteMul=[0.85,1.0,1.15,1.3][d];
-  const notes=[],free=Array(9).fill(-9);let last=4,lastHoldT=-999;
-  const MIN_HOLD_GAP=0.6;
-  const okLane=(l,t)=>free[l]<=t-0.14;
-  for(let b=startBeat;b<endBeat-0.001;b+=step){
-    const bar=Math.floor(b/4),ch=(bar>=10&&bar<18)||bar>=20?1:0;
-    const on1=Math.abs(b-Math.round(b))<1e-6,on8=Math.abs(b*2-Math.round(b*2))<1e-6;
+  const R=rng32(song.seed*131+d*17+5),bpm=song.bpm||140,beat=60/bpm;
+  const dur=getSongDuration(song);
+  const startT=Math.max(1.8,song.startSec!=null?song.startSec:2.5);
+  const maxNoteEnd=Math.max(startT+8,Math.min(dur-1.5,song.endSec!=null?song.endSec:dur-3.0));
+  const fast=bpm>=160;
+  const subDiv=d===0?(fast?1:2):d===1?(fast?2:2):d===2?(fast?4:4):4;
+  const stepSec=beat/subDiv;
+  const totalSteps=Math.floor((maxNoteEnd-startT)/stepSec);
+  const holdP=[0.13,0.14,0.13,0.12][d],pairP=[0,0.08,0.16,0.24][d];
+  const gap=[0.22,0.20,0.16,0.14][d];
+  const notes=[],free=Array(9).fill(-9);
+  let last=4,lastHoldT=-9,stairDir=1,stairRem=0;
+  const okLane=(l,t)=>free[l]<=t-gap;
+
+  for(let idx=0;idx<=totalSteps;idx++){
+    const t=+(startT+idx*stepSec).toFixed(3);
+    if(t>maxNoteEnd-0.2)break;
+    const progress=(t-startT)/Math.max(1,maxNoteEnd-startT);
+    const inIntro=progress<0.12;
+    const inChorus=(progress>=0.46&&progress<=0.72)||(progress>=0.82&&progress<=0.98);
+    const on1=(idx%subDiv===0);
+    const on8=(subDiv>=2&&idx%(subDiv>>1)===0);
+    const on16=(subDiv===4&&idx%2===1);
+
+    if(on16){
+      if(d<2)continue;
+      const burstRate=d===3?0.24:0.10;
+      if(stairRem<=0&&!(inChorus&&R()<burstRate))continue;
+    }
+
     let p;
-    if(d===0)p=ch?.95:.78;
-    else if(d===1)p=on1?(ch?1:.9):(ch?.7:.35);
-    else if(d===2)p=on1?1:(ch?.9:.6);
-    else p=on1?1:on8?(ch?.95:.8):(ch?.55:.25);
-    p=Math.min(1,p*noteMul);
-    if(bar<4)p*=.75;
-    if(R()>p)continue;
-    const t=b*beat;
-    if(t>maxNoteEnd)break;
-    let lane=last+(R()<.5?-1:1)*(1+(R()<.35?1:0));
-    if(R()<.18)lane=R()*9|0;
-    if(lane<0)lane=-lane;if(lane>8)lane=16-lane;lane=clamp(lane,0,8);
+    if(on1){
+      p=d===0?(fast?(inChorus?0.74:inIntro?0.52:0.64):(inChorus?0.68:inIntro?0.48:0.58)):(inChorus?0.94:inIntro?0.76:0.86);
+    }else if(on8){
+      const base=d===0?(fast?0:0.18):d===1?(fast?0.26:0.42):d===2?(fast?0.58:0.68):(fast?0.74:0.82);
+      p=base*(inChorus?1.2:inIntro?0.7:0.95);
+    }else{
+      p=stairRem>0?0.82:(d===3?0.22:0.12);
+    }
+    if(stairRem>0)p=Math.max(p,0.92);
+    if(R()>Math.min(0.98,p)){stairRem=0;continue}
+
+    let lane;
+    if(stairRem>0){
+      lane=clamp(last+stairDir,0,8);
+      if(lane===last){stairDir*=-1;lane=clamp(last+stairDir,0,8)}
+      stairRem--;
+    }else{
+      if(d>=2&&inChorus&&on8&&R()<0.16){
+        stairDir=last<=4?1:-1;
+        stairRem=d===3?3:2;
+      }
+      const stepDelta=(R()<0.5?-1:1)*(1+(R()<0.38?1:0)+(R()<0.15?1:0));
+      lane=last+stepDelta;
+      if(R()<0.16)lane=R()*9|0;
+      if(lane<0)lane=-lane;
+      if(lane>8)lane=16-lane;
+      lane=clamp(lane,0,8);
+    }
+
     let tries=0,off=0;
-    while(!okLane(lane,t)&&tries<9){off++;const c=lane+(off%2?off:-off);const cl=((c%9)+9)%9;if(okLane(cl,t)){lane=cl;break}tries++}
+    while(!okLane(lane,t)&&tries<9){
+      off++;
+      const c=lane+(off%2?off:-off),cl=((c%9)+9)%9;
+      if(okLane(cl,t)){lane=cl;break}
+      tries++;
+    }
     if(!okLane(lane,t))continue;
+
     let len=0;
-    if(on1&&b+2<endBeat&&R()<holdP&&t-lastHoldT>=MIN_HOLD_GAP){
-      const candLen=(R()<.5?1:2)*beat;
+    if(on1&&stairRem===0&&t-lastHoldT>=0.9&&R()<holdP){
+      const candLen=+((R()<0.55?1:2)*beat).toFixed(3);
       if(t+candLen<=maxNoteEnd){len=candLen;lastHoldT=t}
     }
-    const n={t,lane,len,endT:t+len,state:0};notes.push(n);free[lane]=t+len+(len?0.1:0);last=lane;
-    if(on1&&R()<pairP){const l2=8-lane;if(l2!==lane&&okLane(l2,t)){notes.push({t,lane:l2,len:0,endT:t,state:0});free[l2]=t}}
+
+    notes.push({t,lane,len,endT:+(t+len).toFixed(3),state:0});
+    free[lane]=t+len+(len?0.12:0);
+    last=lane;
+
+    if(on1&&len===0&&stairRem===0&&R()<(pairP*(inChorus?1.3:0.7))){
+      const l2=8-lane;
+      if(l2!==lane&&okLane(l2,t)){
+        notes.push({t,lane:l2,len:0,endT:t,state:0});
+        free[l2]=t;
+      }
+    }
+  }
+
+  const finT=+maxNoteEnd.toFixed(3);
+  if(free[2]<=finT-0.25&&free[6]<=finT-0.25){
+    notes.push({t:finT,lane:2,len:0,endT:finT,state:0});
+    if(d>=1)notes.push({t:finT,lane:6,len:0,endT:finT,state:0});
   }
   notes.sort((a,b)=>a.t-b.t||a.lane-b.lane);
   return notes;
