@@ -1486,7 +1486,7 @@ function coverURI(s){
   const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h1},85%,62%)'/><stop offset='1' stop-color='hsl(${h2},85%,55%)'/></linearGradient></defs><rect width='300' height='300' fill='url(#a)'/>${sh}<path d='M150 70l17 40 43 4-33 28 10 42-37-23-37 23 10-42-33-28 43-4z' fill='#fff' opacity='.85'/><text x='150' y='${l2?222:240}' font-family='sans-serif' font-weight='900' font-size='32' fill='#fff' stroke='hsl(${h1},70%,35%)' stroke-width='7' paint-order='stroke' text-anchor='middle'>${l1}</text>${l2?`<text x='150' y='262' font-family='sans-serif' font-weight='900' font-size='32' fill='#fff' stroke='hsl(${h1},70%,35%)' stroke-width='7' paint-order='stroke' text-anchor='middle'>${l2}</text>`:''}<text x='150' y='290' font-family='sans-serif' font-size='14' fill='#fff' text-anchor='middle' opacity='.9'>${s.artist}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
-SONGS.forEach(s=>{if(!s.cover)s.cover=coverURI(s)});
+SONGS.forEach(s=>{if(!s.cover)s.cover=coverURI(s);s.coverImg=new Image();s.coverImg.src=s.cover});
 
 /* ================= state ================= */
 let curDiff=0,curCat='All',sortMode='rel',sortAsc=true,curSong=SONGS[0];
@@ -1610,7 +1610,7 @@ async function runLoading(){
    ['Loading account & cards\u2026',async()=>{await loadExternalCards();applyProfile()}],
    ['Preparing audio\u2026',async()=>{ensureAudio();if(ac)await ac.resume().catch(()=>{})}],
    ['Loading member cards & partners\u2026',()=>Promise.all([...MEM.flatMap(m=>[m.img.complete?1:loadImg(m.uri),m.partnerImg&&m.partnerImg.complete?1:loadImg(m.partnerUri)]),resolveHomeBg(DB.homeBg||'main-lobby')])],
-   ['Building song covers\u2026',()=>Promise.all(SONGS.map(s=>loadImg(s.cover)))],
+   ['Building song covers\u2026',()=>Promise.all(SONGS.map(s=>loadImg(s.cover).then(img=>{if(img&&img.naturalWidth>0)s.coverImg=img})))],
    ['Loading charts & audio\u2026',async()=>{await Promise.all(SONGS.map(s=>Promise.all([...DIFFS.map((_,i)=>loadExternalChart(s,i)),probeAudioDuration(s)])));SONGS.forEach(s=>DIFFS.forEach((d,i)=>getChartNotes(s,i)))}],
    ['Syncing event & missions\u2026',async()=>{evSync();misSync();misWSync()}]
   ];
@@ -3096,6 +3096,9 @@ async function startLive(){
   const tasks=[];
   if(resolveChartPath(song,diff)&&!EXTERNAL_CHARTS[cacheKey])tasks.push(loadExternalChart(song,diff));
   if(!song.audioDur)tasks.push(probeAudioDuration(song));
+  if(!song.coverImg||!song.coverImg.complete||song.coverImg.naturalWidth===0){
+    tasks.push(loadImg(song.cover).then(img=>{if(img&&img.naturalWidth>0)song.coverImg=img}));
+  }
   if(tasks.length){
     toast('Loading song & chart...');
     await Promise.all(tasks);
@@ -3147,7 +3150,7 @@ async function startLive(){
   const g0=G;
   await resumeP;
   if(G!==g0||reqId!==liveReqId)return;
-  G.t0=ac.currentTime+2.2;
+  G.t0=ac.currentTime+2.5;
   G.sched=setInterval(schedule,25);
   raf=requestAnimationFrame(loop);
 }
@@ -3752,11 +3755,73 @@ function drawText(now){
     cx.restore();
   }
   if(now<0){
+    const songAttr=(G.song&&G.song.attr)||'pure';
+    const attrCol=RING_TINT[songAttr]||'#ff4aa2';
+    const fadeOut=clamp(-now/.45,0,1);
+    const pop=0.9+0.1*clamp((2.5+now)/.28,0,1);
+    const cImg=G.song&&G.song.coverImg;
+    cx.save();
+    cx.globalAlpha=fadeOut;
+    cx.translate(580,430);
+    cx.scale(pop,pop);
+    cx.translate(-580,-430);
+
+    // Album card centered below SPAWN
+    const sz=140,ax=580-sz/2,ay=296;
+    const glow=cx.createRadialGradient(580,ay+sz/2,16,580,ay+sz/2,126);
+    glow.addColorStop(0,hexA(attrCol,.58));
+    glow.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle=glow;
+    cx.beginPath();cx.arc(580,ay+sz/2,126,0,7);cx.fill();
+
+    cx.save();
+    cx.shadowColor='rgba(10,5,35,.65)';cx.shadowBlur=22;cx.shadowOffsetY=6;
+    cx.fillStyle='#1d1538';
+    rr(ax,ay,sz,sz,16);cx.fill();
+    cx.restore();
+
+    if(cImg&&cImg.complete&&cImg.naturalWidth>0){
+      cx.save();
+      rr(ax,ay,sz,sz,16);cx.clip();
+      const iw=cImg.naturalWidth,ih=cImg.naturalHeight;
+      const side=Math.min(iw,ih);
+      cx.drawImage(cImg,(iw-side)/2,(ih-side)/2,side,side,ax,ay,sz,sz);
+      cx.restore();
+    }
+    cx.strokeStyle='#fff';cx.lineWidth=4;
+    rr(ax,ay,sz,sz,16);cx.stroke();
+
+    // Difficulty & level badge overlapping bottom of album
+    const lvVal=(G.song.lv&&G.song.lv[G.diff])||'';
+    const diffLbl=`${DIFFS[G.diff]}  Lv.${lvVal}`;
+    cx.font='800 13px sans-serif';
+    const bw=Math.max(122,cx.measureText(diffLbl).width+26),bh=24;
+    const bx=580-bw/2,by=ay+sz-12;
+    cx.fillStyle=attrCol;
+    rr(bx,by,bw,bh,12);cx.fill();
+    cx.strokeStyle='#fff';cx.lineWidth=2;
+    rr(bx,by,bw,bh,12);cx.stroke();
+    cx.textAlign='center';cx.textBaseline='middle';
+    cx.fillStyle='#fff';
+    cx.fillText(diffLbl,580,by+bh/2+0.5);
+
+    // READY? and song info below album
     cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
-    cx.font='italic 800 60px sans-serif';cx.globalAlpha=clamp(-now/.6,0,1);
-    cx.strokeStyle='#c2217a';cx.lineWidth=8;cx.strokeText('READY?',580,440);cx.fillText('READY?',580,440);
-    cx.font='700 28px sans-serif';cx.lineWidth=5;cx.strokeText(G.song.title,580,500);cx.fillText(G.song.title,580,500);
-    cx.globalAlpha=1;
+    cx.font='italic 900 54px sans-serif';
+    cx.strokeStyle='#c2217a';cx.lineWidth=8;cx.lineJoin='round';
+    cx.strokeText('READY?',580,486);cx.fillText('READY?',580,486);
+
+    cx.font='800 26px sans-serif';
+    cx.strokeStyle='rgba(18,12,42,.92)';cx.lineWidth=6;
+    cx.strokeText(G.song.title,580,534);cx.fillText(G.song.title,580,534);
+
+    if(G.song.artist){
+      cx.font='700 17px sans-serif';
+      cx.fillStyle='#ffd8ef';
+      cx.strokeStyle='rgba(18,12,42,.9)';cx.lineWidth=4.5;
+      cx.strokeText(G.song.artist,580,564);cx.fillText(G.song.artist,580,564);
+    }
+    cx.restore();
   }
   if(G.auto){cx.font='700 18px sans-serif';cx.fillStyle='rgba(255,255,255,.7)';cx.textAlign='left';cx.fillText('PRACTICE (AUTO)',28,92)}
 }
