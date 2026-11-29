@@ -1066,6 +1066,7 @@ function gainExp(x){let up=0;DB.exp+=x;while(DB.exp>=needExp(DB.plv)){DB.exp-=ne
 /* ================= data ================= */
 const DIFFS=['NORMAL','HARD','EXPERT','MASTER'];
 const ATTR={smile:{c:'#f5883a',i:'',n:'Smile',uri:'assets/type/Smile.png'},pure:{c:'#3cc45a',i:'',n:'Pure',uri:'assets/type/Pure.png'},cool:{c:'#5a78f0',i:'',n:'Cool',uri:'assets/type/Cool.png'}};
+Object.values(ATTR).forEach(a=>{const im=new Image();im.src=a.uri;a.img=im});
 const CHART_DIR='assets/songs/charts/';
 /*
   Cara menambah lagu baru:
@@ -2666,11 +2667,35 @@ function getChartNotes(song, diffIdx) {
 }
 
 /* ================= chart (fallback generator) ================= */
+const SONG_ENERGY = {
+  11: '02989866679778798979887789998887888889888788893',
+  12: '03339987777877667687876779887539888889988998997898987999865300',
+  13: '00458999988888888889888888888788988988999988800',
+  14: '0056778898888676777786867889889888798988897997769778776420000',
+  15: '0012666653343332276778887887878878889888998899888999998799970000',
+  16: '000167876776766675676777777788778898888899899898998975300',
+  17: '0123478788778778888678788996999999998989999972211000',
+  18: '0465777774566566766777747888699999999999888988978700',
+  19: '07887888878876666777767877787778889999999988998988980000',
+  20: '00233336655667788777877999984897779899889799978677865543000',
+  21: '0056898988878887889788999888988888888888899889888888875000',
+  22: '0132352256798898356676777787777778788878999999998899999300'
+};
+
+function songEnergyAt(song, t) {
+  const s = song && SONG_ENERGY[song.id];
+  if (!s) return 0.72;
+  const pos = clamp(t / 2.0, 0, s.length - 1);
+  const i0 = Math.floor(pos), i1 = Math.min(s.length - 1, i0 + 1);
+  const f = pos - i0;
+  return (parseInt(s[i0], 10) + (parseInt(s[i1], 10) - parseInt(s[i0], 10)) * f) / 9;
+}
+
 function refineNoteLanes(notes, d, seed) {
   const R = rng32(seed);
   notes.sort((a, b) => a.t - b.t || a.lane - b.lane);
 
-  // 1) Sanitize overlapping holds & chords during holds so 2-thumb play is always possible (keeping exact note count)
+  // 1) Sanitize overlapping holds & chords during holds so 2-thumb play is always possible
   let prevHold = null;
   for (const n of notes) {
     if (n.len > 0) {
@@ -2687,7 +2712,7 @@ function refineNoteLanes(notes, d, seed) {
     }
   }
 
-  const groups = [];
+  let groups = [];
   for (const n of notes) {
     n.slide = false; n.slideGroup = null; n.slideIdx = 0; n.slideDir = null; n.prevLane = -1; n.nextLane = -1;
     const lastG = groups[groups.length - 1];
@@ -2702,22 +2727,14 @@ function refineNoteLanes(notes, d, seed) {
     const t = grp[0].t;
     if (curH && t > curH.endT + 0.14) curH = null;
     if (curH && grp.length >= 2 && t > curH.t + 0.005) {
-      if (t - curH.t >= 0.32) {
+      if (t - curH.t >= 0.28) {
         curH.endT = +(t - 0.14).toFixed(3);
         curH.len = +(curH.endT - curH.t).toFixed(3);
-        curH = null;
       } else {
-        // Rare ultra-close chord: convert hold to click? No, trim hold cleanly to 0.18s or move chord? Wait: shift hold end to t-0.12 if >=0.18
-        if (t - curH.t >= 0.28) {
-          curH.endT = +(t - 0.12).toFixed(3);
-          curH.len = +(curH.endT - curH.t).toFixed(3);
-          curH = null;
-        } else {
-          curH.len = 0;
-          curH.endT = curH.t;
-          curH = null;
-        }
+        curH.len = 0;
+        curH.endT = curH.t;
       }
+      curH = null;
     }
     const hInGrp = grp.find(x => x.len > 0);
     if (hInGrp) curH = hInGrp;
@@ -2736,7 +2753,7 @@ function refineNoteLanes(notes, d, seed) {
     }
   }
 
-  // On Master (d === 3), detect smooth fast single-note runs (away from holds) for SIF Slide chains
+  // On Master (d === 3), convert fast (<0.145s) or smooth chorus single runs into SIF Slide chains
   const slidePlan = new Map();
   if (d === 3) {
     let gid = 1;
@@ -2744,20 +2761,21 @@ function refineNoteLanes(notes, d, seed) {
     while (i < groups.length) {
       const g0 = groups[i];
       if (g0.length === 1 && g0[0].len === 0 && !holdCoversGroup[i]) {
-        let j = i + 1;
+        let j = i + 1, minStep = 9;
         while (
           j < groups.length &&
           groups[j].length === 1 &&
           groups[j][0].len === 0 &&
           !holdCoversGroup[j] &&
           (groups[j][0].t - groups[j - 1][0].t) >= 0.06 &&
-          (groups[j][0].t - groups[j - 1][0].t) <= 0.235 &&
+          (groups[j][0].t - groups[j - 1][0].t) <= 0.22 &&
           (j - i + 1) < 5
         ) {
+          minStep = Math.min(minStep, groups[j][0].t - groups[j - 1][0].t);
           j++;
         }
         const runLen = j - i;
-        if (runLen >= 3 && R() < 0.48) {
+        if (runLen >= 3 && (minStep < 0.145 || R() < 0.55)) {
           const curId = gid++;
           for (let k = 0; k < runLen; k++) {
             slidePlan.set(i + k, { gid: curId, idx: k, len: runLen });
@@ -2769,6 +2787,49 @@ function refineNoteLanes(notes, d, seed) {
       i++;
     }
   }
+
+  // Anti-overload spacing + 1.0s & 0.5s window density guard for non-slide taps
+  const minTapGap = [0.27, 0.158, 0.162, 0.148][d];
+  const maxNS1s = [4, 5, 6, 7][d];
+  const maxTot1s = [4, 5, 6, 9][d];
+  const maxNS05s = [3, 4, 4, 6][d];
+  const keptGroups = [];
+  const keptSlidePlan = new Map();
+  const keptNS = [], keptAll = [], keptNS05 = [];
+  let lastNST = -9;
+  for (let gi = 0; gi < groups.length; gi++) {
+    const grp = groups[gi];
+    const t = grp[0].t;
+    const sp = slidePlan.get(gi);
+    while (keptNS.length && t - keptNS[0] > 1.0) keptNS.shift();
+    while (keptAll.length && t - keptAll[0] > 1.0) keptAll.shift();
+    while (keptNS05.length && t - keptNS05[0] > 0.5) keptNS05.shift();
+    if (sp) {
+      if (sp.idx === 0 && keptAll.length + sp.len > maxTot1s + 1) continue;
+      keptSlidePlan.set(keptGroups.length, sp);
+      keptGroups.push(grp);
+      keptAll.push(t);
+      continue;
+    }
+    const hasHold = grp.some(x => x.len > 0);
+    if (!hasHold && (t - lastNST) < minTapGap - 0.002) continue;
+    if (!hasHold && (keptNS.length + grp.length > maxNS1s || keptAll.length + grp.length > maxTot1s || keptNS05.length + grp.length > maxNS05s)) {
+      if (grp.length > 1 && keptNS.length + 1 <= maxNS1s && keptAll.length + 1 <= maxTot1s && keptNS05.length + 1 <= maxNS05s) grp.length = 1;
+      else continue;
+    }
+    keptGroups.push(grp);
+    for (let k = 0; k < grp.length; k++) { keptNS.push(t); keptAll.push(t); keptNS05.push(t); }
+    lastNST = t;
+  }
+  const grpCounts = new Map();
+  for (const sp of keptSlidePlan.values()) grpCounts.set(sp.gid, (grpCounts.get(sp.gid) || 0) + 1);
+  for (const [k, sp] of keptSlidePlan.entries()) {
+    if ((grpCounts.get(sp.gid) || 0) < 3) keptSlidePlan.delete(k);
+  }
+
+  groups = keptGroups;
+  notes.length = 0;
+  for (const grp of groups) for (const n of grp) notes.push(n);
 
   const minSameGap = [0.34, 0.29, 0.24, 0.21][d];
   const holdUntil = Array(9).fill(-9);
@@ -2808,11 +2869,9 @@ function refineNoteLanes(notes, d, seed) {
       scored.sort((a, b) => a[0] - b[0]);
       return scored[0][1];
     }
-    // Relax same-lane gap slightly while STILL strictly respecting active holds & opposite hand!
     for (const l of candidates) {
       if (t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) return l;
     }
-    // Last fallback: any lane valid against holds
     let best = -1, bestGap = -1;
     for (let l = 0; l < 9; l++) {
       if (t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) {
@@ -2831,7 +2890,7 @@ function refineNoteLanes(notes, d, seed) {
     while (activeHolds.length && activeHolds[0].endT + 0.14 < t) activeHolds.shift();
     const hasActiveHold = activeHolds.some(h => t >= h.t - 0.02 && t <= h.endT + 0.14);
     const activeHoldSide = hasActiveHold ? (activeHolds[0].lane < 4 ? -1 : 1) : 0;
-    const sp = slidePlan.get(gi);
+    const sp = keptSlidePlan.get(gi);
 
     if (grp.length === 1) {
       const n = grp[0];
@@ -2942,7 +3001,6 @@ function refineNoteLanes(notes, d, seed) {
         }
       }
       if (!pickedPair) pickedPair = [1, 7];
-      // Put hold on the side matching hold preference if present
       const orderedPair = (grp[0].len > 0 && R() < 0.5) ? [pickedPair[1], pickedPair[0]] : pickedPair;
       grp.forEach((n, idx) => {
         let l = idx < 2 ? orderedPair[idx] : -1;
@@ -2973,101 +3031,147 @@ function refineNoteLanes(notes, d, seed) {
   return linkSlideChains(notes);
 }
 
-function genChart(song,d){
-  const R=rng32(song.seed*131+d*17+5),bpm=song.bpm||140,beat=60/bpm;
-  const dur=getSongDuration(song);
-  const startT=Math.max(1.8,song.startSec!=null?song.startSec:2.5);
-  const maxNoteEnd=Math.max(startT+8,Math.min(dur-1.5,song.endSec!=null?song.endSec:dur-3.0));
-  const fast=bpm>=160;
-  const subDiv=d===0?(fast?1:2):d===1?(fast?2:2):d===2?(fast?4:4):4;
-  const stepSec=beat/subDiv;
-  const totalSteps=Math.floor((maxNoteEnd-startT)/stepSec);
-  const holdP=[0.13,0.14,0.13,0.12][d],pairP=[0,0.08,0.16,0.24][d];
-  const gap=[0.22,0.20,0.16,0.14][d];
-  const notes=[],free=Array(9).fill(-9);
-  let last=4,lastHoldT=-9,stairDir=1,stairRem=0;
-  const okLane=(l,t)=>free[l]<=t-gap;
+function genChart(song, d) {
+  const R = rng32(song.seed * 131 + d * 17 + 5), bpm = song.bpm || 140, beat = 60 / bpm;
+  const dur = getSongDuration(song);
+  const startT = Math.max(1.8, song.startSec != null ? song.startSec : 2.5);
+  const maxNoteEnd = Math.max(startT + 8, Math.min(dur - 1.5, song.endSec != null ? song.endSec : dur - 3.0));
+  const fast = bpm >= 162;
+  const subDiv = d === 0 ? (fast ? 1 : 2) : d === 1 ? 2 : 4;
+  const stepSec = beat / subDiv;
+  const totalSteps = Math.floor((maxNoteEnd - startT) / stepSec);
+  const holdP = [0.13, 0.14, 0.12, 0.11][d];
+  const pairP = [0, 0.05, 0.08, 0.15][d];
+  const minTapDt = [0.28, 0.158, 0.162, 0.148][d];
+  const maxWinNotes = [4, 5, 6, 7][d];
 
-  for(let idx=0;idx<=totalSteps;idx++){
-    const t=+(startT+idx*stepSec).toFixed(3);
-    if(t>maxNoteEnd-0.2)break;
-    const progress=(t-startT)/Math.max(1,maxNoteEnd-startT);
-    const inIntro=progress<0.12;
-    const inChorus=(progress>=0.46&&progress<=0.72)||(progress>=0.82&&progress<=0.98);
-    const on1=(idx%subDiv===0);
-    const on8=(subDiv>=2&&idx%(subDiv>>1)===0);
-    const on16=(subDiv===4&&idx%2===1);
+  const notes = [];
+  let last = 4, lastHoldEnd = -9, lastTapT = -9, lastBurstT = -9, lastChordT = -9;
+  let stairDir = 1, stairRem = 0, consec8 = 0;
 
-    if(on16){
-      if(d<2)continue;
-      const burstRate=d===3?0.24:0.10;
-      if(stairRem<=0&&!(inChorus&&R()<burstRate))continue;
+  for (let idx = 0; idx <= totalSteps; idx++) {
+    const t = +(startT + idx * stepSec).toFixed(3);
+    if (t > maxNoteEnd - 0.25) break;
+
+    const progress = (t - startT) / Math.max(1, maxNoteEnd - startT);
+    const e = songEnergyAt(song, t);
+    const quiet = e < 0.44 || progress < 0.08 || progress > 0.965;
+    const high = e >= 0.74 && progress >= 0.12 && progress <= 0.94;
+    const med = !quiet && !high;
+
+    const beatNum = Math.floor(idx / subDiv);
+    const barNum = Math.floor(beatNum / 4);
+    const beatInBar = beatNum % 4;
+    const on1 = (idx % subDiv === 0);
+    const on8 = (subDiv >= 2 && idx % (subDiv >> 1) === 0);
+    const on16 = (subDiv === 4 && idx % 2 === 1);
+
+    // Keep 16ths exclusively for intentional Master slide flourishes (never random tap spam)
+    if (on16 && (d < 3 || stairRem <= 0)) continue;
+    // Musical phrase breath every 4 bars
+    if (barNum % 4 === 3 && beatInBar === 3 && !on1 && stairRem <= 0) continue;
+    // Quiet intros, soft bridges & outros stay light and lyrical
+    if (quiet && !on1) {
+      if (d < 2 || !(beatInBar === 1 && e >= 0.34 && R() < 0.20)) continue;
+    }
+
+    if (stairRem <= 0 && (t - lastTapT) < minTapDt - 0.004) continue;
+    if (t < lastHoldEnd + 0.08) continue;
+
+    // Limit consecutive off-beat 8th chains on Hard & Expert so fast songs stay comfortable
+    if (d === 1 && !on1 && consec8 >= (high ? 2 : 1)) { consec8 = 0; continue; }
+    if (d === 2 && !on1) {
+      if (t - lastChordT < beat * 0.65) continue;
+      if (consec8 >= (high ? 4 : 2)) { consec8 = 0; continue; }
     }
 
     let p;
-    if(on1){
-      p=d===0?(fast?(inChorus?0.74:inIntro?0.52:0.64):(inChorus?0.68:inIntro?0.48:0.58)):(inChorus?0.94:inIntro?0.76:0.86);
-    }else if(on8){
-      const base=d===0?(fast?0:0.18):d===1?(fast?0.26:0.42):d===2?(fast?0.58:0.68):(fast?0.74:0.82);
-      p=base*(inChorus?1.2:inIntro?0.7:0.95);
-    }else{
-      p=stairRem>0?0.82:(d===3?0.22:0.12);
+    if (on1) {
+      const qBase = d === 0 ? 0.44 : d === 1 ? 0.60 : 0.64;
+      const mBase = d === 0 ? (fast ? 0.62 : 0.56) : d === 1 ? 0.80 : 0.86;
+      const hBase = d === 0 ? (fast ? 0.72 : 0.66) : d === 1 ? 0.88 : 0.93;
+      p = quiet ? qBase : med ? mBase : hBase;
+      if (beatInBar === 0) p = Math.min(0.96, p + 0.06);
+    } else if (on8) {
+      if (quiet) p = 0.12;
+      else if (med) {
+        p = [0.06, 0.21, 0.40, 0.54][d] * (fast ? 0.88 : 0.96);
+        if (beatInBar === 0 || beatInBar === 2) p *= 0.88;
+      } else {
+        p = [0.12, 0.32, 0.58, 0.76][d] * (fast ? 0.90 : 0.98);
+      }
+      p *= clamp(0.45 + e * 0.72, 0.35, 1.08);
+    } else {
+      p = 0.98;
     }
-    if(stairRem>0)p=Math.max(p,0.92);
-    if(R()>Math.min(0.98,p)){stairRem=0;continue}
 
-    let lane;
-    if(stairRem>0){
-      lane=clamp(last+stairDir,0,8);
-      if(lane===last){stairDir*=-1;lane=clamp(last+stairDir,0,8)}
+    if (stairRem > 0) p = 1.0;
+    if (R() > clamp(p, 0, 0.96)) { stairRem = 0; consec8 = 0; continue; }
+
+    if (stairRem <= 0) {
+      let winCount = 0;
+      for (let k = notes.length - 1; k >= 0; k--) {
+        if (t - notes[k].t > 1.0) break;
+        if (!notes[k]._burst) winCount++;
+      }
+      if (winCount >= maxWinNotes) { consec8 = 0; continue; }
+    }
+
+    let lane, isBurst = false;
+    if (stairRem > 0) {
+      lane = clamp(last + stairDir, 0, 8);
+      if (lane === last) { stairDir *= -1; lane = clamp(last + stairDir, 0, 8); }
       stairRem--;
-    }else{
-      if(d>=2&&inChorus&&on8&&R()<0.16){
-        stairDir=last<=4?1:-1;
-        stairRem=d===3?3:2;
+      isBurst = true;
+    } else {
+      if (d === 3 && high && on8 && (beatInBar === 0 || beatInBar === 2) && (t - lastBurstT) >= 3.2 && t >= lastHoldEnd + 0.35 && R() < 0.24) {
+        stairDir = last <= 4 ? 1 : -1;
+        stairRem = 3;
+        lastBurstT = t;
+        isBurst = true;
       }
-      const stepDelta=(R()<0.5?-1:1)*(1+(R()<0.38?1:0)+(R()<0.15?1:0));
-      lane=last+stepDelta;
-      if(R()<0.16)lane=R()*9|0;
-      if(lane<0)lane=-lane;
-      if(lane>8)lane=16-lane;
-      lane=clamp(lane,0,8);
+      const stepDelta = (R() < 0.5 ? -1 : 1) * (1 + (R() < 0.35 ? 1 : 0));
+      lane = clamp(last + stepDelta, 0, 8);
+      if (R() < 0.14) lane = R() * 9 | 0;
     }
 
-    let tries=0,off=0;
-    while(!okLane(lane,t)&&tries<9){
-      off++;
-      const c=lane+(off%2?off:-off),cl=((c%9)+9)%9;
-      if(okLane(cl,t)){lane=cl;break}
-      tries++;
-    }
-    if(!okLane(lane,t))continue;
-
-    let len=0;
-    if(on1&&stairRem===0&&t-lastHoldT>=0.9&&R()<holdP){
-      const candLen=+((R()<0.55?1:2)*beat).toFixed(3);
-      if(t+candLen<=maxNoteEnd){len=candLen;lastHoldT=t}
+    let len = 0;
+    if (on1 && !isBurst && stairRem === 0 && t - lastHoldEnd >= 0.95 && R() < (quiet ? holdP * 1.4 : holdP)) {
+      const candLen = +((R() < 0.55 ? 1 : 2) * beat).toFixed(3);
+      if (t + candLen <= maxNoteEnd - 0.15) { len = candLen; lastHoldEnd = t + len; }
     }
 
-    notes.push({t,lane,len,endT:+(t+len).toFixed(3),state:0});
-    free[lane]=t+len+(len?0.12:0);
-    last=lane;
+    if (t - lastTapT <= beat * 0.65) consec8++;
+    else consec8 = 0;
 
-    if(on1&&len===0&&stairRem===0&&R()<(pairP*(inChorus?1.3:0.7))){
-      const l2=8-lane;
-      if(l2!==lane&&okLane(l2,t)){
-        notes.push({t,lane:l2,len:0,endT:t,state:0});
-        free[l2]=t;
+    notes.push({ t, lane, len, endT: +(t + len).toFixed(3), state: 0, _burst: isBurst });
+    last = lane;
+    lastTapT = t;
+
+    const chordGapOk = d === 2 ? (t - lastChordT >= 1.1) : true;
+    if (on1 && len === 0 && !isBurst && stairRem === 0 && !quiet && chordGapOk && (t - lastBurstT >= 0.45) && R() < (pairP * (high ? 1.1 : 0.6))) {
+      let winCount = 0;
+      for (let k = notes.length - 1; k >= 0; k--) {
+        if (t - notes[k].t > 1.0) break;
+        if (!notes[k]._burst) winCount++;
+      }
+      if (winCount < maxWinNotes) {
+        const l2 = 8 - lane;
+        if (l2 !== lane) {
+          notes.push({ t, lane: l2, len: 0, endT: t, state: 0, _burst: false });
+          lastChordT = t;
+        }
       }
     }
   }
 
-  const finT=+maxNoteEnd.toFixed(3);
-  if(free[2]<=finT-0.25&&free[6]<=finT-0.25){
-    notes.push({t:finT,lane:2,len:0,endT:finT,state:0});
-    if(d>=1)notes.push({t:finT,lane:6,len:0,endT:finT,state:0});
+  const finT = +maxNoteEnd.toFixed(3);
+  if (finT - lastTapT >= 0.25 && finT >= lastHoldEnd + 0.18) {
+    notes.push({ t: finT, lane: 2, len: 0, endT: finT, state: 0 });
+    if (d >= 1) notes.push({ t: finT, lane: 6, len: 0, endT: finT, state: 0 });
   }
-  return refineNoteLanes(notes, d, song.seed*131+d*17+99);
+  notes.forEach(n => delete n._burst);
+  return refineNoteLanes(notes, d, song.seed * 131 + d * 17 + 99);
 }
 
 /* ================= live engine ================= */
@@ -3756,71 +3860,208 @@ function drawText(now){
   }
   if(now<0){
     const songAttr=(G.song&&G.song.attr)||'pure';
+    const attrMeta=ATTR[songAttr]||ATTR.pure;
     const attrCol=RING_TINT[songAttr]||'#ff4aa2';
-    const fadeOut=clamp(-now/.45,0,1);
-    const pop=0.9+0.1*clamp((2.5+now)/.28,0,1);
+    const el=clamp(2.5+now,0,2.5);
+    const inP=clamp(el/0.28,0,1);
+    const easeIn=1-Math.pow(1-inP,3);
+    const fadeOut=clamp(-now/0.28,0,1);
+    const alpha=Math.min(inP,fadeOut);
+    const pop=0.92+0.08*easeIn;
+    const slideY=(1-easeIn)*18;
     const cImg=G.song&&G.song.coverImg;
+
+    // Subtle arena spotlight behind READY showcase
     cx.save();
-    cx.globalAlpha=fadeOut;
-    cx.translate(580,430);
+    cx.globalAlpha=alpha;
+    const spot=cx.createRadialGradient(580,418,30,580,418,390);
+    spot.addColorStop(0,hexA(attrCol,0.28));
+    spot.addColorStop(0.55,'rgba(14,10,36,0.44)');
+    spot.addColorStop(1,'rgba(8,6,24,0.12)');
+    cx.fillStyle=spot;
+    cx.fillRect(-OX,70,SW,H-70);
+
+    cx.translate(580,430+slideY);
     cx.scale(pop,pop);
     cx.translate(-580,-430);
 
-    // Album card centered below SPAWN
-    const sz=140,ax=580-sz/2,ay=296;
-    const glow=cx.createRadialGradient(580,ay+sz/2,16,580,ay+sz/2,126);
-    glow.addColorStop(0,hexA(attrCol,.58));
-    glow.addColorStop(1,'rgba(0,0,0,0)');
-    cx.fillStyle=glow;
-    cx.beginPath();cx.arc(580,ay+sz/2,126,0,7);cx.fill();
-
+    // Concert showcase glass card (clear of SPAWN at y<=281 and outer target rings)
+    const cx0=296,cy0=294,cw=568,ch=164;
     cx.save();
-    cx.shadowColor='rgba(10,5,35,.65)';cx.shadowBlur=22;cx.shadowOffsetY=6;
-    cx.fillStyle='#1d1538';
-    rr(ax,ay,sz,sz,16);cx.fill();
+    cx.shadowColor='rgba(5,3,22,0.72)';cx.shadowBlur=28;cx.shadowOffsetY=10;
+    const cardBg=cx.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);
+    cardBg.addColorStop(0,'rgba(22,16,52,0.92)');
+    cardBg.addColorStop(0.55,'rgba(17,13,42,0.90)');
+    cardBg.addColorStop(1,'rgba(28,16,56,0.92)');
+    cx.fillStyle=cardBg;
+    rr(cx0,cy0,cw,ch,16);cx.fill();
     cx.restore();
 
+    // Diagonal glossy sheen clipped inside card
+    cx.save();
+    rr(cx0,cy0,cw,ch,16);cx.clip();
+    const glowTop=cx.createLinearGradient(cx0,cy0,cx0+cw,cy0);
+    glowTop.addColorStop(0,hexA(attrCol,0.34));
+    glowTop.addColorStop(0.5,'rgba(255,255,255,0.14)');
+    glowTop.addColorStop(1,hexA(attrCol,0.12));
+    cx.fillStyle=glowTop;
+    cx.fillRect(cx0,cy0,cw,3);
+    const sheenX=cx0-140+((el*290)%(cw+280));
+    const sheen=cx.createLinearGradient(sheenX,cy0,sheenX+120,cy0+ch);
+    sheen.addColorStop(0,'rgba(255,255,255,0)');
+    sheen.addColorStop(0.5,'rgba(255,255,255,0.08)');
+    sheen.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=sheen;
+    cx.fillRect(cx0,cy0,cw,ch);
+    cx.restore();
+
+    cx.strokeStyle='rgba(255,255,255,0.28)';cx.lineWidth=1.5;
+    rr(cx0,cy0,cw,ch,16);cx.stroke();
+
+    // Spinning vinyl record peeking behind right side of album cover
+    const ax=316,ay=310,sz=132;
+    const vx=ax+sz-18,vy=ay+sz/2;
+    cx.save();
+    cx.translate(vx,vy);
+    cx.rotate(el*1.5);
+    cx.fillStyle='#100f1a';
+    cx.beginPath();cx.arc(0,0,54,0,7);cx.fill();
+    cx.strokeStyle='rgba(255,255,255,0.14)';cx.lineWidth=1.2;
+    cx.beginPath();cx.arc(0,0,46,0,7);cx.stroke();
+    cx.beginPath();cx.arc(0,0,36,0,7);cx.stroke();
+    cx.fillStyle=attrCol;
+    cx.beginPath();cx.arc(0,0,18,0,7);cx.fill();
+    cx.fillStyle='#fff';
+    cx.beginPath();cx.arc(0,0,4.5,0,7);cx.fill();
+    cx.restore();
+
+    // Framed album jacket
+    cx.save();
+    cx.shadowColor='rgba(0,0,0,0.6)';cx.shadowBlur=16;cx.shadowOffsetY=4;
+    cx.fillStyle='#191335';
+    rr(ax,ay,sz,sz,12);cx.fill();
+    cx.restore();
     if(cImg&&cImg.complete&&cImg.naturalWidth>0){
       cx.save();
-      rr(ax,ay,sz,sz,16);cx.clip();
-      const iw=cImg.naturalWidth,ih=cImg.naturalHeight;
-      const side=Math.min(iw,ih);
+      rr(ax,ay,sz,sz,12);cx.clip();
+      const iw=cImg.naturalWidth,ih=cImg.naturalHeight,side=Math.min(iw,ih);
       cx.drawImage(cImg,(iw-side)/2,(ih-side)/2,side,side,ax,ay,sz,sz);
       cx.restore();
     }
-    cx.strokeStyle='#fff';cx.lineWidth=4;
-    rr(ax,ay,sz,sz,16);cx.stroke();
+    cx.strokeStyle='rgba(255,255,255,0.9)';cx.lineWidth=2.5;
+    rr(ax,ay,sz,sz,12);cx.stroke();
 
-    // Difficulty & level badge overlapping bottom of album
+    // Right column typography
+    const tx=492,tw=352;
     const lvVal=(G.song.lv&&G.song.lv[G.diff])||'';
-    const diffLbl=`${DIFFS[G.diff]}  Lv.${lvVal}`;
-    cx.font='800 13px sans-serif';
-    const bw=Math.max(122,cx.measureText(diffLbl).width+26),bh=24;
-    const bx=580-bw/2,by=ay+sz-12;
-    cx.fillStyle=attrCol;
-    rr(bx,by,bw,bh,12);cx.fill();
-    cx.strokeStyle='#fff';cx.lineWidth=2;
-    rr(bx,by,bw,bh,12);cx.stroke();
-    cx.textAlign='center';cx.textBaseline='middle';
-    cx.fillStyle='#fff';
-    cx.fillText(diffLbl,580,by+bh/2+0.5);
-
-    // READY? and song info below album
-    cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
-    cx.font='italic 900 54px sans-serif';
-    cx.strokeStyle='#c2217a';cx.lineWidth=8;cx.lineJoin='round';
-    cx.strokeText('READY?',580,486);cx.fillText('READY?',580,486);
-
-    cx.font='800 26px sans-serif';
-    cx.strokeStyle='rgba(18,12,42,.92)';cx.lineWidth=6;
-    cx.strokeText(G.song.title,580,534);cx.fillText(G.song.title,580,534);
-
-    if(G.song.artist){
-      cx.font='700 17px sans-serif';
-      cx.fillStyle='#ffd8ef';
-      cx.strokeStyle='rgba(18,12,42,.9)';cx.lineWidth=4.5;
-      cx.strokeText(G.song.artist,580,564);cx.fillText(G.song.artist,580,564);
+    const aImg=attrMeta&&attrMeta.img;
+    let kx=tx;
+    if(aImg&&aImg.complete&&aImg.naturalWidth>0){
+      cx.drawImage(aImg,kx,315,20,20);
+      kx+=27;
     }
+    cx.textAlign='left';cx.textBaseline='middle';
+    cx.font='800 13px sans-serif';
+    const attrTxt=(attrMeta.n||'Pure').toUpperCase();
+    cx.fillStyle=attrCol;
+    cx.fillText(attrTxt,kx,325);
+    kx+=cx.measureText(attrTxt).width;
+    const diffMeta=`  \u00b7  ${DIFFS[G.diff]}  \u00b7  Lv.${lvVal}${G.auto?'  \u00b7  PRACTICE':''}`;
+    cx.fillStyle='#ffe2f3';
+    cx.fillText(diffMeta,kx,325);
+
+    // Song title (auto-fit single line inside tw)
+    let titleSize=25;
+    cx.font=`800 ${titleSize}px sans-serif`;
+    while(titleSize>17&&cx.measureText(G.song.title).width>tw){
+      titleSize-=1;
+      cx.font=`800 ${titleSize}px sans-serif`;
+    }
+    cx.fillStyle='#ffffff';
+    cx.fillText(G.song.title,tx,361);
+
+    // Artist, BPM, Duration, Note Count metadata line
+    const dSec=Math.round(getSongDuration(G.song));
+    const durStr=`${Math.floor(dSec/60)}:${String(dSec%60).padStart(2,'0')}`;
+    const subInfo=`${G.song.artist||'Aqours'}  \u00b7  ${G.song.bpm||140} BPM  \u00b7  ${durStr}  \u00b7  ${G.total} Notes`;
+    cx.font='600 14px sans-serif';
+    cx.fillStyle='rgba(220,218,248,0.84)';
+    cx.fillText(subInfo,tx,392);
+
+    // Countdown progress bar & timer
+    const cdNum=Math.max(0,Math.ceil(-now));
+    const cdLabel=now>-0.55?'START!':`STARTING IN ${cdNum}`;
+    cx.font='700 12px sans-serif';
+    cx.fillStyle='rgba(205,202,238,0.72)';
+    cx.fillText('STAGE CHECK',tx,419);
+    cx.textAlign='right';
+    cx.fillStyle=now>-0.55?'#ffe680':'#fff';
+    cx.fillText(cdLabel,tx+tw,419);
+
+    const barY=432,barH=7;
+    cx.fillStyle='rgba(255,255,255,0.14)';
+    rr(tx,barY,tw,barH,3.5);cx.fill();
+    const prog=clamp(el/2.5,0,1);
+    const barW=Math.max(7,tw*prog);
+    const barG=cx.createLinearGradient(tx,0,tx+tw,0);
+    barG.addColorStop(0,attrCol);
+    barG.addColorStop(1,'#ffe48f');
+    cx.fillStyle=barG;
+    rr(tx,barY,barW,barH,3.5);cx.fill();
+
+    // Sweeping concert ribbon & READY? -> LIVE START! focal callout
+    const ry=514,rh=54;
+    const ribG=cx.createLinearGradient(310,0,850,0);
+    ribG.addColorStop(0,'rgba(24,14,52,0)');
+    ribG.addColorStop(0.22,hexA(attrCol,0.52));
+    ribG.addColorStop(0.5,'rgba(194,33,122,0.72)');
+    ribG.addColorStop(0.78,hexA(attrCol,0.52));
+    ribG.addColorStop(1,'rgba(24,14,52,0)');
+    cx.fillStyle=ribG;
+    cx.fillRect(310,ry-rh/2,540,rh);
+
+    const lineG=cx.createLinearGradient(330,0,830,0);
+    lineG.addColorStop(0,'rgba(255,255,255,0)');
+    lineG.addColorStop(0.25,'rgba(255,236,170,0.78)');
+    lineG.addColorStop(0.75,'rgba(255,236,170,0.78)');
+    lineG.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=lineG;
+    cx.fillRect(330,ry-rh/2,500,1.5);
+    cx.fillRect(330,ry+rh/2-1.5,500,1.5);
+
+    const isGo=now>-0.55;
+    const goP=isGo?clamp((now+0.55)/0.22,0,1):0;
+    const goScale=isGo?(1.18-0.18*(1-Math.pow(1-goP,3))):(1+0.025*Math.sin(el*6.5));
+    const callTxt=isGo?'LIVE START!':'READY?';
+
+    cx.save();
+    cx.translate(580,ry+1);
+    cx.scale(goScale,goScale);
+    cx.textAlign='center';cx.textBaseline='middle';
+    cx.font='italic 900 46px sans-serif';
+    const twCall=cx.measureText(callTxt).width;
+    cx.lineWidth=8;cx.lineJoin='round';
+    cx.strokeStyle=isGo?'#8e1b68':'#3d145c';
+    cx.strokeText(callTxt,0,0);
+    const tg=cx.createLinearGradient(0,-22,0,22);
+    tg.addColorStop(0,'#ffffff');
+    tg.addColorStop(1,isGo?'#ffe885':'#ffd6f0');
+    cx.fillStyle=tg;
+    cx.fillText(callTxt,0,0);
+    const spPulse=0.65+0.35*Math.sin(el*7);
+    star(-twCall/2-26,-2,9*spPulse,'#ffe885');
+    star(twCall/2+26,-2,9*spPulse,'#ffe885');
+    cx.restore();
+
+    // Compact gameplay hint centered cleanly between lower target rings
+    const hintTxt=G.auto?'Practice Mode \u00b7 Auto Play':(G.diff===3?'Tap on beat \u00b7 Swipe Slide trails':'Tap on beat \u00b7 Hold long notes');
+    cx.textAlign='center';cx.textBaseline='middle';
+    cx.font='600 13px sans-serif';
+    cx.strokeStyle='rgba(12,8,30,0.88)';cx.lineWidth=4;
+    cx.strokeText(hintTxt,580,568);
+    cx.fillStyle='rgba(240,238,255,0.92)';
+    cx.fillText(hintTxt,580,568);
+
     cx.restore();
   }
   if(G.auto){cx.font='700 18px sans-serif';cx.fillStyle='rgba(255,255,255,.7)';cx.textAlign='left';cx.fillText('PRACTICE (AUTO)',28,92)}
