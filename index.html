@@ -2841,10 +2841,13 @@ function refineNoteLanes(notes, d, seed) {
   const minSameGap = [0.34, 0.29, 0.23, 0.18][d];
   const holdUntil = Array(9).fill(-9);
   const lastUsed = Array(9).fill(-9);
+  const laneCount = Array(9).fill(0);
   const activeHolds = []; // holds with h.t <= t + 0.02 && t <= h.endT + 0.14
-  const pairChoices = [[2,6],[1,7],[3,5],[2,7],[1,6],[3,6],[2,5]];
-  const slowPairChoices = [[2,6],[1,7],[3,5],[0,8],[2,7],[1,6],[3,6],[2,5]];
-  let lastLeft = 2, lastRight = 6, lastLane = 4, lastT = -9, sidePref = 1;
+  const pairChoices = d === 3
+    ? [[2,6],[1,7],[0,8],[3,5],[0,6],[2,8],[1,6],[2,7],[0,7],[1,8],[3,6],[2,5]]
+    : [[2,6],[1,7],[3,5],[2,7],[1,6],[3,6],[2,5]];
+  const slowPairChoices = [[2,6],[1,7],[3,5],[0,8],[2,7],[1,6],[3,6],[2,5],[0,6],[2,8]];
+  let lastLeft = 2, lastRight = 6, lastLeftT = -9, lastRightT = -9, lastLane = 4, lastT = -9, sidePref = 1;
   let activeSlide = null;
 
   const isFree = (l, t, gap = minSameGap) => t >= holdUntil[l] - 0.001 && (t - lastUsed[l]) >= gap;
@@ -2857,24 +2860,38 @@ function refineNoteLanes(notes, d, seed) {
     }
     return true;
   };
+  const cornerSafe = (l, t) => {
+    if (l < 4 && (t - lastLeftT) < 0.25 && (l === 0 || lastLeft === 0) && Math.abs(l - lastLeft) > 2) return false;
+    if (l > 4 && (t - lastRightT) < 0.25 && (l === 8 || lastRight === 8) && Math.abs(l - lastRight) > 2) return false;
+    return true;
+  };
   const pickSideLane = (side, t, dt, nextDt, preferDifferent = true, isHoldPick = false) => {
-    const innerOnly = (dt < 0.48 || nextDt < 0.42 || isHoldPick);
-    const candidates = isHoldPick
-      ? (side < 0 ? [1,2,3,0] : [7,6,5,8])
-      : (side < 0 ? [2,3,1,0] : [6,5,7,8]);
+    const innerOnly = d === 3 ? false : (dt < 0.48 || nextDt < 0.42 || isHoldPick);
+    const candidates = d === 3
+      ? (side < 0 ? [0,1,2,3] : [8,7,6,5])
+      : (isHoldPick
+        ? (side < 0 ? [1,2,3,0] : [7,6,5,8])
+        : (side < 0 ? [2,3,1,0] : [6,5,7,8]));
     const anchor = side < 0 ? lastLeft : lastRight;
     const sameSidePrev = (side < 0 && lastLane < 4) || (side > 0 && lastLane > 4);
+    const avgUse = laneCount.reduce((a, b) => a + b, 0) / 9;
     const scored = [];
     for (const l of candidates) {
       if (innerOnly && (l === 0 || l === 8)) continue;
+      if (d === 3 && !cornerSafe(l, t, dt)) continue;
+      if (d === 3 && sameSidePrev && nextDt < 0.16 && Math.abs(l - lastLane) >= 3) continue;
       if (!isFree(l, t) || !okAgainstHolds(l, t)) continue;
       const dist = Math.abs(l - anchor);
-      let s = dist >= 2 && dt < 0.40 ? dist * 3.2 : dist * (dt < 0.30 ? 2.1 : 1.1);
+      let s = dist >= 2 && dt < 0.40 ? dist * 3.2 : dist * (dt < 0.30 ? 2.1 : (d === 3 ? 0.55 : 1.1));
       if (sameSidePrev && dt < 0.34 && Math.abs(l - lastLane) >= 2) s += 4.5;
       if (preferDifferent && l === anchor && dt < 0.42) s += 1.8;
-      if (l === 0 || l === 8) s += 2.6;
+      if (d < 3 && (l === 0 || l === 8)) s += 2.6;
+      if (d === 3) {
+        s += (laneCount[l] - avgUse) * 0.18;
+        if (!sameSidePrev && (l === 0 || l === 8)) s -= 0.45;
+      }
       if (isHoldPick && (l === 3 || l === 5)) s += 2.4;
-      s += R() * 0.4;
+      s += R() * 0.45;
       scored.push([s, l]);
     }
     if (scored.length) {
@@ -2882,14 +2899,15 @@ function refineNoteLanes(notes, d, seed) {
       return scored[0][1];
     }
     for (const l of candidates) {
-      if (isFree(l, t, 0.12) && okAgainstHolds(l, t)) return l;
+      if ((d < 3 || cornerSafe(l, t, dt)) && isFree(l, t, 0.12) && okAgainstHolds(l, t)) return l;
     }
     for (const l of candidates) {
-      if (t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) return l;
+      if ((d < 3 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) return l;
     }
     let best = -1, bestGap = -1;
-    for (let l = 1; l < 8; l++) {
-      if (t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) {
+    const lo = d === 3 ? 0 : 1, hi = d === 3 ? 8 : 7;
+    for (let l = lo; l <= hi; l++) {
+      if ((d < 3 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) {
         const g = t - lastUsed[l];
         if (g > bestGap) { bestGap = g; best = l; }
       }
@@ -2913,10 +2931,11 @@ function refineNoteLanes(notes, d, seed) {
       if (sp && !hasActiveHold) {
         if (sp.idx === 0) {
           const opts = [];
-          for (let startL = 1; startL <= 7; startL++) {
+          const sLo = d === 3 ? 0 : 1, sHi = d === 3 ? 8 : 7;
+          for (let startL = sLo; startL <= sHi; startL++) {
             for (const dir of [-1, 1]) {
               const endL = startL + dir * (sp.len - 1);
-              if (endL < 1 || endL > 7) continue;
+              if (endL < sLo || endL > sHi) continue;
               let ok = true;
               for (let k = 0; k < sp.len; k++) {
                 const lt = groups[gi + k][0].t;
@@ -2926,9 +2945,10 @@ function refineNoteLanes(notes, d, seed) {
               if (!ok) continue;
               if (!isFree(startL, t, 0.14)) continue;
               const jumpDist = Math.abs(startL - lastLane);
-              const jumpCost = jumpDist * (dt < 0.35 ? 1.4 : 0.5) + (startL === lastLane ? 1.4 : 0);
-              const arcBias = (startL >= 2 && startL <= 6 && endL >= 2 && endL <= 6) ? -0.35 : 0;
-              opts.push([jumpCost + arcBias + R() * 0.65, startL, dir]);
+              const jumpCost = jumpDist * (dt < 0.35 ? 1.4 : 0.45) + (startL === lastLane ? 1.4 : 0);
+              const edgeTouch = (startL === 0 || endL === 0 || startL === 8 || endL === 8) ? -0.9 : 0;
+              const balance = (laneCount[startL] + laneCount[endL]) * 0.06;
+              opts.push([jumpCost + edgeTouch + balance + R() * 0.65, startL, dir]);
             }
           }
           if (opts.length) {
@@ -2946,9 +2966,10 @@ function refineNoteLanes(notes, d, seed) {
           n.slideIdx = sp.idx;
           n.slideDir = activeSlide.dir;
           lastUsed[lane] = t;
+          laneCount[lane]++;
           lastLane = lane;
-          if (lane < 4) lastLeft = lane;
-          else if (lane > 4) lastRight = lane;
+          if (lane < 4) { lastLeft = lane; lastLeftT = t; }
+          else if (lane > 4) { lastRight = lane; lastRightT = t; }
           sidePref = lane <= 4 ? 1 : -1;
           lastT = t;
           continue;
@@ -2967,20 +2988,25 @@ function refineNoteLanes(notes, d, seed) {
           sidePref = lastLane < 4 ? 1 : lastLane > 4 ? -1 : -sidePref;
           lane = pickSideLane(sidePref, t, dt, nextDt, true, false);
         } else {
-          const stepDir = (lastLane <= 1) ? 1 : (lastLane >= 7) ? -1 : (lastLane < 4 ? (lastLane === 3 ? -1 : 1) : (lastLane === 5 ? 1 : -1));
-          const stepCand = clamp(lastLane + stepDir, 1, 7);
-          if (stepCand !== lastLane && isFree(stepCand, t) && okAgainstHolds(stepCand, t)) lane = stepCand;
+          const loB = d === 3 ? 0 : 1, hiB = d === 3 ? 8 : 7;
+          const stepDir = (lastLane <= loB) ? 1 : (lastLane >= hiB) ? -1 : (lastLane < 4 ? (lastLane === 3 ? -1 : 1) : (lastLane === 5 ? 1 : -1));
+          const stepCand = clamp(lastLane + stepDir, loB, hiB);
+          if (stepCand !== lastLane && (d < 3 || cornerSafe(stepCand, t, dt)) && isFree(stepCand, t) && okAgainstHolds(stepCand, t)) lane = stepCand;
           else { sidePref = lastLane < 4 ? 1 : -1; lane = pickSideLane(sidePref, t, dt, nextDt, true, false); }
         }
       } else if (dt < 0.55) {
-        if (dt >= 0.38 && nextDt >= 0.32 && lastLane >= 2 && lastLane <= 6 && lastLane !== 4 && R() < 0.14 && isFree(4, t) && okAgainstHolds(4, t)) {
+        const cProb = d === 3 ? 0.20 : 0.14;
+        const cDt = d === 3 ? 0.24 : 0.38;
+        const cNext = d === 3 ? 0.22 : 0.32;
+        if (dt >= cDt && nextDt >= cNext && lastLane >= 1 && lastLane <= 7 && lastLane !== 4 && !(dt < 0.25 && (lastLane === 0 || lastLane === 8)) && R() < cProb && isFree(4, t) && okAgainstHolds(4, t)) {
           lane = 4;
         } else {
           sidePref = lastLane < 4 ? 1 : lastLane > 4 ? -1 : -sidePref;
           lane = pickSideLane(sidePref, t, dt, nextDt, true, false);
         }
       } else {
-        if (nextDt >= 0.32 && lastLane >= 2 && lastLane <= 6 && R() < 0.16 && isFree(4, t) && okAgainstHolds(4, t)) lane = 4;
+        const cProb = d === 3 ? 0.22 : 0.16;
+        if (nextDt >= 0.24 && lastLane >= 0 && lastLane <= 8 && R() < cProb && isFree(4, t) && okAgainstHolds(4, t)) lane = 4;
         else {
           sidePref = (R() < 0.58) ? (lastLane <= 4 ? 1 : -1) : -sidePref;
           lane = pickSideLane(sidePref, t, dt, nextDt, true, false);
@@ -2989,27 +3015,30 @@ function refineNoteLanes(notes, d, seed) {
 
       n.lane = lane;
       lastUsed[lane] = t;
+      laneCount[lane]++;
       if (n.len > 0) {
         holdUntil[lane] = n.endT + 0.16;
         activeHolds.push(n);
         activeHolds.sort((a, b) => a.endT - b.endT);
       }
       lastLane = lane;
-      if (lane < 4) lastLeft = lane;
-      else if (lane > 4) lastRight = lane;
+      if (lane < 4) { lastLeft = lane; lastLeftT = t; }
+      else if (lane > 4) { lastRight = lane; lastRightT = t; }
       lastT = t;
     } else {
       const hasHold = grp.some(x => x.len > 0);
-      const widePairs = [[1,7],[2,6],[1,6],[2,7]];
-      const allowCorner = !hasHold && dt >= 0.65 && nextDt >= 0.55;
+      const widePairs = d === 3 ? [[0,8],[1,7],[2,6],[0,6],[2,8],[1,6],[2,7]] : [[1,7],[2,6],[1,6],[2,7]];
+      const allowCorner = d === 3 || (!hasHold && dt >= 0.65 && nextDt >= 0.55);
       const pool = hasHold ? widePairs : (allowCorner ? slowPairChoices : pairChoices);
       const usedNow = new Set();
       let pickedPair = null, bestScore = 1e9;
       for (let pass = 0; pass < 2 && !pickedPair; pass++) {
         const gapCheck = pass === 0 ? minSameGap : 0.08;
         for (const [lL, lR] of pool) {
+          if (d === 3 && (!cornerSafe(lL, t) || !cornerSafe(lR, t))) continue;
           if (Math.abs(lR - lL) >= (hasHold ? 4 : 2) && isFree(lL, t, gapCheck) && isFree(lR, t, gapCheck) && okAgainstHolds(lL, t) && okAgainstHolds(lR, t)) {
-            const travel = Math.abs(lL - lastLeft) + Math.abs(lR - lastRight) + R() * 0.8;
+            const bal = d === 3 ? (laneCount[lL] + laneCount[lR]) * 0.16 : 0;
+            const travel = Math.abs(lL - lastLeft) + Math.abs(lR - lastRight) + bal + R() * 0.85;
             if (travel < bestScore) { bestScore = travel; pickedPair = [lL, lR]; }
           }
         }
@@ -3019,8 +3048,9 @@ function refineNoteLanes(notes, d, seed) {
       grp.forEach((n, idx) => {
         let l = idx < 2 ? orderedPair[idx] : -1;
         if (l < 0 || usedNow.has(l)) {
-          for (let c = 1; c <= 7; c++) {
-            const cc = 1 + ((c + idx * 2) % 7);
+          const span = d === 3 ? 9 : 7, base = d === 3 ? 0 : 1;
+          for (let c = 0; c < span; c++) {
+            const cc = base + ((c + idx * 2) % span);
             if (!usedNow.has(cc) && t >= holdUntil[cc] - 0.001 && okAgainstHolds(cc, t)) { l = cc; break; }
           }
           if (l < 0) l = idx % 9;
@@ -3028,6 +3058,7 @@ function refineNoteLanes(notes, d, seed) {
         usedNow.add(l);
         n.lane = l;
         lastUsed[l] = t;
+        laneCount[l]++;
         if (n.len > 0) {
           holdUntil[l] = n.endT + 0.16;
           activeHolds.push(n);
@@ -3036,6 +3067,8 @@ function refineNoteLanes(notes, d, seed) {
       });
       lastLeft = Math.min(pickedPair[0], pickedPair[1]);
       lastRight = Math.max(pickedPair[0], pickedPair[1]);
+      lastLeftT = t;
+      lastRightT = t;
       lastLane = orderedPair[1];
       lastT = t;
     }
@@ -3136,10 +3169,11 @@ function genChart(song, d) {
       if (winCount >= maxWinNotes) { consec8 = 0; continue; }
     }
 
+    const loLane = d === 3 ? 0 : 1, hiLane = d === 3 ? 8 : 7;
     let lane, isBurst = false;
     if (stairRem > 0) {
-      lane = clamp(last + stairDir, 1, 7);
-      if (lane === last) { stairDir *= -1; lane = clamp(last + stairDir, 1, 7); }
+      lane = clamp(last + stairDir, loLane, hiLane);
+      if (lane === last) { stairDir *= -1; lane = clamp(last + stairDir, loLane, hiLane); }
       stairRem--;
       isBurst = true;
     } else {
@@ -3150,8 +3184,8 @@ function genChart(song, d) {
         isBurst = true;
       }
       const stepDelta = (R() < 0.5 ? -1 : 1) * (1 + (R() < 0.35 ? 1 : 0));
-      lane = clamp(last + stepDelta, 1, 7);
-      if (R() < 0.10) lane = 1 + (R() * 7 | 0);
+      lane = clamp(last + stepDelta, loLane, hiLane);
+      if (R() < 0.12) lane = d === 3 ? (R() * 9 | 0) : (1 + (R() * 7 | 0));
     }
 
     let len = 0;
@@ -3186,17 +3220,19 @@ function genChart(song, d) {
 
   const finT = +maxNoteEnd.toFixed(3);
   if (finT - lastTapT >= 0.25 && finT >= lastHoldEnd + 0.18) {
-    notes.push({ t: finT, lane: 2, len: 0, endT: finT, state: 0 });
-    if (d >= 1) notes.push({ t: finT, lane: 6, len: 0, endT: finT, state: 0 });
+    notes.push({ t: finT, lane: d === 3 ? 0 : 2, len: 0, endT: finT, state: 0 });
+    if (d >= 1) notes.push({ t: finT, lane: d === 3 ? 8 : 6, len: 0, endT: finT, state: 0 });
   }
   notes.forEach(n => delete n._burst);
   const refined = refineNoteLanes(notes, d, song.seed * 131 + d * 17 + 99);
 
-  // Ensure every Master chart meets >= 550 notes comfortably via clean opposite-thumb beat chords & chorus steps
+  // Ensure every Master chart meets >= 550 notes comfortably across all 9 buttons (0..8)
   const targetM = 558 + (song.seed % 25);
   if (d === 3 && refined.length < targetM) {
     const holds = refined.filter(n => n.len > 0);
     const hasHoldAt = t => holds.some(h => t >= h.t - 0.12 && t <= h.endT + 0.18);
+    const lCounts = Array(9).fill(0);
+    for (const x of refined) lCounts[x.lane]++;
     const winOk = (t, add = 1) => {
       let cPre = 0, cPost = 0;
       for (const x of refined) {
@@ -3205,7 +3241,7 @@ function genChart(song, d) {
       }
       return cPre + add <= 11 && cPost + add <= 11;
     };
-    // Pass 1: upgrade well-spaced single non-slide taps into balanced Left+Right thumb chords
+    // Pass 1: upgrade well-spaced single non-slide taps into balanced Left+Right thumb chords (including 0 & 8)
     const groupsMap = new Map();
     for (const n of refined) {
       const k = n.t.toFixed(3);
@@ -3222,15 +3258,27 @@ function genChart(song, d) {
       const nextT = ti + 1 < times.length ? +times[ti + 1] : 9999;
       if (n.t - prevT < 0.16 || nextT - n.t < 0.16) continue;
       if (!winOk(n.t, 1)) continue;
-      const oppLane = clamp(8 - n.lane, 1, 7);
-      if (Math.abs(oppLane - n.lane) < 2) continue;
-      const clash = refined.some(x => x.lane === oppLane && Math.abs(x.t - n.t) < 0.19);
-      if (clash) continue;
-      const added = { t: n.t, lane: oppLane, len: 0, endT: n.t, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 };
+      const oppCands = n.lane < 4 ? [8, 7, 6, 5] : [0, 1, 2, 3];
+      oppCands.sort((a, b) => lCounts[a] - lCounts[b]);
+      let pickedOpp = -1;
+      for (const cand of oppCands) {
+        if (Math.abs(cand - n.lane) < 2) continue;
+        const cornerBad = refined.some(x => {
+          if (Math.abs(x.t - n.t) >= 0.25) return false;
+          if (cand < 4 && x.lane < 4 && (cand === 0 || x.lane === 0) && Math.abs(x.lane - cand) > 2) return true;
+          if (cand > 4 && x.lane > 4 && (cand === 8 || x.lane === 8) && Math.abs(x.lane - cand) > 2) return true;
+          return false;
+        });
+        if (cornerBad) continue;
+        if (!refined.some(x => x.lane === cand && Math.abs(x.t - n.t) < 0.19)) { pickedOpp = cand; break; }
+      }
+      if (pickedOpp < 0) continue;
+      const added = { t: n.t, lane: pickedOpp, len: 0, endT: n.t, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 };
       refined.push(added);
       grp.push(added);
+      lCounts[pickedOpp]++;
     }
-    // Pass 2: if still < targetM, fill clean off-beat gaps on comfortable alternating lanes
+    // Pass 2: if still < targetM, fill clean off-beat gaps favoring least-used safe lanes across 0..8
     for (const minGap of [0.30, 0.26]) {
       if (refined.length >= targetM) break;
       refined.sort((a, b) => a.t - b.t || a.lane - b.lane);
@@ -3241,10 +3289,23 @@ function genChart(song, d) {
         if (gap >= minGap && gap <= 0.85) {
           const mt = +((a.t + b.t) * 0.5).toFixed(3);
           if (mt > maxNoteEnd - 0.25 || hasHoldAt(mt) || !winOk(mt, 1)) continue;
-          const candLane = a.lane <= 3 ? 6 : (a.lane >= 5 ? 2 : (i % 2 ? 2 : 6));
-          const busy = refined.some(x => (x.lane === candLane && Math.abs(x.t - mt) < 0.20) || Math.abs(x.t - mt) < 0.125);
-          if (!busy) {
+          if (refined.some(x => Math.abs(x.t - mt) < 0.125)) continue;
+          const pool = a.lane <= 3 ? [8, 7, 6, 5] : (a.lane >= 5 ? [0, 1, 2, 3] : (i % 2 ? [0, 1, 2] : [8, 7, 6]));
+          pool.sort((u, v) => lCounts[u] - lCounts[v]);
+          let candLane = -1;
+          for (const c of pool) {
+            const cornerBad = refined.some(x => {
+              if (Math.abs(x.t - mt) >= 0.25) return false;
+              if (c < 4 && x.lane < 4 && (c === 0 || x.lane === 0) && Math.abs(x.lane - c) > 2) return true;
+              if (c > 4 && x.lane > 4 && (c === 8 || x.lane === 8) && Math.abs(x.lane - c) > 2) return true;
+              return false;
+            });
+            if (cornerBad) continue;
+            if (!refined.some(x => x.lane === c && Math.abs(x.t - mt) < 0.20)) { candLane = c; break; }
+          }
+          if (candLane >= 0) {
             refined.push({ t: mt, lane: candLane, len: 0, endT: mt, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 });
+            lCounts[candLane]++;
           }
         }
       }
@@ -3258,9 +3319,10 @@ function genChart(song, d) {
         if (n.len > 0 || n.slide || n.lane === 4 || hasHoldAt(n.t)) continue;
         const sameT = refined.filter(x => Math.abs(x.t - n.t) < 0.01);
         if (sameT.length >= 2) continue;
-        const oppLane = clamp(8 - n.lane, 1, 7);
+        const oppLane = clamp(8 - n.lane, 0, 8);
         if (!refined.some(x => x.lane === oppLane && Math.abs(x.t - n.t) < 0.16)) {
           refined.push({ t: n.t, lane: oppLane, len: 0, endT: n.t, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 });
+          lCounts[oppLane]++;
         }
       }
     }
