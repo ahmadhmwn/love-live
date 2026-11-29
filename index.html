@@ -75,6 +75,13 @@ button{font-family:inherit;cursor:pointer;border:0}
 #lgErr{min-height:22px;color:#d11f4f;font-weight:700;font-size:15px;margin:8px 0 2px}
 .lgCard .big{width:100%;margin-top:8px;height:64px;font-size:24px}
 .lgNote{font-size:12px;color:#777;margin-top:12px;line-height:1.5}
+.devBadge{position:absolute;left:30px;top:24px;z-index:6;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px 0 12px;border-radius:14px;background:rgba(16,12,40,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.42);box-shadow:0 4px 16px rgba(0,0,0,.35);color:#fff;text-decoration:none;touch-action:manipulation;transition:transform .15s,border-color .15s,background .15s}
+.devBadge:hover{transform:translateY(-1px);border-color:#ff7cc0;background:rgba(28,16,60,.92)}
+.devBadge:active{transform:translateY(1px)}
+.devBadge svg{width:26px;height:26px;fill:#fff;flex-shrink:0}
+.devBadge .devText{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.devBadge .devText small{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#ffb4dc;opacity:.95}
+.devBadge .devText b{font-size:14px;font-weight:800;letter-spacing:.3px;color:#fff}
 
 .ldBanner{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:460px;height:112px;object-fit:cover;border-radius:14px;border:3px solid rgba(255,255,255,.88);box-shadow:0 8px 26px rgba(10,5,40,.45);z-index:2}
 .ldIcon{position:absolute;left:520px;top:190px;width:120px;height:120px;display:flex;align-items:center;justify-content:center;color:#fff;filter:drop-shadow(0 0 18px #ff7cc0);animation:spin 3s linear infinite;z-index:2}
@@ -661,6 +668,7 @@ select.fbtn{outline:0}
 
 <!-- TITLE -->
 <section id="scrTitle" class="screen active"><div class="fx">
+  <a class="devBadge" href="https://github.com/ahmadhmwn" target="_blank" rel="noopener noreferrer" aria-label="Developer GitHub ahmadhmwn" title="GitHub: @ahmadhmwn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="devText"><small>Developer</small><b>ahmadhmwn</b></span></a>
   <button class="fsb" data-fs style="right:30px;top:24px" title="Fullscreen"><svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
   <div class="logo" style="text-align:center"><img src="assets/images/lovelive_sunshine.png" alt="Love Live" style="width:210px;height:auto;margin:0 auto;display:block"><img class="logoSub" src="assets/images/logo-game.png" alt="School Idol Festival"></div>
 
@@ -671,6 +679,7 @@ select.fbtn{outline:0}
 
 <!-- LOGIN -->
 <section id="scrLogin" class="screen"><div class="fx">
+  <a class="devBadge" href="https://github.com/ahmadhmwn" target="_blank" rel="noopener noreferrer" aria-label="Developer GitHub ahmadhmwn" title="GitHub: @ahmadhmwn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="devText"><small>Developer</small><b>ahmadhmwn</b></span></a>
   <button class="fsb" data-fs style="right:30px;top:24px" title="Fullscreen"><svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
   <div class="lgLogo"><img src="assets/images/lovelive_sunshine.png" alt="Love Live" style="width:68px;height:auto;display:block"></div>
   <div class="lgCard">
