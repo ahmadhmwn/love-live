@@ -504,6 +504,7 @@ select.fbtn{outline:0}
 #btnReh:active,#btnLive:active{transform:translateY(5px)}
 #btnReh{left:708px;top:706px;width:200px;height:64px;background:linear-gradient(#fff,#dcdce6);color:#555;font-size:28px;font-weight:600;border-radius:10px}
 #btnLive{left:922px;top:706px;width:214px;height:64px;background:linear-gradient(#ff54ac,#d11f78);color:#fff;font-size:28px;font-weight:800;border-radius:10px;box-shadow:0 0 16px rgba(255,100,180,.5);display:flex;align-items:center;justify-content:center;gap:6px}
+#scrSelect.noSong #btnReh,#scrSelect.noSong #btnLive{opacity:.55}
 #btnRec{left:204px;top:716px;width:136px;background:linear-gradient(#7ec3f5,#4a96e6)}
 #btnRnd{left:350px;top:716px;width:136px;background:linear-gradient(#7be25a,#3fb53f)}
 #btnGear{left:496px;top:718px;width:78px;height:52px;background:transparent;padding:0;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
@@ -1095,9 +1096,9 @@ const SONGS=[
     dur:94,
     startSec:3.75,
     endSec:91.2,
+    previewStart:49,
     cover:'assets/album/jumpingheart.png',
-    file:'assets/songs/Aozora_Jumping_Heart.m4a',
-    chart:'aozora.json'
+    file:'assets/songs/Aozora_Jumping_Heart.m4a'
   },
   {
     id:12,
@@ -1112,6 +1113,7 @@ const SONGS=[
     dur:124,
     startSec:2.2,
     endSec:119.0,
+    previewStart:62,
     cover:'assets/album/aquarium.png',
     file:'assets/songs/Koi_ni_Naritai_AQUARIUM.m4a'
   },
@@ -1128,6 +1130,7 @@ const SONGS=[
     dur:94,
     startSec:3.3,
     endSec:89.8,
+    previewStart:50,
     cover:'assets/album/mirainobokura.jpg',
     file:'assets/songs/Mirai_no_bokura_wa_shitteruyo.m4a'
   },
@@ -1144,6 +1147,7 @@ const SONGS=[
     dur:121,
     startSec:4.4,
     endSec:115.5,
+    previewStart:54,
     cover:'assets/album/Kimi_no_Kokoro_wa_Kagayaiteru_kai.avif',
     file:'assets/songs/Kimino_kokoro_kagayaiteru_kai_.m4a'
   },
@@ -1160,6 +1164,7 @@ const SONGS=[
     dur:126,
     startSec:3.7,
     endSec:120.8,
+    previewStart:74,
     cover:'assets/album/mattete_ai_no_uta.avif',
     file:'assets/songs/Mattete_ai_no_uta.m4a'
   },
@@ -1176,6 +1181,7 @@ const SONGS=[
     dur:114,
     startSec:2.2,
     endSec:110.2,
+    previewStart:64,
     cover:'assets/album/HAPPY_PARTY_TRAIN.avif',
     file:'assets/songs/Happy_party_train.m4a'
   },
@@ -1192,6 +1198,7 @@ const SONGS=[
     dur:104,
     startSec:2.5,
     endSec:98.0,
+    previewStart:50,
     cover:'assets/album/Yuuki_wa_doko_ni_Kimi_no_Mune_ni.avif',
     file:'assets/songs/Yuuki_wa_dokoni__kimi_wa_mune_ni.m4a'
   },
@@ -1208,6 +1215,7 @@ const SONGS=[
     dur:103,
     startSec:2.3,
     endSec:99.8,
+    previewStart:56,
     cover:'assets/album/miracle_wave.avif',
     file:'assets/songs/Miracle_wave.m4a'
   },
@@ -1224,6 +1232,7 @@ const SONGS=[
     dur:110,
     startSec:2.1,
     endSec:105.5,
+    previewStart:62,
     cover:'assets/album/WATER_BLUE_NEW_WORLD.avif',
     file:'assets/songs/Water_blue_new_world.m4a'
   },
@@ -1240,6 +1249,7 @@ const SONGS=[
     dur:116,
     startSec:3.8,
     endSec:111.0,
+    previewStart:56,
     cover:'assets/album/kimino_hitomi_bouken.avif',
     file:'assets/songs/Kimino_hitomi_bouken.m4a'
   },
@@ -1256,6 +1266,7 @@ const SONGS=[
     dur:115,
     startSec:3.7,
     endSec:110.0,
+    previewStart:54,
     cover:'assets/album/Brightest_melody.avif',
     file:'assets/songs/Brightest_melody.m4a'
   },
@@ -1272,6 +1283,7 @@ const SONGS=[
     dur:116,
     startSec:2.7,
     endSec:112.0,
+    previewStart:72,
     cover:'assets/album/Mitaken_Horizon.avif',
     file:'assets/songs/Mitaiken_horizon.m4a'
   }
@@ -1497,7 +1509,7 @@ function coverURI(s){
 SONGS.forEach(s=>{if(!s.cover)s.cover=coverURI(s);s.coverImg=new Image();s.coverImg.src=s.cover});
 
 /* ================= state ================= */
-let curDiff=0,curCat='All',sortMode='rel',sortAsc=true,curSong=SONGS[0];
+let curDiff=0,curCat='All',sortMode='rel',sortAsc=true,curSong=null;
 let unitIdx=0,order=[0,1,2,3,4,5,6,7,8],auto=false,evMode=false;
 const defOrder=()=>{const a=DB.own.filter(i=>i>=0&&i<MEM.length).slice(0,9);while(a.length<9&&MEM.length)a.push(a.length%MEM.length);return a};
 function applyProfile(){
@@ -1518,7 +1530,7 @@ function applyProfile(){
   }
   if(!DB.own.includes(DB.home)||!MEM[DB.home])DB.home=DB.own[0]||0;
   if(!DB.homeBg||!HOME_BGS.some(b=>b.id===DB.homeBg))DB.homeBg='main-lobby';
-  order=defOrder();unitIdx=0;curSong=SONGS[0];curDiff=0;curCat='All';
+  order=defOrder();unitIdx=0;curSong=null;curDiff=0;curCat='All';
 }
 
 /* ================= currency & header ================= */
@@ -1541,7 +1553,7 @@ function go(n){
   refreshCur();
 }
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='select')curSong=null;go(g.dataset.go);return}
   if(e.target.closest('[data-fs]')){toggleFS();return}
   if(e.target.closest('.menuBtn')&&UK){openMenu()}
 });
@@ -1851,7 +1863,7 @@ $('#hmCycleMascot').onclick=()=>{
 };
 $('#hmRtMis').onclick=()=>{evTab=1;go('event')};
 $('#hmRtEv').onclick=()=>{evTab=0;go('event')};
-$('#hmRtSong').onclick=()=>go('select');
+$('#hmRtSong').onclick=()=>{curSong=null;go('select')};
 $('#hmQuestBadge').onclick=()=>{evTab=1;go('event')};
 function renderHome(){
   $('#scrHome').classList.remove('hmClean');
@@ -2344,10 +2356,11 @@ function buildTabs(){
   $('#tabs').innerHTML='';
   DIFFS.forEach((d,i)=>{const t=document.createElement('div');t.className='tab'+(i===curDiff?' sel':'');t.textContent=d;t.onclick=()=>{curDiff=i;renderAll()};$('#tabs').appendChild(t)});
 }
+const NO_SONG_COVER='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e8be8"/><stop offset="1" stop-color="#e37ab8"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><circle cx="150" cy="112" r="48" fill="rgba(255,255,255,0.22)"/><path d="M162 84v44.5a15.5 15.5 0 1 1-8-13.6V95l26-6v31.5a13.5 13.5 0 1 1-8-12.3V82z" fill="#fff"/><text x="150" y="206" font-family="sans-serif" font-weight="900" font-size="25" fill="#fff" text-anchor="middle">SELECT A SONG</text><text x="150" y="236" font-family="sans-serif" font-weight="700" font-size="14" fill="rgba(255,255,255,0.9)" text-anchor="middle">Tap a track to preview</text></svg>`);
 function buildCats(){
   const bar=$('#catbar');bar.innerHTML='';
   CATS.forEach((c,i)=>{const d=document.createElement('div');d.className='cat'+(c[0]===curCat?' sel':'');d.style.top=(10+i*80)+'px';if(c[1].includes('assets')){
-  const img=document.createElement('img');img.src=c[1];img.alt=c[0];img.style.width='118px';img.style.height='54px';img.style.objectFit='contain';d.innerHTML='';d.appendChild(img)}else{d.style.background=c[1];if(c[0]==='Other')d.style.color='#445';d.textContent=c[0]};d.onclick=()=>{curCat=c[0];const v=visible();if(!v.includes(curSong))curSong=v[0]||curSong;renderAll()};bar.appendChild(d)});
+  const img=document.createElement('img');img.src=c[1];img.alt=c[0];img.style.width='118px';img.style.height='54px';img.style.objectFit='contain';d.innerHTML='';d.appendChild(img)}else{d.style.background=c[1];if(c[0]==='Other')d.style.color='#445';d.textContent=c[0]};d.onclick=()=>{curCat=c[0];const v=visible();if(curSong&&!v.includes(curSong)){curSong=null;stopPreview()}renderAll()};bar.appendChild(d)});
 }
 function visible(){
   let a=SONGS.filter(s=>curCat==='All'||s.cat===curCat);
@@ -2362,19 +2375,29 @@ function renderList(){
     const r=getRec(s,curDiff);
     const d=document.createElement('div');d.className='song'+(s===curSong?' sel':'');
     d.innerHTML=`${r.played?'':'<span class="newb">New!</span>'}<div class="lv"><small>Lv</small><b>${s.lv[curDiff]}</b></div><div class="info"><div class="t">${s.title}</div><div class="a">${s.artist}</div></div>${r.cc>0?'<img class="clearedStamp" src="assets/button/show-cleared.png" alt="CLEAR">':''}<div class="stars">${stars(s)}</div><div class="attr ${s.attr}"></div>`;
-    d.onclick=()=>{if(curSong===s)return;curSong=s;renderAll(true)};
+    d.onclick=()=>{if(curSong===s){startPreview(curSong);return}curSong=s;renderAll()};
     w.appendChild(d);
   });
   $('#listCount').innerHTML=`${v.length}<br>/ ${SONGS.length}`;
-  const sel=w.querySelector('.sel');if(sel)w.scrollTop=sel.offsetTop-220;
+  const sel=w.querySelector('.sel');
+  if(sel)w.scrollTop=sel.offsetTop-220;
+  else w.scrollTop=0;
 }
 function renderRight(){
-  const s=curSong,r=getRec(s,curDiff);
+  const s=curSong;
+  $('#scrSelect').classList.toggle('noSong',!s);
+  if(!s){
+    $('#coverImg').src=NO_SONG_COVER;
+    $('#crVal').textContent='--%';
+    $('#rHS').textContent='-';$('#rMC').textContent='-';$('#rCC').textContent='-';
+    return;
+  }
+  const r=getRec(s,curDiff);
   $('#coverImg').src=s.cover;
   $('#crVal').textContent=(55+((s.seed*13+curDiff*29)%38)+((s.seed*7)%100)/100).toFixed(2)+'%';
   $('#rHS').textContent=r.hs;$('#rMC').textContent=r.mc;$('#rCC').textContent=r.cc;
 }
-function renderAll(){buildTabs();buildCats();renderList();renderRight();if($('#scrSelect').classList.contains('active'))startPreview(curSong)}
+function renderAll(){buildTabs();buildCats();renderList();renderRight();if($('#scrSelect').classList.contains('active')){if(curSong)startPreview(curSong);else stopPreview()}}
 $('#selSort').onchange=e=>{sortMode=e.target.value;renderList()};
 $('#btnOrder').onclick=()=>{sortAsc=!sortAsc;$('#btnOrder').innerHTML=(sortAsc?ICO.up+'Asc':ICO.down+'Desc');renderList()};
 $('#btnFilter').onclick=()=>{curCat='All';sortMode='rel';$('#selSort').value='rel';sortAsc=true;$('#btnOrder').innerHTML=ICO.up+'Asc';renderAll();toast('Filter reset')};
@@ -2382,9 +2405,10 @@ $('#btnRnd').onclick=()=>{const v=visible();curSong=v[Math.random()*v.length|0];
 $('#btnRec').onclick=()=>{const v=SONGS.filter(s=>!getRec(s,curDiff).played);curSong=(v.length?v:SONGS)[0];curCat='All';renderAll();toast('Selected an unplayed song')};
 $('#btnGear').onclick=()=>showModal('Settings','Note speed follows the difficulty.<br>Score data is saved on this device.<br><br><button id="mReset" style="background:#d11f78">Delete all data for this account</button>');
 document.addEventListener('click',e=>{if(e.target.id==='mReset'){const nm=DB.name,pn=DB.pin;DB=Object.assign(defDB(),{name:nm,pin:pn});applyProfile();save();closeModal();renderAll();refreshCur();toast('Account data deleted')}});
-$('#btnRank').onclick=()=>{let h='<table>';DIFFS.forEach((d,i)=>{const r=getRec(curSong,i);h+=`<tr><td>${d} (Lv ${curSong.lv[i]})</td><td>${r.hs?fmt(r.hs)+' '+r.rank:'-'}</td></tr>`});showModal('Personal Rank \u2014 '+curSong.title,h+'</table>')};
+$('#btnRank').onclick=()=>{if(!curSong){toast('Select a song first!');return}let h='<table>';DIFFS.forEach((d,i)=>{const r=getRec(curSong,i);h+=`<tr><td>${d} (Lv ${curSong.lv[i]})</td><td>${r.hs?fmt(r.hs)+' '+r.rank:'-'}</td></tr>`});showModal('Personal Rank \u2014 '+curSong.title,h+'</table>')};
 $('#btnTarget').onclick=()=>showModal('Score Targets','<table><tr><td>Rank C</td><td>30,000</td></tr><tr><td>Rank B</td><td>50,000</td></tr><tr><td>Rank A</td><td>70,000</td></tr><tr><td>Rank S</td><td>85,000</td></tr></table>');
 $('#btnInfo').onclick=async()=>{
+  if(!curSong){toast('Select a song first!');return}
   const s=curSong;
   await Promise.all([...DIFFS.map((_,i)=>loadExternalChart(s,i)),probeAudioDuration(s)]);
   const audDur=getSongDuration(s);
@@ -2396,8 +2420,8 @@ $('#btnInfo').onclick=async()=>{
   });
   showModal('Song Details',h+'</table>');
 };
-$('#btnReh').onclick=()=>{evMode=false;auto=true;startLive()};
-$('#btnLive').onclick=()=>{evMode=false;auto=false;openPrep()};
+$('#btnReh').onclick=()=>{if(!curSong){toast('Select a song first!');return}evMode=false;auto=true;startLive()};
+$('#btnLive').onclick=()=>{if(!curSong){toast('Select a song first!');return}evMode=false;auto=false;openPrep()};
 
 /* ================= prep ================= */
 function memStat(m,a){const f=1+m.lv*0.018,b=RAR_BASE[m.rar];return Math.round(b*(m.attr===a?1:0.35)*f)}
@@ -2411,6 +2435,7 @@ function unitStats(){
   return{tot,bonus,hp,center:c};
 }
 function openPrep(){
+  if(!curSong){toast('Select a song first!');return}
   if(lpNow()<10){DB.lp=101;DB.lpT=Date.now();toast('LP restored')}
   showScreen('#scrPrep');renderPrep();startPreview(curSong);
 }
@@ -2467,8 +2492,24 @@ function calcPreviewBounds(song,mediaDur){
     const start=Math.max(0,end-PREVIEW_DUR);
     return{start,end};
   }
-  const ideal=Math.round(Math.max(baseStart,(dur-PREVIEW_DUR-2)*0.34));
-  const start=clamp(ideal,baseStart,Math.max(baseStart,dur-PREVIEW_DUR-0.5));
+  const maxStart=Math.max(baseStart,dur-PREVIEW_DUR-0.5);
+  if(song&&Number.isFinite(song.previewStart)){
+    const start=clamp(song.previewStart,0,maxStart);
+    return{start,end:Math.min(dur-0.25,start+PREVIEW_DUR)};
+  }
+  let ideal=Math.round(Math.max(baseStart,(dur-PREVIEW_DUR-2)*0.52));
+  const eStr=song&&SONG_ENERGY[song.id];
+  if(eStr&&eStr.length>22){
+    const win=Math.floor(PREVIEW_DUR/2);
+    let bestSum=-1,bestIdx=Math.floor(ideal/2);
+    const maxIdx=Math.min(eStr.length-win,Math.floor(maxStart/2));
+    for(let i=Math.floor(baseStart/2);i<=maxIdx;i++){
+      let sum=0;for(let k=0;k<win;k++)sum+=parseInt(eStr[i+k],10)||0;
+      if(sum>bestSum){bestSum=sum;bestIdx=i}
+    }
+    ideal=bestIdx*2;
+  }
+  const start=clamp(ideal,baseStart,maxStart);
   return{start,end:Math.min(dur-0.25,start+PREVIEW_DUR)};
 }
 function onPreviewMeta(){
@@ -2629,9 +2670,7 @@ function playEv(e,t,bus){
 /* panggil chart dari assets/songs/charts/ */
 const EXTERNAL_CHARTS = {};
 const CHART_PROMISES = {};
-const CHART_FILES = {
-  11: 'assets/songs/charts/aozora.json'
-};
+const CHART_FILES = {};
 const GAMEPLAY_RINGS={};
 ['all','cool','pure','smile'].forEach(k=>{
   const name=k[0].toUpperCase()+k.slice(1);
@@ -2935,7 +2974,7 @@ function refineNoteLanes(notes, d, seed) {
   const lastUsed = Array(9).fill(-9);
   const laneCount = Array(9).fill(0);
   const activeHolds = []; // holds with h.t <= t + 0.02 && t <= h.endT + 0.14
-  const pairChoices = d === 3
+  const pairChoices = d >= 2
     ? [[2,6],[1,7],[0,8],[3,5],[0,6],[2,8],[1,6],[2,7],[0,7],[1,8],[3,6],[2,5]]
     : [[2,6],[1,7],[3,5],[2,7],[1,6],[3,6],[2,5]];
   const slowPairChoices = [[2,6],[1,7],[3,5],[0,8],[2,7],[1,6],[3,6],[2,5],[0,6],[2,8]];
@@ -2958,8 +2997,8 @@ function refineNoteLanes(notes, d, seed) {
     return true;
   };
   const pickSideLane = (side, t, dt, nextDt, preferDifferent = true, isHoldPick = false) => {
-    const innerOnly = d === 3 ? false : (dt < 0.48 || nextDt < 0.42 || isHoldPick);
-    const candidates = d === 3
+    const innerOnly = d >= 2 ? false : (dt < 0.48 || nextDt < 0.42 || isHoldPick);
+    const candidates = d >= 2
       ? (side < 0 ? [0,1,2,3] : [8,7,6,5])
       : (isHoldPick
         ? (side < 0 ? [1,2,3,0] : [7,6,5,8])
@@ -2970,15 +3009,15 @@ function refineNoteLanes(notes, d, seed) {
     const scored = [];
     for (const l of candidates) {
       if (innerOnly && (l === 0 || l === 8)) continue;
-      if (d === 3 && !cornerSafe(l, t, dt)) continue;
-      if (d === 3 && sameSidePrev && nextDt < 0.16 && Math.abs(l - lastLane) >= 3) continue;
+      if (d >= 2 && !cornerSafe(l, t, dt)) continue;
+      if (d >= 2 && sameSidePrev && nextDt < 0.16 && Math.abs(l - lastLane) >= 3) continue;
       if (!isFree(l, t) || !okAgainstHolds(l, t)) continue;
       const dist = Math.abs(l - anchor);
-      let s = dist >= 2 && dt < 0.40 ? dist * 3.2 : dist * (dt < 0.30 ? 2.1 : (d === 3 ? 0.55 : 1.1));
+      let s = dist >= 2 && dt < 0.40 ? dist * 3.2 : dist * (dt < 0.30 ? 2.1 : (d >= 2 ? 0.55 : 1.1));
       if (sameSidePrev && dt < 0.34 && Math.abs(l - lastLane) >= 2) s += 4.5;
       if (preferDifferent && l === anchor && dt < 0.42) s += 1.8;
-      if (d < 3 && (l === 0 || l === 8)) s += 2.6;
-      if (d === 3) {
+      if (d < 2 && (l === 0 || l === 8)) s += 2.6;
+      if (d >= 2) {
         s += (laneCount[l] - avgUse) * 0.18;
         if (!sameSidePrev && (l === 0 || l === 8)) s -= 0.45;
       }
@@ -2991,15 +3030,15 @@ function refineNoteLanes(notes, d, seed) {
       return scored[0][1];
     }
     for (const l of candidates) {
-      if ((d < 3 || cornerSafe(l, t, dt)) && isFree(l, t, 0.12) && okAgainstHolds(l, t)) return l;
+      if ((d < 2 || cornerSafe(l, t, dt)) && isFree(l, t, 0.12) && okAgainstHolds(l, t)) return l;
     }
     for (const l of candidates) {
-      if ((d < 3 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) return l;
+      if ((d < 2 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) return l;
     }
     let best = -1, bestGap = -1;
-    const lo = d === 3 ? 0 : 1, hi = d === 3 ? 8 : 7;
+    const lo = d >= 2 ? 0 : 1, hi = d >= 2 ? 8 : 7;
     for (let l = lo; l <= hi; l++) {
-      if ((d < 3 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) {
+      if ((d < 2 || cornerSafe(l, t, dt)) && t >= holdUntil[l] - 0.001 && okAgainstHolds(l, t)) {
         const g = t - lastUsed[l];
         if (g > bestGap) { bestGap = g; best = l; }
       }
@@ -3080,16 +3119,18 @@ function refineNoteLanes(notes, d, seed) {
           sidePref = lastLane < 4 ? 1 : lastLane > 4 ? -1 : -sidePref;
           lane = pickSideLane(sidePref, t, dt, nextDt, true, false);
         } else {
-          const loB = d === 3 ? 0 : 1, hiB = d === 3 ? 8 : 7;
+          const loB = d >= 2 ? 0 : 1, hiB = d >= 2 ? 8 : 7;
           const stepDir = (lastLane <= loB) ? 1 : (lastLane >= hiB) ? -1 : (lastLane < 4 ? (lastLane === 3 ? -1 : 1) : (lastLane === 5 ? 1 : -1));
           const stepCand = clamp(lastLane + stepDir, loB, hiB);
-          if (stepCand !== lastLane && (d < 3 || cornerSafe(stepCand, t, dt)) && isFree(stepCand, t) && okAgainstHolds(stepCand, t)) lane = stepCand;
+          if (stepCand !== lastLane && (d < 2 || cornerSafe(stepCand, t, dt)) && isFree(stepCand, t) && okAgainstHolds(stepCand, t)) lane = stepCand;
           else { sidePref = lastLane < 4 ? 1 : -1; lane = pickSideLane(sidePref, t, dt, nextDt, true, false); }
         }
       } else if (dt < 0.55) {
-        const cProb = d === 3 ? 0.20 : 0.14;
-        const cDt = d === 3 ? 0.24 : 0.38;
-        const cNext = d === 3 ? 0.22 : 0.32;
+        const avgUseNow = laneCount.reduce((a, b) => a + b, 0) / 9;
+        const cUnder = d === 2 && laneCount[4] < avgUseNow * 0.85 ? 0.14 : 0;
+        const cProb = (d === 3 ? 0.20 : d === 2 ? 0.19 : 0.14) + cUnder;
+        const cDt = d === 3 ? 0.24 : d === 2 ? 0.28 : 0.38;
+        const cNext = d === 3 ? 0.22 : d === 2 ? 0.25 : 0.32;
         if (dt >= cDt && nextDt >= cNext && lastLane >= 1 && lastLane <= 7 && lastLane !== 4 && !(dt < 0.25 && (lastLane === 0 || lastLane === 8)) && R() < cProb && isFree(4, t) && okAgainstHolds(4, t)) {
           lane = 4;
         } else {
@@ -3097,7 +3138,9 @@ function refineNoteLanes(notes, d, seed) {
           lane = pickSideLane(sidePref, t, dt, nextDt, true, false);
         }
       } else {
-        const cProb = d === 3 ? 0.22 : 0.16;
+        const avgUseNow = laneCount.reduce((a, b) => a + b, 0) / 9;
+        const cUnder = d === 2 && laneCount[4] < avgUseNow * 0.85 ? 0.14 : 0;
+        const cProb = (d === 3 ? 0.22 : d === 2 ? 0.20 : 0.16) + cUnder;
         if (nextDt >= 0.24 && lastLane >= 0 && lastLane <= 8 && R() < cProb && isFree(4, t) && okAgainstHolds(4, t)) lane = 4;
         else {
           sidePref = (R() < 0.58) ? (lastLane <= 4 ? 1 : -1) : -sidePref;
@@ -3119,17 +3162,17 @@ function refineNoteLanes(notes, d, seed) {
       lastT = t;
     } else {
       const hasHold = grp.some(x => x.len > 0);
-      const widePairs = d === 3 ? [[0,8],[1,7],[2,6],[0,6],[2,8],[1,6],[2,7]] : [[1,7],[2,6],[1,6],[2,7]];
-      const allowCorner = d === 3 || (!hasHold && dt >= 0.65 && nextDt >= 0.55);
+      const widePairs = d >= 2 ? [[0,8],[1,7],[2,6],[0,6],[2,8],[1,6],[2,7]] : [[1,7],[2,6],[1,6],[2,7]];
+      const allowCorner = d >= 2 || (!hasHold && dt >= 0.65 && nextDt >= 0.55);
       const pool = hasHold ? widePairs : (allowCorner ? slowPairChoices : pairChoices);
       const usedNow = new Set();
       let pickedPair = null, bestScore = 1e9;
       for (let pass = 0; pass < 2 && !pickedPair; pass++) {
         const gapCheck = pass === 0 ? minSameGap : 0.08;
         for (const [lL, lR] of pool) {
-          if (d === 3 && (!cornerSafe(lL, t) || !cornerSafe(lR, t))) continue;
+          if (d >= 2 && (!cornerSafe(lL, t) || !cornerSafe(lR, t))) continue;
           if (Math.abs(lR - lL) >= (hasHold ? 4 : 2) && isFree(lL, t, gapCheck) && isFree(lR, t, gapCheck) && okAgainstHolds(lL, t) && okAgainstHolds(lR, t)) {
-            const bal = d === 3 ? (laneCount[lL] + laneCount[lR]) * 0.16 : 0;
+            const bal = d >= 2 ? (laneCount[lL] + laneCount[lR]) * 0.16 : 0;
             const travel = Math.abs(lL - lastLeft) + Math.abs(lR - lastRight) + bal + R() * 0.85;
             if (travel < bestScore) { bestScore = travel; pickedPair = [lL, lR]; }
           }
@@ -3140,7 +3183,7 @@ function refineNoteLanes(notes, d, seed) {
       grp.forEach((n, idx) => {
         let l = idx < 2 ? orderedPair[idx] : -1;
         if (l < 0 || usedNow.has(l)) {
-          const span = d === 3 ? 9 : 7, base = d === 3 ? 0 : 1;
+          const span = d >= 2 ? 9 : 7, base = d >= 2 ? 0 : 1;
           for (let c = 0; c < span; c++) {
             const cc = base + ((c + idx * 2) % span);
             if (!usedNow.has(cc) && t >= holdUntil[cc] - 0.001 && okAgainstHolds(cc, t)) { l = cc; break; }
@@ -3261,7 +3304,7 @@ function genChart(song, d) {
       if (winCount >= maxWinNotes) { consec8 = 0; continue; }
     }
 
-    const loLane = d === 3 ? 0 : 1, hiLane = d === 3 ? 8 : 7;
+    const loLane = d >= 2 ? 0 : 1, hiLane = d >= 2 ? 8 : 7;
     let lane, isBurst = false;
     if (stairRem > 0) {
       lane = clamp(last + stairDir, loLane, hiLane);
@@ -3277,7 +3320,7 @@ function genChart(song, d) {
       }
       const stepDelta = (R() < 0.5 ? -1 : 1) * (1 + (R() < 0.35 ? 1 : 0));
       lane = clamp(last + stepDelta, loLane, hiLane);
-      if (R() < 0.12) lane = d === 3 ? (R() * 9 | 0) : (1 + (R() * 7 | 0));
+      if (R() < 0.12) lane = d >= 2 ? (R() * 9 | 0) : (1 + (R() * 7 | 0));
     }
 
     let len = 0;
@@ -3312,8 +3355,8 @@ function genChart(song, d) {
 
   const finT = +maxNoteEnd.toFixed(3);
   if (finT - lastTapT >= 0.25 && finT >= lastHoldEnd + 0.18) {
-    notes.push({ t: finT, lane: d === 3 ? 0 : 2, len: 0, endT: finT, state: 0 });
-    if (d >= 1) notes.push({ t: finT, lane: d === 3 ? 8 : 6, len: 0, endT: finT, state: 0 });
+    notes.push({ t: finT, lane: d >= 2 ? 0 : 2, len: 0, endT: finT, state: 0 });
+    if (d >= 1) notes.push({ t: finT, lane: d >= 2 ? 8 : 6, len: 0, endT: finT, state: 0 });
   }
   notes.forEach(n => delete n._burst);
   const refined = refineNoteLanes(notes, d, song.seed * 131 + d * 17 + 99);
@@ -3437,6 +3480,7 @@ const SCORE_TARGET=100000,RANKS=[[85000,'S'],[70000,'A'],[50000,'B'],[30000,'C']
 let G=null,raf=0,liveReqId=0;
 
 async function startLive(){
+  if(!curSong){toast('Select a song first!');return}
   const reqId=++liveReqId;
   stopPreview();
   ensureAudio();
