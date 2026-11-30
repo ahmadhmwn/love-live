@@ -31,9 +31,9 @@ love-live/
 2. Navigate into the project directory:
    Bash: cd love-live
 3. Open index.html in your browser, or run a local server:
-   # Using Python
+   Using Python
      python -m http.server 8000
-   # Or using Node.js (http-server)
+   Or using Node.js (http-server)
      npx http-server
 
 ## 🎮 How to Use
