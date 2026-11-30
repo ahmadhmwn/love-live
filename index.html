@@ -458,52 +458,52 @@ button{font-family:inherit;cursor:pointer;border:0}
 
 /* STORY */
 #scrStory{background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.65),transparent 34%),radial-gradient(circle at 84% 78%,rgba(255,255,255,.45),transparent 36%),linear-gradient(155deg,#ffe7d6 0%,#ffcfe3 48%,#c9d8ff 100%)}
-#stHdr{position:absolute;left:40px;top:84px;width:1080px;height:68px;background:rgba(255,255,255,.92);border-radius:14px;box-shadow:0 4px 16px rgba(80,40,120,.14);display:flex;align-items:center;padding:0 24px;gap:20px;z-index:2;color:#2b2c3b}
-#stHdr .stLbl{font-size:17px;font-weight:800;letter-spacing:1.2px;color:#e0207f;white-space:nowrap}
-#stHdr .stCnt{font-size:20px;font-weight:700;color:#2b2c3b;white-space:nowrap;font-variant-numeric:tabular-nums}
-#stHdr .stBar{flex:1;height:14px;background:#ebe7f5;border-radius:6px;overflow:hidden}
-#stHdr .stBar i{display:block;height:100%;background:linear-gradient(90deg,#ff5fb0,#8b68ff);border-radius:6px;transition:width .3s}
-#stHdr .stRew{font-size:16px;font-weight:600;color:#5d6278;white-space:nowrap}
-#stList{position:absolute;left:40px;top:172px;width:1080px;height:574px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;padding:4px 4px 16px;touch-action:pan-y;scrollbar-width:none}
+#stHdr{position:absolute;left:24px;top:82px;width:1112px;height:78px;background:rgba(255,255,255,.92);border-radius:16px;box-shadow:0 4px 16px rgba(80,40,120,.14);display:flex;align-items:center;padding:0 26px;gap:22px;z-index:2;color:#2b2c3b}
+#stHdr .stLbl{font-size:20px;font-weight:800;letter-spacing:1.3px;color:#e0207f;white-space:nowrap}
+#stHdr .stCnt{font-size:24px;font-weight:700;color:#2b2c3b;white-space:nowrap;font-variant-numeric:tabular-nums}
+#stHdr .stBar{flex:1;height:16px;background:#ebe7f5;border-radius:8px;overflow:hidden}
+#stHdr .stBar i{display:block;height:100%;background:linear-gradient(90deg,#ff5fb0,#8b68ff);border-radius:8px;transition:width .3s}
+#stHdr .stRew{font-size:19px;font-weight:600;color:#5d6278;white-space:nowrap}
+#stList{position:absolute;left:24px;top:172px;width:1112px;height:602px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;padding:6px 6px 20px;touch-action:pan-y;scrollbar-width:none}
 #stList::-webkit-scrollbar{display:none}
-.ch{position:relative;height:196px;border-radius:16px;border:3px solid #fff;background:#fff;overflow:hidden;display:flex;box-shadow:0 8px 22px rgba(70,40,110,.16);cursor:pointer;color:#2b2c3b;transition:transform .12s}
+.ch{position:relative;height:236px;border-radius:18px;border:3px solid #fff;background:#fff;overflow:hidden;display:flex;box-shadow:0 8px 22px rgba(70,40,110,.16);cursor:pointer;color:#2b2c3b;transition:transform .12s}
 .ch:active{transform:scale(.98)}
-.ch .th{width:216px;position:relative;flex-shrink:0;display:flex;align-items:flex-end;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+.ch .th{width:246px;position:relative;flex-shrink:0;display:flex;align-items:flex-end;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%)}
 .ch .th:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 46% 52%,rgba(255,255,255,.55),transparent 70%)}
-.ch .th img{width:128px;height:174px;object-fit:contain;object-position:bottom center;position:absolute;bottom:-4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
-.ch .tx{padding:18px 20px 16px 14px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
-.ch .txTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:72px}
-.ch .tx small{font-weight:800;letter-spacing:1.4px;font-size:13px;color:#e0207f}
-.ch .tx b{display:block;font-size:25px;line-height:1.2;color:#252738;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch .tx .stDesc{font-size:16px;color:#5c6178;line-height:1.35}
-.ch .txBot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #eef0f7}
-.ch .stCast{display:flex;align-items:center;gap:5px}
-.ch .stCast img{width:25px;height:25px;object-fit:contain}
-.ch .stGo{font-size:15px;font-weight:800;color:#e0207f}
+.ch .th img{width:154px;height:210px;object-fit:contain;object-position:bottom center;position:absolute;bottom:-4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.ch .tx{padding:20px 22px 18px 16px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.ch .txTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:86px}
+.ch .tx small{font-weight:800;letter-spacing:1.5px;font-size:15px;color:#e0207f}
+.ch .tx b{display:block;font-size:28px;line-height:1.22;color:#252738;margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .tx .stDesc{font-size:19px;color:#5c6178;line-height:1.38}
+.ch .txBot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #eef0f7}
+.ch .stCast{display:flex;align-items:center;gap:6px}
+.ch .stCast img{width:30px;height:30px;object-fit:contain}
+.ch .stGo{font-size:18px;font-weight:800;color:#e0207f}
 .ch.lk{filter:grayscale(.78) brightness(.88)}
 .ch.lk .stGo{color:#7c8299}
-.ch .bd{position:absolute;right:0;top:0;background:#ff3b8b;color:#fff;font-weight:900;font-style:italic;font-size:13px;padding:5px 14px;border-radius:0 0 0 10px;letter-spacing:.5px}
+.ch .bd{position:absolute;right:0;top:0;background:#ff3b8b;color:#fff;font-weight:900;font-style:italic;font-size:15px;padding:6px 16px;border-radius:0 0 0 12px;letter-spacing:.5px}
 .ch .bd.ok{background:#2fb86a}
 .ch .bd.lk{background:#7d849c;font-style:normal}
 
 #scrStoryV{background:#111;overflow:hidden}
 #svBg{position:absolute;left:-600px;right:-600px;top:0;bottom:0}
 #svBg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.16),rgba(12,8,30,.52) 78%)}
-.svP{position:absolute;bottom:100px;width:600px;height:700px;object-fit:contain;object-position:center bottom;border-radius:0;border:0;box-shadow:none;background:transparent;filter:drop-shadow(0 6px 20px rgba(0,0,0,.5));transition:filter .25s,transform .25s;display:none}
-#svL{left:6px}#svR{right:6px}
+.svP{position:absolute;bottom:108px;width:650px;height:750px;object-fit:contain;object-position:center bottom;border-radius:0;border:0;box-shadow:none;background:transparent;filter:drop-shadow(0 6px 20px rgba(0,0,0,.5));transition:filter .25s,transform .25s;display:none}
+#svL{left:-12px}#svR{right:-12px}
 .svP.dim{filter:brightness(.44) drop-shadow(0 4px 10px rgba(0,0,0,.4));transform:scale(.95)}
-#svTopBar{position:absolute;left:30px;right:30px;top:18px;display:flex;align-items:center;justify-content:space-between;z-index:6;pointer-events:none}
+#svTopBar{position:absolute;left:24px;right:24px;top:18px;display:flex;align-items:center;justify-content:space-between;z-index:6;pointer-events:none}
 #svTopBar>*{pointer-events:auto}
-.svLeftGrp,.svRightGrp{display:flex;align-items:center;gap:10px}
-#svChap,#svProg{height:44px;padding:0 20px;border-radius:10px;background:rgba(18,14,38,.72);backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;border:1px solid rgba(255,255,255,.22)}
-#svProg{font-variant-numeric:tabular-nums;font-size:17px}
-#svBox{position:absolute;left:40px;top:556px;width:1080px;height:196px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:18px;border:3px solid #fff;padding:40px 40px 22px;font-size:28px;line-height:1.48;color:#2b2e42;box-shadow:0 12px 34px rgba(15,8,40,.45),inset 0 0 0 2px rgba(255,124,192,.35);z-index:4}
+.svLeftGrp,.svRightGrp{display:flex;align-items:center;gap:12px}
+#svChap,#svProg{height:52px;padding:0 24px;border-radius:12px;background:rgba(18,14,38,.72);backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:21px;display:flex;align-items:center;border:1px solid rgba(255,255,255,.22)}
+#svProg{font-variant-numeric:tabular-nums;font-size:20px}
+#svBox{position:absolute;left:24px;top:518px;width:1112px;height:248px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:22px;border:3px solid #fff;padding:48px 44px 34px;font-size:33px;line-height:1.48;color:#2b2e42;box-shadow:0 12px 34px rgba(15,8,40,.45),inset 0 0 0 2px rgba(255,124,192,.35);z-index:4}
 #svText.nar{font-style:italic;color:#4a4e68}
-#svName{position:absolute;left:26px;top:-24px;background:linear-gradient(90deg,#9b3fc4,#e0207f);color:#fff;font-weight:800;font-size:24px;padding:6px 30px 6px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.28)}
-#svName img{width:27px;height:27px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:50%;padding:2px}
-#svNext{position:absolute;right:24px;bottom:10px;color:#e0207f;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;animation:bl 1s infinite}
+#svName{position:absolute;left:28px;top:-28px;background:linear-gradient(90deg,#9b3fc4,#e0207f);color:#fff;font-weight:800;font-size:28px;padding:8px 34px 8px 22px;border-radius:10px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#svName img{width:32px;height:32px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:50%;padding:2px}
+#svNext{position:absolute;right:28px;bottom:14px;color:#e0207f;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.35}}
-.svB{height:44px;padding:0 20px;border-radius:10px;background:rgba(255,255,255,.92);color:#2b2c3b;font-weight:800;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.svB{height:52px;padding:0 24px;border-radius:12px;background:rgba(255,255,255,.92);color:#2b2c3b;font-weight:800;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.22)}
 
 /* SELECT */
 #scrSelect .bgL{position:absolute;left:-600px;top:0;width:1286px;height:100%;background:linear-gradient(125deg,#e8a4c0 0%,#d8a8c4 30%,#a8b8e8 70%,#8fb0e8 100%)}
@@ -2843,7 +2843,7 @@ function renderStory(){
   $('#stList').innerHTML=STORY.map(s=>{const rd=!!DB.story[s.id],ok=s.cond();
     const castIcons=s.who.slice(0,4).map(w=>{const mw=MEM[w]||MEM[0];return `<img src="assets/chara-logo/${getCharaMeta(mw).logo}" alt="${mw.n}">`}).join('');
     const badge=ok?(rd?'<div class="bd ok">CLEARED</div>':'<div class="bd">NEW!</div>'):`<div class="bd lk">${ICO.lock} LOCKED</div>`;
-    return `<div class="ch ${ok?'':'lk'}" data-id="${s.id}\"><div class="th" style="background:${s.bg}">${s.who.slice(0,2).map((w,k)=>{const mw=MEM[w]||MEM[0];return `<img src="${mw.partnerUri||mw.uri}" alt="${mw.n}" onerror="this.src='${mw.uri}'" style="left:${k*62}px;z-index:${2-k}">`}).join('')}</div><div class="tx"><div><div class="txTop"><small>CHAPTER ${String(s.id).padStart(2,'0')}</small></div><b>${s.t.replace(/^Chapter \d+: /,'')}</b><div class="stDesc">${ok?(rd?'Chapter completed &middot; Tap to re-read':`First-time reward: 60 ${ICO.gem} + 30 EXP`):'Unlock: '+s.cd}</div></div><div class="txBot"><div class="stCast">${castIcons}</div><div class="stGo">${ok?(rd?`Re-read ${ICO.play}`:`Read Story ${ICO.play}`):'Locked'}</div></div></div>${badge}</div>`}).join('');
+    return `<div class="ch ${ok?'':'lk'}" data-id="${s.id}\"><div class="th" style="background:${s.bg}">${s.who.slice(0,2).map((w,k)=>{const mw=MEM[w]||MEM[0];return `<img src="${mw.partnerUri||mw.uri}" alt="${mw.n}" onerror="this.src='${mw.uri}'" style="left:${k*74}px;z-index:${2-k}">`}).join('')}</div><div class="tx"><div><div class="txTop"><small>CHAPTER ${String(s.id).padStart(2,'0')}</small></div><b>${s.t.replace(/^Chapter \d+: /,'')}</b><div class="stDesc">${ok?(rd?'Chapter completed &middot; Tap to re-read':`First-time reward: 60 ${ICO.gem} + 30 EXP`):'Unlock: '+s.cd}</div></div><div class="txBot"><div class="stCast">${castIcons}</div><div class="stGo">${ok?(rd?`Re-read ${ICO.play}`:`Read Story ${ICO.play}`):'Locked'}</div></div></div>${badge}</div>`}).join('');
   $('#stList').querySelectorAll('.ch').forEach(el=>el.onclick=()=>{const s=STORY.find(x=>x.id==el.dataset.id);if(!s.cond()){toast('Locked: '+s.cd);return}openStory(s)});
 }
 let SV=null,svTimer=0;
@@ -3564,17 +3564,27 @@ function songEnergyAt(song, t) {
   return (parseInt(s[i0], 10) + (parseInt(s[i1], 10) - parseInt(s[i0], 10)) * f) / 9;
 }
 
-function refineNoteLanes(notes, d, seed) {
+function refineNoteLanes(notes, d, seed, bpm = 140, startSec = 2.5) {
   const R = rng32(seed);
+  const beat = 60 / (bpm || 140);
+  const gridStep = d === 3 ? beat * 0.25 : beat * 0.5;
+  const snapDownToGrid = (rawT, minT) => {
+    const k = Math.floor((rawT - startSec + 1e-6) / gridStep);
+    const snapped = +(startSec + k * gridStep).toFixed(3);
+    return snapped >= minT ? snapped : -1;
+  };
   notes.sort((a, b) => a.t - b.t || a.lane - b.lane);
 
-  // 1) Sanitize overlapping holds & chords during holds so 2-thumb play is always possible
+  // 1) Sanitize overlapping holds on the beat grid so 2-thumb play & release timing stay on-beat
   let prevHold = null;
+  const holdClearance = Math.max(0.14, beat * 0.42);
+  const minHoldDur = Math.max(0.26, beat * 0.85);
   for (const n of notes) {
     if (n.len > 0) {
-      if (prevHold && n.t <= prevHold.endT + 0.16) {
-        if (n.t - prevHold.t >= 0.36) {
-          prevHold.endT = +(n.t - 0.16).toFixed(3);
+      if (prevHold && n.t <= prevHold.endT + holdClearance) {
+        const snappedEnd = snapDownToGrid(n.t - holdClearance, prevHold.t + minHoldDur);
+        if (snappedEnd > 0) {
+          prevHold.endT = snappedEnd;
           prevHold.len = +(prevHold.endT - prevHold.t).toFixed(3);
         } else {
           n.len = 0;
@@ -3593,15 +3603,16 @@ function refineNoteLanes(notes, d, seed) {
     else groups.push([n]);
   }
 
-  // Ensure no 2-note chord falls inside an active hold
+  // Ensure no 2-note chord falls inside an active hold, snapping any shortened hold end to grid
   let curH = null;
   for (let gi = 0; gi < groups.length; gi++) {
     const grp = groups[gi];
     const t = grp[0].t;
-    if (curH && t > curH.endT + 0.14) curH = null;
+    if (curH && t > curH.endT + holdClearance) curH = null;
     if (curH && grp.length >= 2 && t > curH.t + 0.005) {
-      if (t - curH.t >= 0.28) {
-        curH.endT = +(t - 0.14).toFixed(3);
+      const snappedEnd = snapDownToGrid(t - holdClearance, curH.t + minHoldDur);
+      if (snappedEnd > 0) {
+        curH.endT = snappedEnd;
         curH.len = +(curH.endT - curH.t).toFixed(3);
       } else {
         curH.len = 0;
@@ -3619,36 +3630,42 @@ function refineNoteLanes(notes, d, seed) {
   for (let gi = 0; gi < groups.length; gi++) {
     const t = groups[gi][0].t;
     for (const h of allHolds) {
-      if (t >= h.t - 0.04 && t <= h.endT + 0.16) {
+      if (t >= h.t - 0.04 && t <= h.endT + holdClearance) {
         holdCoversGroup[gi] = true;
         break;
       }
     }
   }
 
-  // On Master (d === 3), convert clean fast/chorus runs into SIF Slide chains with breathing room
+  // On Master (d === 3), convert uniform-step 16th or 8th runs into SIF Slide chains
   const slidePlan = new Map();
   if (d === 3) {
     let gid = 1, lastSlideEndT = -9;
     let i = 0;
-    while (i < groups.length) {
+    const maxSlideStep = Math.max(0.24, beat * 0.55);
+    while (i < groups.length - 2) {
       const g0 = groups[i];
-      if (g0.length === 1 && g0[0].len === 0 && !holdCoversGroup[i] && (g0[0].t - lastSlideEndT) >= 1.15) {
-        let j = i + 1, minStep = 9;
+      const g1 = groups[i + 1];
+      const step0 = +(g1[0].t - g0[0].t).toFixed(3);
+      if (
+        g0.length === 1 && g0[0].len === 0 && !holdCoversGroup[i] &&
+        g1.length === 1 && g1[0].len === 0 && !holdCoversGroup[i + 1] &&
+        (g0[0].t - lastSlideEndT) >= Math.max(1.0, beat * 3.0) &&
+        step0 >= 0.065 && step0 <= maxSlideStep
+      ) {
+        let j = i + 2;
         while (
           j < groups.length &&
           groups[j].length === 1 &&
           groups[j][0].len === 0 &&
           !holdCoversGroup[j] &&
-          (groups[j][0].t - groups[j - 1][0].t) >= 0.06 &&
-          (groups[j][0].t - groups[j - 1][0].t) <= 0.21 &&
+          Math.abs((groups[j][0].t - groups[j - 1][0].t) - step0) <= 0.012 &&
           (j - i + 1) <= 5
         ) {
-          minStep = Math.min(minStep, groups[j][0].t - groups[j - 1][0].t);
           j++;
         }
         const runLen = j - i;
-        if (runLen >= 3 && (minStep < 0.145 || R() < 0.72)) {
+        if (runLen >= 3 && (step0 < beat * 0.38 || R() < 0.72)) {
           const curId = gid++;
           for (let k = 0; k < runLen; k++) {
             slidePlan.set(i + k, { gid: curId, idx: k, len: runLen });
@@ -3662,15 +3679,21 @@ function refineNoteLanes(notes, d, seed) {
     }
   }
 
-  // Anti-overload spacing + 1.0s & 0.5s window density guard
-  const minTapGap = [0.27, 0.158, 0.155, 0.128][d];
-  const maxNS1s = [4, 5, 6, 9][d];
-  const maxTot1s = [4, 5, 6, 12][d];
-  const maxNS05s = [3, 3, 4, 5][d];
+  // BPM-aware spacing + 1.0s & 0.5s window density guard (keeps whole slide chains atomic)
+  const fast = (bpm || 140) >= 162;
+  const minTapGap = [
+    fast ? beat * 0.90 : beat * 0.46,
+    beat * 0.46,
+    beat * 0.45,
+    beat * 0.23
+  ][d];
+  const maxNS1s = [4, 5, 7, 10][d];
+  const maxTot1s = [4, 6, 8, 13][d];
+  const maxNS05s = [3, 3, 4, 6][d];
   const keptGroups = [];
   const keptSlidePlan = new Map();
   const keptNS = [], keptAll = [], keptNS05 = [];
-  let lastNST = -9, lastWasChord = false, lastSlideFinishT = -9;
+  let lastNST = -9, lastWasChord = false, lastSlideFinishT = -9, rejectedSlideGid = -1;
   for (let gi = 0; gi < groups.length; gi++) {
     const grp = groups[gi];
     const t = grp[0].t;
@@ -3679,7 +3702,11 @@ function refineNoteLanes(notes, d, seed) {
     while (keptAll.length && t - keptAll[0] > 1.0) keptAll.shift();
     while (keptNS05.length && t - keptNS05[0] > 0.5) keptNS05.shift();
     if (sp) {
-      if (sp.idx === 0 && (keptAll.length + sp.len > maxTot1s || (t - lastNST) < 0.15)) continue;
+      if (sp.gid === rejectedSlideGid) continue;
+      if (sp.idx === 0 && (keptAll.length + sp.len > maxTot1s || (t - lastNST) < Math.max(0.14, beat * 0.45))) {
+        rejectedSlideGid = sp.gid;
+        continue;
+      }
       keptSlidePlan.set(keptGroups.length, sp);
       keptGroups.push(grp);
       keptAll.push(t);
@@ -3687,11 +3714,13 @@ function refineNoteLanes(notes, d, seed) {
       continue;
     }
     const hasHold = grp.some(x => x.len > 0);
-    // Keep gentle breath right after slide completion or simultaneous chord
-    if (!hasHold && (t - lastSlideFinishT) < (d === 3 ? 0.17 : 0.24)) continue;
-    if (!hasHold && lastWasChord && (t - lastNST) < (d === 2 ? 0.20 : d === 3 ? 0.15 : 0.24)) continue;
-    if (!hasHold && (t - lastNST) < minTapGap - 0.002) continue;
-    if (!hasHold && grp.length > 1 && (t - lastNST) < (d === 2 ? 0.20 : d === 3 ? 0.15 : 0.24)) grp.length = 1;
+    // Keep rhythmic breath right after slide completion or simultaneous chord
+    const postSlideGap = beat * (d === 3 ? 0.45 : 0.70);
+    const postChordGap = beat * (d === 3 ? 0.44 : d === 2 ? 0.45 : 0.70);
+    if (!hasHold && (t - lastSlideFinishT) < postSlideGap) continue;
+    if (!hasHold && lastWasChord && (t - lastNST) < postChordGap) continue;
+    if (!hasHold && (t - lastNST) < minTapGap - 0.004) continue;
+    if (!hasHold && grp.length > 1 && (t - lastNST) < postChordGap) grp.length = 1;
     if (!hasHold && (keptNS.length + grp.length > maxNS1s || keptAll.length + grp.length > maxTot1s || keptNS05.length + grp.length > maxNS05s)) {
       if (grp.length > 1 && keptNS.length + 1 <= maxNS1s && keptAll.length + 1 <= maxTot1s && keptNS05.length + 1 <= maxNS05s) grp.length = 1;
       else continue;
@@ -3711,7 +3740,7 @@ function refineNoteLanes(notes, d, seed) {
   notes.length = 0;
   for (const grp of groups) for (const n of grp) notes.push(n);
 
-  const minSameGap = [0.34, 0.29, 0.23, 0.18][d];
+  const minSameGap = [Math.max(0.28, beat * 0.85), Math.max(0.22, beat * 0.72), Math.max(0.16, beat * 0.50), Math.max(0.14, beat * 0.45)][d];
   const holdUntil = Array(9).fill(-9);
   const lastUsed = Array(9).fill(-9);
   const laneCount = Array(9).fill(0);
@@ -3966,11 +3995,11 @@ function genChart(song, d) {
   const totalSteps = Math.floor((maxNoteEnd - startT) / stepSec);
   const holdP = [0.13, 0.14, 0.11, 0.10][d];
   const pairP = [0, 0.035, 0.085, 0.28][d];
-  const minTapDt = [0.28, 0.158, 0.158, 0.128][d];
-  const maxWinNotes = [4, 5, 6, 9][d];
+  const minTapDt = [fast ? beat * 0.90 : beat * 0.46, beat * 0.46, beat * 0.45, beat * 0.23][d];
+  const maxWinNotes = [4, 5, 7, 10][d];
 
   const notes = [];
-  let last = 4, lastHoldEnd = -9, lastTapT = -9, lastBurstT = -9, lastChordT = -9;
+  let last = 4, lastHoldEnd = -9, lastTapT = -9, lastBurstT = -9, lastBurstEndT = -9, lastChordT = -9;
   let stairDir = 1, stairRem = 0, consec8 = 0;
 
   for (let idx = 0; idx <= totalSteps; idx++) {
@@ -4002,12 +4031,13 @@ function genChart(song, d) {
     }
 
     if (stairRem <= 0 && (t - lastTapT) < minTapDt - 0.004) continue;
-    if (t < lastHoldEnd + (d === 3 ? 0.04 : 0.08)) continue;
+    if (stairRem <= 0 && (t - lastBurstEndT) < beat * 0.44) continue;
+    if (t < lastHoldEnd + beat * (d === 3 ? 0.22 : 0.42)) continue;
 
     // Limit consecutive off-beat 8th chains per difficulty
     if (d === 1 && !on1 && consec8 >= 1) { consec8 = 0; continue; }
     if (d === 2 && !on1) {
-      if (t - lastChordT < beat * 0.65) continue;
+      if (t - lastChordT < beat * 0.45) continue;
       if (consec8 >= (high ? 3 : 2)) { consec8 = 0; continue; }
     }
     if (d === 3 && !on1) {
@@ -4053,8 +4083,9 @@ function genChart(song, d) {
       if (lane === last) { stairDir *= -1; lane = clamp(last + stairDir, loLane, hiLane); }
       stairRem--;
       isBurst = true;
+      if (stairRem === 0) lastBurstEndT = t;
     } else {
-      if (d === 3 && (high || med) && on8 && (t - lastBurstT) >= 1.9 && t >= lastHoldEnd + 0.24 && R() < (high ? 0.38 : 0.24)) {
+      if (d === 3 && (high || med) && on8 && (t - lastBurstT) >= Math.max(1.8, beat * 5.0) && t >= lastHoldEnd + beat * 0.95 && R() < (high ? 0.38 : 0.24)) {
         stairDir = last <= 4 ? 1 : -1;
         stairRem = R() < 0.45 ? 3 : 4;
         lastBurstT = t;
@@ -4066,7 +4097,7 @@ function genChart(song, d) {
     }
 
     let len = 0;
-    if (on1 && !isBurst && stairRem === 0 && t - lastHoldEnd >= 0.95 && R() < (quiet ? holdP * 1.4 : holdP)) {
+    if (on1 && !isBurst && stairRem === 0 && t - lastHoldEnd >= Math.max(0.85, beat * 2.5) && R() < (quiet ? holdP * 1.4 : holdP)) {
       const candLen = +((R() < 0.55 ? 1 : 2) * beat).toFixed(3);
       if (t + candLen <= maxNoteEnd - 0.15) { len = candLen; lastHoldEnd = t + len; }
     }
@@ -4078,8 +4109,8 @@ function genChart(song, d) {
     last = lane;
     lastTapT = t;
 
-    const chordGapOk = d === 2 ? (t - lastChordT >= 1.15) : d === 3 ? (t - lastChordT >= 0.42) : true;
-    if (len === 0 && !isBurst && stairRem === 0 && chordGapOk && (t - lastBurstT >= 0.30) && (on1 || (d === 3 && high && R() < 0.45)) && R() < (pairP * (high ? 1.15 : quiet ? 0.45 : 0.85))) {
+    const chordGapOk = d === 2 ? (t - lastChordT >= beat * 3.0) : d === 3 ? (t - lastChordT >= beat * 1.0) : true;
+    if (len === 0 && !isBurst && stairRem === 0 && chordGapOk && (t - lastBurstT >= beat) && (on1 || (d === 3 && high && R() < 0.45)) && R() < (pairP * (high ? 1.15 : quiet ? 0.45 : 0.85))) {
       let winCount = 0;
       for (let k = notes.length - 1; k >= 0; k--) {
         if (t - notes[k].t > 1.0) break;
@@ -4095,19 +4126,21 @@ function genChart(song, d) {
     }
   }
 
-  const finT = +maxNoteEnd.toFixed(3);
-  if (finT - lastTapT >= 0.25 && finT >= lastHoldEnd + 0.18) {
+  const halfBeat = beat * 0.5;
+  const finK = Math.floor((maxNoteEnd - startT) / halfBeat);
+  const finT = +(startT + finK * halfBeat).toFixed(3);
+  if (finT > startT && finT - lastTapT >= halfBeat * 0.9 && finT >= lastHoldEnd + beat * 0.45) {
     notes.push({ t: finT, lane: d >= 2 ? 0 : 2, len: 0, endT: finT, state: 0 });
     if (d >= 1) notes.push({ t: finT, lane: d >= 2 ? 8 : 6, len: 0, endT: finT, state: 0 });
   }
   notes.forEach(n => delete n._burst);
-  const refined = refineNoteLanes(notes, d, song.seed * 131 + d * 17 + 99);
+  const refined = refineNoteLanes(notes, d, song.seed * 131 + d * 17 + 99, bpm, startT);
 
-  // Ensure every Master chart meets >= 550 notes comfortably across all 9 buttons (0..8)
+  // Ensure every Master chart meets >= 550 notes comfortably while staying 100% on the beat grid
   const targetM = 558 + (song.seed % 25);
   if (d === 3 && refined.length < targetM) {
     const holds = refined.filter(n => n.len > 0);
-    const hasHoldAt = t => holds.some(h => t >= h.t - 0.12 && t <= h.endT + 0.18);
+    const hasHoldAt = t => holds.some(h => t >= h.t - 0.12 && t <= h.endT + Math.max(0.16, beat * 0.45));
     const lCounts = Array(9).fill(0);
     for (const x of refined) lCounts[x.lane]++;
     const winOk = (t, add = 1) => {
@@ -4133,7 +4166,7 @@ function genChart(song, d) {
       if (n.len > 0 || n.slide || n.lane === 4 || hasHoldAt(n.t)) continue;
       const prevT = ti > 0 ? +times[ti - 1] : -9;
       const nextT = ti + 1 < times.length ? +times[ti + 1] : 9999;
-      if (n.t - prevT < 0.16 || nextT - n.t < 0.16) continue;
+      if (n.t - prevT < beat * 0.45 || nextT - n.t < beat * 0.45) continue;
       if (!winOk(n.t, 1)) continue;
       const oppCands = n.lane < 4 ? [8, 7, 6, 5] : [0, 1, 2, 3];
       oppCands.sort((a, b) => lCounts[a] - lCounts[b]);
@@ -4155,35 +4188,41 @@ function genChart(song, d) {
       grp.push(added);
       lCounts[pickedOpp]++;
     }
-    // Pass 2: if still < targetM, fill clean off-beat gaps favoring least-used safe lanes across 0..8
-    for (const minGap of [0.30, 0.26]) {
+    // Pass 2: if still < targetM, fill clean 8th/quarter beat grid slots (never off-grid midpoints)
+    const gridSlots = Math.floor((maxNoteEnd - 0.25 - startT) / halfBeat);
+    const usedTimes = new Set(refined.map(x => x.t.toFixed(3)));
+    for (const minBeatGap of [0.92, 0.46]) {
       if (refined.length >= targetM) break;
       refined.sort((a, b) => a.t - b.t || a.lane - b.lane);
-      const snap = refined.slice();
-      for (let i = 0; i < snap.length - 1 && refined.length < targetM; i++) {
-        const a = snap[i], b = snap[i + 1];
-        const gap = b.t - a.t;
-        if (gap >= minGap && gap <= 0.85) {
-          const mt = +((a.t + b.t) * 0.5).toFixed(3);
-          if (mt > maxNoteEnd - 0.25 || hasHoldAt(mt) || !winOk(mt, 1)) continue;
-          if (refined.some(x => Math.abs(x.t - mt) < 0.125)) continue;
-          const pool = a.lane <= 3 ? [8, 7, 6, 5] : (a.lane >= 5 ? [0, 1, 2, 3] : (i % 2 ? [0, 1, 2] : [8, 7, 6]));
-          pool.sort((u, v) => lCounts[u] - lCounts[v]);
-          let candLane = -1;
-          for (const c of pool) {
-            const cornerBad = refined.some(x => {
-              if (Math.abs(x.t - mt) >= 0.25) return false;
-              if (c < 4 && x.lane < 4 && (c === 0 || x.lane === 0) && Math.abs(x.lane - c) > 2) return true;
-              if (c > 4 && x.lane > 4 && (c === 8 || x.lane === 8) && Math.abs(x.lane - c) > 2) return true;
-              return false;
-            });
-            if (cornerBad) continue;
-            if (!refined.some(x => x.lane === c && Math.abs(x.t - mt) < 0.20)) { candLane = c; break; }
-          }
-          if (candLane >= 0) {
-            refined.push({ t: mt, lane: candLane, len: 0, endT: mt, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 });
-            lCounts[candLane]++;
-          }
+      const minGapSec = Math.max(0.14, beat * minBeatGap);
+      for (let gk = 0; gk <= gridSlots && refined.length < targetM; gk++) {
+        const mt = +(startT + gk * halfBeat).toFixed(3);
+        if (usedTimes.has(mt.toFixed(3))) continue;
+        if (mt > maxNoteEnd - 0.25 || hasHoldAt(mt) || !winOk(mt, 1)) continue;
+        if (minBeatGap > 0.8 && songEnergyAt(song, mt) < 0.35) continue;
+        if (refined.some(x => Math.abs(x.t - mt) < (x.slide ? Math.max(0.24, beat * 0.48) : minGapSec))) continue;
+        let prevN = null;
+        for (let ri = refined.length - 1; ri >= 0; ri--) {
+          if (refined[ri].t < mt) { prevN = refined[ri]; break; }
+        }
+        const pLane = prevN ? prevN.lane : 4;
+        const pool = pLane <= 3 ? [8, 7, 6, 5] : (pLane >= 5 ? [0, 1, 2, 3] : (gk % 2 ? [0, 1, 2] : [8, 7, 6]));
+        pool.sort((u, v) => lCounts[u] - lCounts[v]);
+        let candLane = -1;
+        for (const c of pool) {
+          const cornerBad = refined.some(x => {
+            if (Math.abs(x.t - mt) >= 0.25) return false;
+            if (c < 4 && x.lane < 4 && (c === 0 || x.lane === 0) && Math.abs(x.lane - c) > 2) return true;
+            if (c > 4 && x.lane > 4 && (c === 8 || x.lane === 8) && Math.abs(x.lane - c) > 2) return true;
+            return false;
+          });
+          if (cornerBad) continue;
+          if (!refined.some(x => x.lane === c && Math.abs(x.t - mt) < 0.20)) { candLane = c; break; }
+        }
+        if (candLane >= 0) {
+          refined.push({ t: mt, lane: candLane, len: 0, endT: mt, state: 0, slide: false, slideGroup: null, slideIdx: 0, slideDir: null, prevLane: -1, nextLane: -1 });
+          usedTimes.add(mt.toFixed(3));
+          lCounts[candLane]++;
         }
       }
     }
@@ -4238,6 +4277,16 @@ async function startLive(){
   const tasks=[];
   if(resolveChartPath(song,diff)&&!EXTERNAL_CHARTS[cacheKey])tasks.push(loadExternalChart(song,diff));
   if(!song.audioDur)tasks.push(probeAudioDuration(song));
+  if(audioPlayer&&audioPlayer.readyState<2){
+    tasks.push(new Promise(res=>{
+      let done=false;
+      const fin=()=>{if(done)return;done=true;audioPlayer.removeEventListener('canplay',fin);audioPlayer.removeEventListener('error',fin);clearTimeout(tm);res()};
+      const tm=setTimeout(fin,2500);
+      if(audioPlayer.readyState>=2){fin();return}
+      audioPlayer.addEventListener('canplay',fin,{once:true});
+      audioPlayer.addEventListener('error',fin,{once:true});
+    }));
+  }
   if(!song.coverImg||!song.coverImg.complete||song.coverImg.naturalWidth===0){
     tasks.push(loadImg(song.cover).then(img=>{if(img&&img.naturalWidth>0)song.coverImg=img}));
   }
@@ -4350,7 +4399,7 @@ function release(lane){
   for(const n of G.notes){
     if(n.lane===lane&&n.state===1){
       n.state=2;
-      if(now>=n.endT-0.2){G.fx.push({lane,t:ac.currentTime,j:0});hitSound(1)}
+      if(now>=n.endT-0.18){G.fx.push({lane,t:ac.currentTime,j:0});hitSound(Math.abs(now-n.endT)<=WIN[0]?0:1)}
       else{G.combo=0;G.cnt[3]++;G.hp-=1;G.jtxt=3;G.jt=ac.currentTime;if(G.hp<=0){finish(false);return}}
     }
   }
@@ -4363,22 +4412,24 @@ function update(){
   }
   if(G.aStarted&&audioPlayer){
     if(audioPlayer.ended){finish(true);return}
-    if(!audioPlayer.paused&&audioPlayer.readyState>=2&&audioPlayer.currentTime>0.05){
+    if(!audioPlayer.paused&&audioPlayer.currentTime<=0.01&&now>=0&&now<0.6){
+      G.t0=ac.currentTime+TIMING_OFFSET;now=gt();G.now=now;
+    }else if(!audioPlayer.paused&&audioPlayer.readyState>=2&&audioPlayer.currentTime>0.01){
       const syncTarget=audioPlayer.currentTime-TIMING_OFFSET;
       const diff=syncTarget-now;
-      if(Math.abs(diff)>0.08){G.t0=ac.currentTime-syncTarget;now=gt();G.now=now}
-      else if(Math.abs(diff)>0.02){G.t0-=diff*0.25;now=gt();G.now=now}
+      if(Math.abs(diff)>0.05){G.t0=ac.currentTime-syncTarget;now=gt();G.now=now}
+      else if(Math.abs(diff)>0.004){G.t0-=diff*0.22;now=gt();G.now=now}
     }
   }
   for(const n of G.notes){
     if(n.state===0){
       if(G.auto&&now>=n.t){G.press[n.lane]=ac.currentTime;hitNote(n,0,n.slide&&n.slideIdx>0);if(G.state!=='play')return}
-      else if(n.slide&&n.slideIdx>0&&G.down[n.lane]>0&&now>=n.t-0.045&&now<=n.t+0.25&&(G.slideActive.has(n.slideGroup)||G.pointers.size>0)){
+      else if(n.slide&&n.slideIdx>0&&G.down[n.lane]>0&&now>=n.t-0.015&&now<=n.t+0.25&&(G.slideActive.has(n.slideGroup)||G.pointers.size>0)){
         G.press[n.lane]=ac.currentTime;hitNote(n,0,true);if(G.state!=='play')return;
       }
       else if(now>n.t+0.25){n.state=2;applyJudge(4,-1);if(G.state!=='play')return}
     }else if(n.state===1){
-      if(now>=n.endT+(G.auto?0:0.04)&&(G.auto||G.down[n.lane]>0)){n.state=2;G.fx.push({lane:n.lane,t:ac.currentTime,j:0});hitSound(1)}
+      if(now>=n.endT+(G.auto?0:0.03)&&(G.auto||G.down[n.lane]>0)){n.state=2;G.fx.push({lane:n.lane,t:ac.currentTime,j:0});hitSound(0)}
       else if(now>n.endT+0.3){n.state=2}
     }
   }
@@ -4548,7 +4599,7 @@ function resume(){
         G.t0=ac.currentTime-G.now;
         G.state='play';
         if(audioPlayer&&G.aStarted){
-          try{if(Math.abs(audioPlayer.currentTime-G.now)>0.05)audioPlayer.currentTime=Math.max(0,G.now)}catch(e){}
+          try{const targetT=Math.max(0,G.now+TIMING_OFFSET);if(Math.abs(audioPlayer.currentTime-targetT)>0.03)audioPlayer.currentTime=targetT}catch(e){}
           audioPlayer.play().catch(()=>{});
         }
       });
@@ -4570,7 +4621,7 @@ function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r)
 function star(x,y,r,col){cx.fillStyle=col;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}cx.closePath();cx.fill()}
 function drawBG(t){
   cx.fillStyle='rgba(8,10,28,.55)';cx.fillRect(-OX,0,SW,H);
-  const beat=60/G.song.bpm,ph=((t%beat)+beat)%beat/beat;
+  const rel=t-(G.song.startSec||0),beat=60/G.song.bpm,ph=((rel%beat)+beat)%beat/beat;
   for(let i=0;i<4;i++){
     const ang=Math.sin(ac.currentTime*.6+i*1.7)*.35,x=180+i*270;
     const bc=(MEM[G.order[(i*2+1)%9]]||MEM[0]).col,lg=cx.createLinearGradient(x,0,x+Math.sin(ang)*400,H);lg.addColorStop(0,hexA(bc,.16+.1*(1-ph)));lg.addColorStop(1,hexA(bc,0));
@@ -4863,7 +4914,7 @@ function drawFx(){
   }
 }
 function drawCenter(now){
-  const beat=60/G.song.bpm,ph=((now%beat)+beat)%beat/beat,s=1+.05*(1-ph);
+  const rel=now-(G.song.startSec||0),beat=60/G.song.bpm,ph=((rel%beat)+beat)%beat/beat,s=1+.05*(1-ph);
   cx.save();cx.translate(SPAWN[0],SPAWN[1]);cx.scale(s,s);
   const g=cx.createRadialGradient(-15,-20,5,0,0,68);g.addColorStop(0,'#ff8ccc');g.addColorStop(1,'#c92b86');
   cx.shadowColor='#ff5fb0';cx.shadowBlur=24;cx.fillStyle=g;cx.beginPath();cx.arc(0,0,66,0,7);cx.fill();cx.shadowBlur=0;
