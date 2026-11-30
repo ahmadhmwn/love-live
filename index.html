@@ -1694,6 +1694,57 @@ function rebuildMembers(manifest,scanned){
 }
 rebuildMembers(null,null);
 let CARD_MANIFEST_LOADED=false;
+async function fetchGitHubCards(){
+  try{
+    if(!/\.github\.io$/i.test(location.hostname))return null;
+    const owner=location.hostname.split('.')[0];
+    if(!owner)return null;
+    let parts=location.pathname.split('/').filter(Boolean);
+    if(parts.length&&/\.html?$/i.test(parts[parts.length-1]))parts.pop();
+    const cacheKey='ibl.ghCards.'+location.pathname;
+    try{
+      const cached=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
+      if(cached&&Date.now()-cached.t<300000&&cached.data)return cached.data;
+    }catch(e){}
+    const candidates=[];
+    if(parts.length){
+      const sub=parts.slice(1).join('/');
+      candidates.push({repo:parts[0],prefix:(sub?sub+'/':'')+CARD_DIR});
+    }
+    candidates.push({repo:owner+'.github.io',prefix:(parts.length?parts.join('/')+'/':'')+CARD_DIR});
+    for(const c of candidates){
+      try{
+        const res=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(c.repo)}/git/trees/HEAD?recursive=1`);
+        if(!res.ok)continue;
+        const data=await res.json();
+        if(!data||!Array.isArray(data.tree))continue;
+        const out={};
+        CARD_ATTRS.forEach(a=>{out[a]={};CARD_RARS.forEach(r=>{out[a][r]=[]})});
+        let found=0;
+        const pfxLower=c.prefix.toLowerCase();
+        for(const node of data.tree){
+          if(node.type!=='blob'||!node.path)continue;
+          const p=node.path;
+          if(!p.toLowerCase().startsWith(pfxLower))continue;
+          const rel=p.slice(c.prefix.length);
+          const segs=rel.split('/');
+          if(segs.length!==3)continue;
+          const attr=segs[0].toLowerCase();
+          const rar=segs[1].toUpperCase();
+          const file=segs[2];
+          if(!out[attr]||!out[attr][rar]||!CARD_IMG_RE.test(file))continue;
+          out[attr][rar].push({file,uri:p.slice(c.prefix.length-CARD_DIR.length)});
+          found++;
+        }
+        if(found>0){
+          try{sessionStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),data:out}))}catch(e){}
+          return out;
+        }
+      }catch(e){}
+    }
+  }catch(e){}
+  return null;
+}
 async function loadExternalCards(force){
   if(CARD_MANIFEST_LOADED&&!force)return false;
   if(CARD_MANIFEST_LOADED&&UK&&MEM.length){
@@ -1723,6 +1774,17 @@ async function loadExternalCards(force){
     });
   });
   await Promise.all([manifestP,...scanPs]);
+  const hasScanned=CARD_ATTRS.some(a=>CARD_RARS.some(r=>scanned[a]&&scanned[a][r]&&scanned[a][r].length>0));
+  if(!manifest&&!hasScanned){
+    const ghScanned=await fetchGitHubCards();
+    if(ghScanned){
+      CARD_ATTRS.forEach(a=>{
+        CARD_RARS.forEach(r=>{
+          if(ghScanned[a]&&ghScanned[a][r]&&ghScanned[a][r].length)scanned[a][r]=ghScanned[a][r];
+        });
+      });
+    }
+  }
   const changed=rebuildMembers(manifest,scanned);
   CARD_MANIFEST_LOADED=true;
   if(UK&&changed){applyProfile({keepView:true});save();}
