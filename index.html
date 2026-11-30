@@ -11,6 +11,7 @@
 <meta name="description" content="Idol rhythm game with external JSON chart support from assets/songs/charts/.">
 <meta property="og:title" content="Idol Beat Live">
 <meta property="og:description" content="Idol rhythm game with external JSON chart support from assets/songs/charts/.">
+<meta name="gh-repo" content="ahmadhmwn/love-live">
 <style>
 /* =========================================================
    BAGIAN 1: CSS ASLI
@@ -1670,8 +1671,10 @@ function rebuildMembers(manifest,scanned){
       });
     }
     CARD_ATTRS.forEach(attr=>{
+      const attrObj=manifest[attr]||manifest[Object.keys(manifest).find(k=>k.toLowerCase()===attr)]||null;
+      if(!attrObj||typeof attrObj!=='object')return;
       CARD_RARS.forEach(rar=>{
-        const nested=manifest[attr]&&manifest[attr][rar];
+        const nested=attrObj[rar]||attrObj[Object.keys(attrObj).find(k=>k.toUpperCase()===rar)]||null;
         if(Array.isArray(nested))extraBySlot[attr][rar].push(...nested);
       });
     });
@@ -1694,27 +1697,66 @@ function rebuildMembers(manifest,scanned){
 }
 rebuildMembers(null,null);
 let CARD_MANIFEST_LOADED=false;
+function hasExtraCards(manifest,scanned){
+  if(CARD_ATTRS.some(a=>CARD_RARS.some(r=>scanned&&scanned[a]&&Array.isArray(scanned[a][r])&&scanned[a][r].some(x=>{
+    const f=String(typeof x==='string'?x:(x&&(x.file||x.src||x.uri)||'')).split('/').pop();
+    return f&&CARD_IMG_RE.test(f)&&!DEFAULT_CARD_KEYS.has(`${a}/${r}/${f}`);
+  }))))return true;
+  if(!manifest||typeof manifest!=='object')return false;
+  const flat=Array.isArray(manifest)?manifest:(Array.isArray(manifest.cards)?manifest.cards:null);
+  if(flat&&flat.some(raw=>{
+    const item=typeof raw==='string'?{file:raw}:(raw||{});
+    const src=String(item.file||item.src||item.uri||'');
+    const parts=src.split('/').filter(Boolean);
+    const attr=String(item.attr||parts.find(p=>CARD_ATTRS.includes(p.toLowerCase()))||'').toLowerCase();
+    const rar=String(item.rar||item.rarity||parts.find(p=>CARD_RARS.includes(p.toUpperCase()))||'').toUpperCase();
+    const file=src.split('/').pop();
+    return file&&CARD_IMG_RE.test(file)&&CARD_ATTRS.includes(attr)&&CARD_RARS.includes(rar)&&!DEFAULT_CARD_KEYS.has(`${attr}/${rar}/${file}`);
+  }))return true;
+  return CARD_ATTRS.some(a=>{
+    const attrObj=manifest[a]||manifest[Object.keys(manifest).find(k=>k.toLowerCase()===a)]||null;
+    if(!attrObj||typeof attrObj!=='object')return false;
+    return CARD_RARS.some(r=>{
+      const arr=attrObj[r]||attrObj[Object.keys(attrObj).find(k=>k.toUpperCase()===r)]||null;
+      return Array.isArray(arr)&&arr.some(raw=>{
+        const item=typeof raw==='string'?{file:raw}:(raw||{});
+        const file=String(item.file||item.src||item.uri||'').split('/').pop();
+        return file&&CARD_IMG_RE.test(file)&&!DEFAULT_CARD_KEYS.has(`${a}/${r}/${file}`);
+      });
+    });
+  });
+}
 async function fetchGitHubCards(){
   try{
-    if(!/\.github\.io$/i.test(location.hostname))return null;
-    const owner=location.hostname.split('.')[0];
-    if(!owner)return null;
-    let parts=location.pathname.split('/').filter(Boolean);
-    if(parts.length&&/\.html?$/i.test(parts[parts.length-1]))parts.pop();
-    const cacheKey='ibl.ghCards.'+location.pathname;
+    if(/^(localhost|127\.0\.0\.1)$/i.test(location.hostname))return null;
+    const cacheKey='ibl.ghCards.'+location.hostname+'.'+location.pathname;
     try{
       const cached=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
       if(cached&&Date.now()-cached.t<300000&&cached.data)return cached.data;
     }catch(e){}
     const candidates=[];
-    if(parts.length){
-      const sub=parts.slice(1).join('/');
-      candidates.push({repo:parts[0],prefix:(sub?sub+'/':'')+CARD_DIR});
+    if(/\.github\.io$/i.test(location.hostname)){
+      const owner=location.hostname.split('.')[0];
+      let parts=location.pathname.split('/').filter(Boolean);
+      if(parts.length&&/\.html?$/i.test(parts[parts.length-1]))parts.pop();
+      if(owner&&parts.length){
+        const sub=parts.slice(1).join('/');
+        candidates.push({owner,repo:parts[0],prefix:(sub?sub+'/':'')+CARD_DIR});
+      }
+      if(owner)candidates.push({owner,repo:owner+'.github.io',prefix:(parts.length?parts.join('/')+'/':'')+CARD_DIR});
     }
-    candidates.push({repo:owner+'.github.io',prefix:(parts.length?parts.join('/')+'/':'')+CARD_DIR});
+    const metaEl=document.querySelector('meta[name="gh-repo"]');
+    const ghSpec=String(window.GH_REPO||(metaEl&&metaEl.getAttribute('content'))||'').trim();
+    if(ghSpec.includes('/')){
+      const segs=ghSpec.split('/').filter(Boolean);
+      if(segs.length>=2){
+        const owner=segs[0],repo=segs[1],sub=segs.slice(2).join('/');
+        candidates.push({owner,repo,prefix:(sub?sub+'/':'')+CARD_DIR});
+      }
+    }
     for(const c of candidates){
       try{
-        const res=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(c.repo)}/git/trees/HEAD?recursive=1`);
+        const res=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/git/trees/HEAD?recursive=1`);
         if(!res.ok)continue;
         const data=await res.json();
         if(!data||!Array.isArray(data.tree))continue;
@@ -1774,8 +1816,7 @@ async function loadExternalCards(force){
     });
   });
   await Promise.all([manifestP,...scanPs]);
-  const hasScanned=CARD_ATTRS.some(a=>CARD_RARS.some(r=>scanned[a]&&scanned[a][r]&&scanned[a][r].length>0));
-  if(!manifest&&!hasScanned){
+  if(!hasExtraCards(manifest,scanned)){
     const ghScanned=await fetchGitHubCards();
     if(ghScanned){
       CARD_ATTRS.forEach(a=>{
