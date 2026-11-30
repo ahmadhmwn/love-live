@@ -36,13 +36,13 @@ love-live/
    # Or using Node.js (http-server)
      npx http-server
 
-🎮 How to Use
+## 🎮 How to Use
 Open the application in your browser.
 1. Log in to start a session.
 2. Use the scout feature to obtain new cards.
 3. Collect and manage the cards you've obtained.
 
-🤝 Contributing
+## 🤝 Contributing
 Contributions are very welcome! Please:
 1. Fork this repository.
 2. Create a new feature branch (git checkout -b new-feature).
