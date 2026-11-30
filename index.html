@@ -67,14 +67,21 @@ button{font-family:inherit;cursor:pointer;border:0}
 
 #scrLogin .lgLogo{position:absolute;left:0;right:0;top:40px;text-align:center;color:#fff;font-weight:900;font-size:64px;font-style:italic;text-shadow:0 4px 0 #c2217a,0 8px 20px rgba(0,0,0,.4);z-index:2}
 #scrLogin .lgLogo img{margin:0 auto}
-.lgCard{position:absolute;left:360px;top:150px;width:440px;background:rgba(255,255,255,.93);border-radius:22px;padding:26px 30px 22px;box-shadow:0 10px 40px rgba(30,10,80,.45);z-index:3;color:#3a3d55}
-.lgCard h3{margin:0 0 10px;font-size:28px;color:#d11f78}
-.lgCard label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
-.lgCard input{width:100%;height:48px;border-radius:12px;border:2px solid #b9b6e6;padding:0 14px;font-size:20px;outline:0;background:#fff;color:#334}
+.lgCard{position:absolute;left:350px;top:92px;width:460px;background:rgba(255,255,255,.94);border-radius:18px;padding:20px 26px 18px;box-shadow:0 10px 40px rgba(30,10,80,.45);z-index:3;color:#3a3d55}
+.lgCard h3{margin:0 0 8px;font-size:26px;color:#d11f78}
+.lgCard label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.lgCard input{width:100%;height:44px;border-radius:10px;border:2px solid #b9b6e6;padding:0 14px;font-size:19px;outline:0;background:#fff;color:#334}
 .lgCard input:focus{border-color:#e0207f}
-#lgErr{min-height:22px;color:#d11f4f;font-weight:700;font-size:15px;margin:8px 0 2px}
-.lgCard .big{width:100%;margin-top:8px;height:64px;font-size:24px}
-.lgNote{font-size:12px;color:#777;margin-top:12px;line-height:1.5}
+#lgErr{min-height:20px;color:#d11f4f;font-weight:700;font-size:14px;margin:6px 0 2px}
+.lgCard .big{width:100%;margin-top:8px;height:54px;font-size:22px}
+#lgSavedWrap{margin-top:12px;padding-top:10px;border-top:1px solid #d9dcef}
+.lgSavedLbl{font-size:12px;font-weight:800;color:#5a6080;margin-bottom:6px;letter-spacing:.3px}
+#lgSavedList{display:flex;flex-direction:column;gap:6px;max-height:132px;overflow-y:auto}
+.lgSavedBtn{width:100%;padding:7px 10px;border-radius:6px;border:1.5px solid #cfd5eb;background:#f4f6fc;color:#2b3048;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-size:13px;font-weight:700;transition:border-color .12s,background .12s}
+.lgSavedBtn:hover{border-color:#e0207f;background:#fff5fa}
+.lgSavedBtn b{font-size:14px;color:#d11f78}
+.lgSavedMeta{font-size:12px;font-weight:700;color:#4f5675;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lgNote{font-size:12px;color:#777;margin-top:10px;line-height:1.45}
 .devBadge{position:absolute;left:30px;top:24px;z-index:6;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px 0 12px;border-radius:14px;background:rgba(16,12,40,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.42);box-shadow:0 4px 16px rgba(0,0,0,.35);color:#fff;text-decoration:none;touch-action:manipulation;transition:transform .15s,border-color .15s,background .15s}
 .devBadge:hover{transform:translateY(-1px);border-color:#ff7cc0;background:rgba(28,16,60,.92)}
 .devBadge:active{transform:translateY(1px)}
@@ -154,7 +161,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #hmName img{width:20px;height:20px;object-fit:contain;flex-shrink:0}
 #hmName b{font-size:17px;font-weight:800}
 .hmRar{font-size:12px;font-weight:800;font-style:italic;padding:1px 7px;border-radius:4px;background:linear-gradient(90deg,#8a32c8,#d86bd8)}
-.hmRar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.hmRar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}
+.hmRar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.hmRar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.hmRar.SSR{background:linear-gradient(90deg,#e03b8b,#ff85c0,#66b2ff)}
 #hmDetBtn{margin-left:auto;height:26px;padding:0 10px;border-radius:5px;background:linear-gradient(180deg,#ff6ab4,#e0207f);color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25);flex-shrink:0}
 #hmBubble .hmSay{padding:11px 14px 13px;font-size:16px;line-height:1.4;font-weight:700;color:#353954;min-height:66px;display:flex;align-items:center}
 #hmRec{position:absolute;right:96px;bottom:134px;width:274px;background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:12px;padding:10px 12px;box-shadow:0 8px 22px rgba(15,10,45,.34);color:#2f334c;z-index:6}
@@ -208,7 +215,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .mc img{width:100%;height:100%;object-fit:cover;display:block}
 .mc.lock{filter:grayscale(1) brightness(.5)}
 .mr{position:absolute;left:0;top:0;height:20px;min-width:52px;padding-left:6px;color:#fff;font-weight:800;font-size:14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);font-style:italic;line-height:20px;background:linear-gradient(90deg,#8a32c8,#d86bd8)}
-.mr.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.mr.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}
+.mr.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.mr.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.mr.SSR{background:linear-gradient(90deg,#e03b8b,#ff85c0,#66b2ff)}
 .ma{position:absolute;right:0;top:0;width:24px;height:22px;color:#fff;font-size:14px;text-align:center;line-height:22px;border-radius:0 0 0 8px}
 .ml{position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(transparent,rgba(30,30,40,.9));color:#fff;font-size:14px;text-align:center;line-height:30px}
 .mq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;color:#fff;font-weight:900}
@@ -217,10 +224,62 @@ button{font-family:inherit;cursor:pointer;border:0}
 .mcLogo.cardCorner{top:auto;right:auto;left:5px;bottom:28px;width:24px;height:24px;padding:3px}
 .mcLogo img{width:100%;height:100%;object-fit:contain;display:block}
 #mbCount{position:absolute;right:130px;top:92px;color:#fff;font-size:22px;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.4)}
-.swr{display:flex;align-items:center;gap:10px;padding:6px;border-bottom:1px solid #eee;cursor:pointer;font-size:18px}
-.swr img{width:44px;height:56px;border-radius:6px;object-fit:cover}
-.swr span{margin-left:auto;font-weight:700}
-.swr em{font-size:12px;color:#d11f78;margin-left:8px;font-style:normal}
+.swTop{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-right:46px;margin-bottom:8px}
+.swTitleWrap{display:flex;align-items:baseline;gap:12px;min-width:0}
+.swTitle{margin:0;font-size:22px;font-weight:800;color:#d11f78;line-height:1.1;white-space:nowrap}
+.swMeta{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#4a5270;font-variant-numeric:tabular-nums;white-space:nowrap}
+.swMeta img{width:17px;height:17px;object-fit:contain;vertical-align:-3px}
+.swTopActs{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#mbox.swapModal .swActBtn{margin-top:0;width:auto;height:34px;padding:0 14px;border-radius:2px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;background:#eef2fb;color:#2e3a59;border:1px solid #cfd8ec;transition:transform .12s,background .12s}
+#mbox.swapModal .swActBtn:hover{background:#e2e9f8}
+#mbox.swapModal .swActBtn:active{transform:scale(.97)}
+#mbox.swapModal .swActBtn.pri{background:linear-gradient(#ff5fb0,#e0207f);color:#fff;border-color:#d11f78}
+.swDeck{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;padding:7px;background:#eef2fa;border:1px solid #d5ddf0;border-radius:2px;margin-bottom:8px}
+#mbox.swapModal .swSlot{position:relative;height:96px;border-radius:2px;overflow:hidden;border:2px solid #c4cfe8;background:#1e2338;cursor:pointer;transition:transform .14s cubic-bezier(.16,1,.3,1),box-shadow .14s;padding:0;margin-top:0;width:100%;display:block}
+#mbox.swapModal .swSlot:hover{transform:translateY(-2px)}
+#mbox.swapModal .swSlot.cur{border-color:#e0207f;box-shadow:0 0 0 2px rgba(224,32,127,.35),0 4px 12px rgba(224,32,127,.22);transform:translateY(-2px)}
+.swSlot img.swSImg{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.swSlot .swSRar{position:absolute;left:0;top:0;height:17px;min-width:34px;padding:0 8px 0 5px;color:#fff;font-weight:800;font-size:11px;font-style:italic;line-height:17px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);background:linear-gradient(90deg,#8a32c8,#d86bd8)}
+.swSlot .swSRar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.swSlot .swSRar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.swSlot .swSRar.SSR{background:linear-gradient(90deg,#e03b8b,#ff85c0,#66b2ff)}
+.swSlot .swSAttr{position:absolute;right:2px;top:2px;width:18px;height:18px;background:rgba(15,18,34,.78);border-radius:2px;padding:2px}
+.swSlot .swSAttr img{width:100%;height:100%;object-fit:contain;display:block}
+.swSlot .swSCtr{position:absolute;left:0;right:0;top:18px;background:rgba(214,61,147,.92);color:#fff;font-size:10px;font-weight:800;letter-spacing:.6px;text-align:center;line-height:14px}
+.swSlot .swSBtm{position:absolute;left:0;right:0;bottom:0;padding:12px 5px 3px;background:linear-gradient(transparent,rgba(12,15,30,.92) 48%);color:#fff;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.swSlot.cur .swSBtm{background:linear-gradient(transparent,rgba(176,20,96,.95) 48%)}
+.swBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:nowrap}
+.swSeg{display:flex;align-items:center;gap:4px;background:#eef2fb;padding:3px;border-radius:2px;border:1px solid #d5ddf0}
+#mbox.swapModal .swTab{margin-top:0;width:auto;height:28px;padding:0 10px;border-radius:2px;background:transparent;color:#4a5270;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:background .12s,color .12s}
+#mbox.swapModal .swTab img{width:15px;height:15px;object-fit:contain}
+#mbox.swapModal .swTab:hover{color:#1f253d;background:rgba(255,255,255,.7)}
+#mbox.swapModal .swTab.on{background:#fff;color:#d11f78;box-shadow:0 1px 3px rgba(25,35,70,.14)}
+.swRightCtrls{display:flex;align-items:center;gap:8px}
+.swPager{display:flex;align-items:center;gap:4px}
+#mbox.swapModal .swPgBtn{margin-top:0;width:28px;height:28px;padding:0;border-radius:2px;background:#eef2fb;color:#2e3a59;font-size:13px;font-weight:800;border:1px solid #cfd8ec;font-variant-numeric:tabular-nums}
+#mbox.swapModal .swPgBtn.on{background:#3d6bdc;color:#fff;border-color:#3d6bdc}
+#mbox.swapModal .swPgBtn:disabled{opacity:.4;background:#eef2fb;color:#7a829c}
+.swGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;min-height:432px;align-content:start}
+#mbox.swapModal .swCard{position:relative;height:212px;border-radius:2px;border:1.5px solid #c9d4ea;background:#fff;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:left;padding:0;margin-top:0;width:100%;box-shadow:0 2px 5px rgba(25,35,70,.1);transition:transform .14s cubic-bezier(.16,1,.3,1),border-color .14s,box-shadow .14s}
+#mbox.swapModal .swCard:hover{transform:translateY(-2px);border-color:#5b8cf0;box-shadow:0 6px 14px rgba(35,55,120,.18)}
+#mbox.swapModal .swCard:active{transform:scale(.98)}
+#mbox.swapModal .swCard.inUnit{border-color:#4b76e6;box-shadow:0 0 0 1px #4b76e6}
+#mbox.swapModal .swCard.isCur{border-color:#e0207f;box-shadow:0 0 0 2px rgba(224,32,127,.35)}
+.swThumb{position:relative;width:100%;height:142px;flex-shrink:0;background:#1e2338;overflow:hidden}
+.swThumb img.swPhoto{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.swThumb .swRar{position:absolute;left:0;top:0;height:18px;min-width:34px;padding:0 8px 0 5px;color:#fff;font-weight:800;font-size:11px;font-style:italic;line-height:18px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);background:linear-gradient(90deg,#8a32c8,#d86bd8)}
+.swThumb .swRar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.swThumb .swRar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.swThumb .swRar.SSR{background:linear-gradient(90deg,#e03b8b,#ff85c0,#66b2ff)}
+.swThumb .swAttrIco{position:absolute;right:2px;top:2px;width:18px;height:18px;background:rgba(15,18,34,.8);border-radius:2px;padding:2px}
+.swThumb .swAttrIco img{width:100%;height:100%;object-fit:contain;display:block}
+.swUnitBand{position:absolute;left:0;right:0;bottom:0;height:18px;line-height:18px;text-align:center;background:rgba(45,86,196,.92);color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px}
+#mbox.swapModal .swCard.isCur .swUnitBand{background:#d11f78}
+.swInfo{flex:1;min-width:0;width:100%;padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-top:1px solid #dce3f3}
+.swName{font-size:12px;font-weight:800;color:#1f253d;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swSub{font-size:11px;font-weight:600;color:#5b6482;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+.swPowRow{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.swPow{font-size:13px;font-weight:800;color:#1f253d;line-height:1.1;font-variant-numeric:tabular-nums}
+.swDiff{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.swDiff.up{color:#15803d}.swDiff.dn{color:#b91c1c}.swDiff.eq{color:#64748b}
+.swEmpty{grid-column:1 / -1;height:432px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#5b6482;font-size:16px;font-weight:600}
+.swFoot{display:flex;align-items:center;justify-content:space-between;padding-top:7px;margin-top:6px;border-top:1px solid #dde4f3;font-size:12px;font-weight:600;color:#5b6482;font-variant-numeric:tabular-nums}
 .mdW{display:flex;gap:18px}
 .mdW img{width:190px;height:247px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .mdW table{font-size:18px}
@@ -272,6 +331,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #mdHdr{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .mdRar{font-size:56px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-2px;padding-right:4px;flex-shrink:0}
 .mdRar.UR{background:linear-gradient(135deg,#ffd166 0%,#f38bc8 48%,#76b8ff 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(120,70,150,.22))}
+.mdRar.SSR{background:linear-gradient(135deg,#ff70b8 0%,#b86bff 50%,#5cb8ff 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(120,60,150,.2))}
 .mdRar.SR{background:linear-gradient(135deg,#ffe072 0%,#f58a2d 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(160,80,20,.2))}
 .mdRar.R{background:linear-gradient(135deg,#8ec5ff 0%,#447be0 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(40,80,150,.18))}
 .mdNames{display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -358,9 +418,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 #scGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:860px}
 .rc{position:relative;width:150px;height:196px;border-radius:10px;border:3px solid #fff;overflow:hidden;animation:cardIn .55s both;background:#fff}
 .rc img{width:100%;height:100%;object-fit:cover;display:block}
-.rc.SR{box-shadow:0 0 12px #ffb04a;border-color:#ffd9a0}.rc.UR{box-shadow:0 0 18px #ff5fe0,0 0 8px #ffd34a;border-color:#ffe97a}
+.rc.SR{box-shadow:0 0 12px #ffb04a;border-color:#ffd9a0}.rc.SSR{box-shadow:0 0 14px #f570d0;border-color:#ffd0f0}.rc.UR{box-shadow:0 0 18px #ff5fe0,0 0 8px #ffd34a;border-color:#ffe97a}
 .rc .rb{position:absolute;left:0;top:0;padding:0 8px;height:20px;background:#3f7ac8;color:#fff;font-weight:800;font-style:italic;line-height:20px;font-size:14px}
-.rc.SR .rb{background:#f07f2a}.rc.UR .rb{background:#a032c8}
+.rc.SR .rb{background:#f07f2a}.rc.SSR .rb{background:linear-gradient(90deg,#d83090,#6ea8ff)}.rc.UR .rb{background:#a032c8}
 .rc .rn{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,10,60,.92));color:#fff;text-align:center;font-size:16px;font-weight:700;padding-top:20px;line-height:1.2;padding-bottom:3px}
 .rc .nw{position:absolute;right:0;top:0;background:#ff3b8b;color:#fff;font-size:12px;font-weight:900;padding:2px 8px;border-radius:0 0 0 8px;font-style:italic}
 .rc .du{position:absolute;right:0;top:0;background:#555;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:0 0 0 8px}
@@ -388,9 +448,12 @@ button{font-family:inherit;cursor:pointer;border:0}
 .evSong div{flex:1;font-size:22px;font-weight:700}.evSong small{display:block;font-weight:400;color:#889}
 .dfc{display:flex;gap:10px;margin-bottom:12px}
 .dfc button{flex:1;height:48px;border-radius:14px;background:#e3e6f5;color:#556;font-weight:800;font-size:19px}.dfc button.sel{background:#3d6bdc;color:#fff}
-.mrow{display:flex;align-items:center;gap:18px;padding:16px 10px;border-bottom:1px solid #e3e3ef;font-size:25px;font-weight:700;flex-wrap:wrap}
-.mrow .bar{flex:0 0 260px;height:18px;background:#dfe2f2;border-radius:9px;overflow:hidden}.mrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#3fd2c0,#3d8ae0)}
-.mrow span{flex:1;min-width:140px}.mrow em{font-style:normal;width:112px;text-align:right;color:#778;font-size:22px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 240px 110px 168px;align-items:center;gap:16px;padding:15px 10px;border-bottom:1px solid #e3e3ef;font-size:22px;font-weight:700}
+.mrow span{min-width:0;line-height:1.25}
+.mrow .bar{width:240px;height:18px;background:#dfe2f2;border-radius:9px;overflow:hidden}
+.mrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#3fd2c0,#3d8ae0);border-radius:9px;transition:width .25s ease}
+.mrow em{font-style:normal;width:110px;text-align:right;color:#5d6480;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow .mini{width:168px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 
 /* STORY */
 #scrStory{background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.65),transparent 34%),radial-gradient(circle at 84% 78%,rgba(255,255,255,.45),transparent 36%),linear-gradient(155deg,#ffe7d6 0%,#ffcfe3 48%,#c9d8ff 100%)}
@@ -527,9 +590,10 @@ select.fbtn{outline:0}
 .uBtn i{display:flex;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#fff 60%,#d2e4f8);align-items:center;justify-content:center;font-size:36px;font-style:normal;margin:0 auto 2px;color:#444;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .12s}
 .uBtn:active i{transform:scale(.93)}
 #cards{position:absolute;left:16px;top:72px;display:flex;gap:11px}
-.card{position:relative;width:96px;height:262px;border-radius:7px;overflow:hidden;background-size:cover;background-position:center top;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85);cursor:pointer}
+.card{position:relative;width:96px;height:262px;border-radius:7px;overflow:hidden;background-size:cover;background-position:center top;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85);cursor:pointer;transition:transform .14s cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-4px)}
 .card .rar{position:absolute;left:0;top:0;height:22px;min-width:58px;padding-left:6px;color:#fff;font-weight:800;font-size:15px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);font-style:italic;line-height:22px}
-.rar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.rar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.rar.UR{background:linear-gradient(90deg,#8a32c8,#d86bd8)}
+.rar.R{background:linear-gradient(90deg,#3f7ac8,#7fb2ee)}.rar.SR{background:linear-gradient(90deg,#f07f2a,#f8c562)}.rar.SSR{background:linear-gradient(90deg,#e03b8b,#ff85c0,#66b2ff)}.rar.UR{background:linear-gradient(90deg,#8a32c8,#d86bd8)}
 .card .ai{position:absolute;right:0;top:0;width:24px;height:22px;color:#fff;font-size:13px;text-align:center;line-height:22px;border-radius:0 0 0 7px}
 .card .lvl{position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(transparent,rgba(30,30,40,.85));color:#fff;font-size:15px;text-align:center;line-height:26px}
 #centerTag{position:absolute;top:42px;width:96px;text-align:center;color:#fff;font-weight:800;font-size:12px;background:#d63d93;padding:3px 0 9px;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);letter-spacing:.6px;z-index:2;pointer-events:none}
@@ -607,7 +671,9 @@ select.fbtn{outline:0}
 #modal{position:absolute;inset:0;background:rgba(10,10,30,.72);display:none;align-items:center;justify-content:center;z-index:40}
 #modal.on{display:flex}
 #mbox{width:560px;max-height:740px;background:#fff;border-radius:16px;padding:26px 30px;color:#334;box-shadow:0 8px 40px rgba(0,0,0,.5)}
-#mbox h3{margin:0 0 12px;font-size:28px;color:#d11f78}
+#mbox.swapModal{width:1060px;max-width:95%;max-height:754px;padding:14px 18px;border-radius:4px;background:#f8fafe}
+#mbox.swapModal #mClose{display:none}
+#mbox h3{margin:0 0 12px;padding-right:44px;font-size:28px;color:#d11f78}
 #mbox .mb{font-size:20px;line-height:1.7}
 #mbox table{width:100%;border-collapse:collapse;font-size:20px}
 #mbox td{padding:5px 6px;border-bottom:1px solid #eee}
@@ -644,6 +710,11 @@ select.fbtn{outline:0}
 .ldBar { background: url('assets/images/login-loader.png') left center / auto 100% repeat-x !important; animation: shimmer 1.8s linear infinite; }
 @keyframes shimmer { to { background-position: 160px 0; } }
 
+.rc.SSR { animation: cardIn .55s both, ssrGlow 2.2s ease-in-out infinite .6s !important; }
+@keyframes ssrGlow {
+  0%,100% { box-shadow: 0 0 14px #f570d0, 0 0 6px #78b8ff; }
+  50% { box-shadow: 0 0 24px #f570d0, 0 0 14px #78b8ff, 0 0 36px rgba(245,112,208,.45); }
+}
 .rc.UR { animation: cardIn .55s both, urGlow 2s ease-in-out infinite .6s !important; }
 @keyframes urGlow {
   0%,100% { box-shadow: 0 0 18px #ff5fe0, 0 0 8px #ffd34a; }
@@ -651,8 +722,8 @@ select.fbtn{outline:0}
 }
 
 #mbox { position: relative; box-shadow: 0 12px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1) !important; }
-.mExit{position:absolute;right:14px;top:14px;width:38px;height:38px;padding:0;margin:0 !important;background:transparent !important;border-radius:50% !important;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.mExit img{width:100%;height:100%;object-fit:contain;display:block}
+#mbox button.mExit{position:absolute;right:14px;top:14px;width:38px;height:38px;padding:0;margin:0;background:transparent;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:10;display:flex;align-items:center;justify-content:center}
+#mbox button.mExit img{width:100%;height:100%;object-fit:contain;display:block}
 #record .rt { opacity: .9; text-shadow: 0 0 20px rgba(255,255,255,.6), 0 0 4px rgba(255,255,255,.8) !important; }
 #rankBig { text-shadow: 0 6px 0 rgba(0,0,0,.15), 0 0 40px rgba(255,255,255,.7) !important; }
 
@@ -694,7 +765,8 @@ select.fbtn{outline:0}
     <div id="lgErr"></div>
     <button class="big pk" id="btnLogin">Log In / Register</button>
     <button class="big gr" id="btnGuest">Play as Guest</button>
-    <div class="lgNote">New names are registered automatically. Account &amp; progress are saved on this device.</div>
+    <div id="lgSavedWrap" style="display:none"><div class="lgSavedLbl">Saved Accounts on This Device</div><div id="lgSavedList"></div></div>
+    <div class="lgNote">New names are registered automatically. Gems, scouted members, levels &amp; decks are saved per account.</div>
   </div>
 </div></section>
 
@@ -1018,8 +1090,8 @@ const ICO={
   down:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 };
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1800)}
-function showModal(h,body){$('#mbox').innerHTML=`<button class="mExit" id="mExit" title="Close"><img src="assets/button/btn-dashboard-exit.png" alt="Close"></button><h3>${h}</h3><div class="mb">${body}</div><button id="mClose">Close</button>`;$('#modal').classList.add('on');$('#mClose').onclick=closeModal;$('#mExit').onclick=closeModal}
-function closeModal(){$('#modal').classList.remove('on')}
+function showModal(h,body){$('#mbox').classList.remove('swapModal');$('#modal').onclick=null;$('#mbox').innerHTML=`<button class="mExit" id="mExit" title="Close"><img src="assets/button/btn-dashboard-exit.png" alt="Close"></button><h3>${h}</h3><div class="mb">${body}</div><button id="mClose">Close</button>`;$('#modal').classList.add('on');$('#mClose').onclick=closeModal;$('#mExit').onclick=closeModal}
+function closeModal(){$('#modal').classList.remove('on');$('#mbox').classList.remove('swapModal');$('#modal').onclick=null}
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
@@ -1060,10 +1132,41 @@ applyBtnSize();
 
 /* ================= storage / akun ================= */
 const LKEY='idolBeatLive.last',UPFX='idolBeatLive.u.';
-function defDB(){return{name:'',pin:'',made:Date.now(),rec:{},lp:101,lpT:Date.now(),gems:8110,gold:813650,exp:0,plv:1,own:[0,1,2,3,4,5,6,7,8],mlv:{},home:4,homeBg:'main-lobby',ev:{pt:0,claimed:[],wk:-1},mis:{date:'',p:{},c:{}},misW:{wk:-1,p:{},c:{}},story:{},daily:'',free:'',scouts:0}}
+function defDB(){return{name:'',pin:'',made:Date.now(),lastActive:Date.now(),rec:{},lp:101,lpT:Date.now(),gems:8110,gold:813650,exp:0,plv:1,own:[0,1,2,3,4,5,6,7,8],mlv:{},home:4,homeBg:'main-lobby',units:null,unitKeys:null,unitIdx:0,ev:{pt:0,claimed:[],wk:-1,periodMs:1209600000,songs:[]},mis:{date:'',p:{},c:{}},misW:{wk:-1,p:{},c:{}},story:{},daily:'',free:'',scouts:0}}
 let DB=defDB(),UK=null;
 function loadUser(k){try{return JSON.parse(localStorage.getItem(UPFX+k)||'null')}catch(e){return null}}
-function save(){if(!UK)return;try{if(typeof MEM!=='undefined'&&MEM.length){DB.ownKeys=DB.own.map(i=>MEM[i]&&MEM[i].key).filter(Boolean);DB.homeKey=MEM[DB.home]?MEM[DB.home].key:(DB.homeKey||'');const mk={};Object.keys(DB.mlv||{}).forEach(k=>{const m=MEM[+k];if(m&&m.key)mk[m.key]=DB.mlv[k]});DB.mlvKeys=mk}localStorage.setItem(UPFX+UK,JSON.stringify(DB))}catch(e){}}
+function listSavedUsers(){
+  const out=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||!k.startsWith(UPFX))continue;
+      const uk=k.slice(UPFX.length);
+      const d=loadUser(uk);
+      if(!d||!d.name)continue;
+      const cards=Array.isArray(d.ownKeys)&&d.ownKeys.length?d.ownKeys.length:(Array.isArray(d.own)?d.own.length:9);
+      out.push({key:uk,name:d.name,plv:d.plv||1,gems:Number(d.gems)||0,cards,hasPin:Boolean(d.pin),lastActive:Number(d.lastActive)||Number(d.made)||0});
+    }
+    out.sort((a,b)=>b.lastActive-a.lastActive);
+  }catch(e){}
+  return out;
+}
+function save(){
+  if(!UK)return;
+  try{
+    DB.lastActive=Date.now();
+    if(typeof CARD_MANIFEST_LOADED!=='undefined'&&CARD_MANIFEST_LOADED&&typeof MEM!=='undefined'&&MEM.length){
+      DB.ownKeys=DB.own.map(i=>MEM[i]&&MEM[i].key).filter(Boolean);
+      DB.homeKey=MEM[DB.home]?MEM[DB.home].key:(DB.homeKey||'');
+      const mk={};Object.keys(DB.mlv||{}).forEach(k=>{const m=MEM[+k];if(m&&m.key)mk[m.key]=DB.mlv[k]});DB.mlvKeys=mk;
+      if(typeof syncActiveUnitToDB==='function')syncActiveUnitToDB();
+    }
+    localStorage.setItem(UPFX+UK,JSON.stringify(DB));
+  }catch(e){}
+}
+addEventListener('pagehide',save);
+addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 const hashPin=p=>String(p).split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 const rkey=(s,d)=>s.id+'_'+d;
 function getRec(s,d){return DB.rec[rkey(s,d)]||{hs:0,mc:0,cc:0,rank:'',played:false}}
@@ -1337,7 +1440,7 @@ const CATS=[['All','linear-gradient(#7ee05a,#3fbf3c)'],['Cyaron','assets/images/
 const CARD_DIR='assets/cards/';
 const PARTNER_DIR='assets/chara-partner/';
 const CARD_ATTRS=['pure','smile','cool'];
-const CARD_RARS=['R','SR','UR'];
+const CARD_RARS=['R','SR','SSR','UR'];
 const CARD_COLS={pure:'#3cc45a',smile:'#f5883a',cool:'#5a78f0'};
 const CHARA_COLORS={
   chika:'#ff8c1a',
@@ -1346,6 +1449,7 @@ const CHARA_COLORS={
   dia:'#e60044',
   you:'#3fa9f5',
   yoshiko:'#9ea7c2',
+  yohane:'#9ea7c2',
   hanamaru:'#ffd400',
   mari:'#b36bd6',
   ruby:'#ff5fa8'
@@ -1357,9 +1461,14 @@ const CHARA_PARTNERS={
   dia:'789Transparent.png',
   you:'790Transparent.png',
   yoshiko:'791Transparent.png',
+  yohane:'791Transparent.png',
   hanamaru:'792Transparent.png',
   mari:'793Transparent.png',
   ruby:'794Transparent.png'
+};
+const KNOWN_CHARAS={
+  chika:'Chika',riko:'Riko',kanan:'Kanan',dia:'Dia',you:'You',
+  yoshiko:'Yoshiko',yohane:'Yoshiko',hanamaru:'Hanamaru',mari:'Mari',ruby:'Ruby'
 };
 const COLS=['#ff8c1a','#ff9fc8','#2fd1a8','#e60044','#3fa9f5','#9ea7c2','#ffd400','#b36bd6','#ff5fa8'];
 const CARD_FOLDERS={
@@ -1375,21 +1484,20 @@ const CARD_FOLDERS={
       {n:'Mari',file:'793Mari.png',partner:'793Transparent.png',col:'#b36bd6',lv:1},
       {n:'Ruby',file:'794Ruby.png',partner:'794Transparent.png',col:'#ff5fa8',lv:1}
     ],
-    SR:[
-      // Tambahkan card SR Pure di assets/cards/pure/SR/ lalu daftarkan di sini atau di assets/cards/cards.json
-    ],
-    UR:[
-      // Tambahkan card UR Pure di assets/cards/pure/UR/ lalu daftarkan di sini atau di assets/cards/cards.json
-    ]
+    SR:[],
+    SSR:[],
+    UR:[]
   },
   smile:{
     R:[],
     SR:[],
+    SSR:[],
     UR:[]
   },
   cool:{
     R:[],
     SR:[],
+    SSR:[],
     UR:[]
   }
 };
@@ -1405,9 +1513,18 @@ const DEFAULT_CARD_KEYS=new Set([
   'pure/R/794Ruby.png'
 ]);
 const MEM=[];
+const CARD_IMG_RE=/\.(png|jpe?g|webp|avif|gif)$/i;
 function cardNameFromFile(file){
-  const base=String(file||'').replace(/\.[^.]+$/,'').replace(/^\d+/,'').replace(/[_-]+/g,' ').trim();
-  return base||'Idol';
+  const raw=String(file||'').split('/').pop().replace(/\.[^.]+$/,'');
+  const norm=raw.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[\d_.\-()[\]]+/g,' ').trim();
+  const tokens=norm.toLowerCase().split(/\s+/).filter(Boolean);
+  for(const tok of tokens){
+    if(KNOWN_CHARAS[tok])return KNOWN_CHARAS[tok];
+  }
+  const cleaned=norm.replace(/\b(idolized|unidolized|card|ur|ssr|sr|r|smile|pure|cool|aqours|sif|sifas)\b/gi,' ').replace(/\s+/g,' ').trim();
+  if(cleaned)return cleaned.replace(/\b\w/g,c=>c.toUpperCase());
+  const num=(raw.match(/\d+/)||[])[0];
+  return num?('Idol #'+num):'Idol';
 }
 function cardPath(attr,rar,file){
   const f=String(file||'');
@@ -1424,9 +1541,38 @@ function partnerPath(item,file,name){
   if(CHARA_PARTNERS[key])return PARTNER_DIR+CHARA_PARTNERS[key];
   return '';
 }
+function ensureCardMedia(m){
+  if(!m)return;
+  if(!m._imgStarted){
+    m._imgStarted=true;
+    m.img.src=m.uri;
+  }
+  if(m.partnerImg&&!m._partnerStarted){
+    m._partnerStarted=true;
+    m.partnerImg.onerror=()=>{
+      const key=String(m.n||'').toLowerCase().split(/\s+/)[0];
+      const fb=CHARA_PARTNERS[key]?(PARTNER_DIR+CHARA_PARTNERS[key]):'';
+      if(fb&&!m._partnerTriedChara&&m.partnerUri!==fb){
+        m._partnerTriedChara=true;
+        m.partnerUri=fb;
+        m.partnerImg.src=fb;
+      }else if(!m._partnerTriedCard&&m.uri){
+        m._partnerTriedCard=true;
+        m.partnerUri=m.uri;
+        m.partnerImg.src=m.uri;
+      }
+      if(typeof MEM!=='undefined'&&typeof DB!=='undefined'&&MEM[DB.home]===m&&$('#scrHome')&&$('#scrHome').classList.contains('active')){
+        const hc=$('#hmCard'),hp=$('#hmPAv');
+        if(hc)hc.style.backgroundImage=`url("${m.partnerUri||m.uri}")`;
+        if(hp)hp.style.backgroundImage=`url("${m.partnerUri||m.uri}")`;
+      }
+    };
+    m.partnerImg.src=m.partnerUri||m.uri;
+  }
+}
 function makeMemberEntry(raw,attr,rar,idx){
   const item=typeof raw==='string'?{file:raw}:(raw||{});
-  const file=item.file||item.src||'';
+  const file=String(item.file||item.src||'').split('/').pop();
   const name=item.name||item.n||cardNameFromFile(file);
   const nameKey=String(name).toLowerCase().split(/\s+/)[0];
   const key=`${attr}/${rar}/${file}`;
@@ -1434,12 +1580,10 @@ function makeMemberEntry(raw,attr,rar,idx){
   const pUri=partnerPath(item,file,name)||uri;
   const col=item.color||item.col||CHARA_COLORS[nameKey]||COLS[idx%COLS.length]||CARD_COLS[attr]||'#8a9cff';
   const img=new Image();
-  img.src=uri;
   const partnerImg=new Image();
-  partnerImg.src=pUri;
   const lv=Math.max(1,Number(item.lv)||1);
   const isDefault=Boolean(item.default||item.starter||DEFAULT_CARD_KEYS.has(key));
-  return {
+  const entry={
     n:name,
     file,
     key,
@@ -1452,52 +1596,140 @@ function makeMemberEntry(raw,attr,rar,idx){
     img,
     partnerUri:pUri,
     partnerImg,
-    isDefault
+    isDefault,
+    _imgStarted:false,
+    _partnerStarted:false
   };
+  if(isDefault)ensureCardMedia(entry);
+  return entry;
 }
-function rebuildMembers(manifest){
+function parseDirListing(text,ct){
+  const trimmed=(text||'').trim();
+  if(!trimmed)return[];
+  if((ct&&ct.includes('json'))||trimmed[0]==='['||trimmed[0]==='{'){
+    try{
+      const j=JSON.parse(trimmed);
+      const list=Array.isArray(j)?j:(j.files||j.cards||j.items||[]);
+      return Array.isArray(list)?list:[];
+    }catch(e){}
+  }
+  if(/<title>\s*Idol Beat Live\s*<\/title>/i.test(text)||/id=["']stage["']/i.test(text))return[];
+  const out=[],seen=new Set();
+  const re=/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  let m;
+  while((m=re.exec(text))){
+    const rawHref=m[1]??m[2]??m[3]??'';
+    const clean=rawHref.split('#')[0].split('?')[0].trim();
+    if(!clean||clean.endsWith('/')||clean.includes('..'))continue;
+    let decoded=clean;
+    try{decoded=decodeURIComponent(clean)}catch(e){}
+    const base=decoded.split('/').filter(Boolean).pop()||'';
+    if(!base||!CARD_IMG_RE.test(base)||seen.has(base))continue;
+    seen.add(base);
+    out.push(base);
+  }
+  return out;
+}
+async function scanCardFolder(attr,rar){
+  const url=`${CARD_DIR}${attr}/${rar}/`;
+  try{
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)return[];
+    const ct=(res.headers.get('content-type')||'').toLowerCase();
+    const text=await res.text();
+    return parseDirListing(text,ct);
+  }catch(e){
+    return[];
+  }
+}
+function rebuildMembers(manifest,scanned){
   const seen=new Set();
   const next=[];
   const pushItem=(raw,attr,rar)=>{
     const item=typeof raw==='string'?{file:raw}:(raw||{});
-    const file=item.file||item.src||item.uri||'';
-    if(!file)return;
+    const rawFile=String(item.file||item.src||item.uri||'');
+    const file=rawFile.includes('/')?rawFile.split('/').pop():rawFile;
+    if(!file||!CARD_IMG_RE.test(file))return;
     const key=`${attr}/${rar}/${file}`;
     if(seen.has(key))return;
     seen.add(key);
-    next.push(makeMemberEntry(item,attr,rar,next.length));
+    next.push(makeMemberEntry({...item,file},attr,rar,next.length));
   };
+  const extraBySlot={};
+  CARD_ATTRS.forEach(a=>{extraBySlot[a]={};CARD_RARS.forEach(r=>{extraBySlot[a][r]=[]})});
+  if(manifest&&typeof manifest==='object'){
+    const flatList=Array.isArray(manifest)?manifest:(Array.isArray(manifest.cards)?manifest.cards:null);
+    if(flatList){
+      flatList.forEach(raw=>{
+        const item=typeof raw==='string'?{file:raw}:(raw||{});
+        const src=String(item.file||item.src||item.uri||'');
+        const parts=src.split('/').filter(Boolean);
+        const attr=String(item.attr||parts.find(p=>CARD_ATTRS.includes(p))||'').toLowerCase();
+        const rarRaw=String(item.rar||item.rarity||parts.find(p=>CARD_RARS.includes(p.toUpperCase()))||'').toUpperCase();
+        if(extraBySlot[attr]&&extraBySlot[attr][rarRaw])extraBySlot[attr][rarRaw].push(item);
+      });
+    }
+    CARD_ATTRS.forEach(attr=>{
+      CARD_RARS.forEach(rar=>{
+        const nested=manifest[attr]&&manifest[attr][rar];
+        if(Array.isArray(nested))extraBySlot[attr][rar].push(...nested);
+      });
+    });
+  }
   CARD_ATTRS.forEach(attr=>{
     CARD_RARS.forEach(rar=>{
       const builtIn=(CARD_FOLDERS[attr]&&CARD_FOLDERS[attr][rar])||[];
       builtIn.forEach(item=>pushItem(item,attr,rar));
-      const extra=manifest&&manifest[attr]&&manifest[attr][rar];
-      if(Array.isArray(extra))extra.forEach(item=>pushItem(item,attr,rar));
+      extraBySlot[attr][rar].forEach(item=>pushItem(item,attr,rar));
+      const dirList=scanned&&scanned[attr]&&scanned[attr][rar];
+      if(Array.isArray(dirList))dirList.forEach(item=>pushItem(item,attr,rar));
     });
   });
-  MEM.length=0;
-  next.forEach(m=>MEM.push(m));
-}
-rebuildMembers(null);
-let CARD_MANIFEST_LOADED=false;
-async function loadExternalCards(){
-  if(CARD_MANIFEST_LOADED)return MEM;
-  try{
-    const res=await fetch(CARD_DIR+'cards.json',{cache:'no-cache'});
-    if(res.ok){
-      const data=await res.json();
-      if(data&&typeof data==='object'){
-        rebuildMembers(data);
-        CARD_MANIFEST_LOADED=true;
-      }
-    }
-  }catch(e){
-    // Fallback ke CARD_FOLDERS bawaan jika cards.json belum ada atau dibuka via file://
+  const changed=next.length!==MEM.length||next.some((m,i)=>!MEM[i]||MEM[i].key!==m.key);
+  if(changed){
+    MEM.length=0;
+    next.forEach(m=>MEM.push(m));
   }
-  return MEM;
+  return changed;
+}
+rebuildMembers(null,null);
+let CARD_MANIFEST_LOADED=false;
+async function loadExternalCards(force){
+  if(CARD_MANIFEST_LOADED&&!force)return false;
+  if(CARD_MANIFEST_LOADED&&UK&&MEM.length){
+    DB.ownKeys=DB.own.map(i=>MEM[i]&&MEM[i].key).filter(Boolean);
+    DB.homeKey=MEM[DB.home]?MEM[DB.home].key:(DB.homeKey||'');
+    const mk={};Object.keys(DB.mlv||{}).forEach(k=>{const m=MEM[+k];if(m&&m.key)mk[m.key]=DB.mlv[k]});
+    DB.mlvKeys=mk;
+    if(typeof syncActiveUnitToDB==='function')syncActiveUnitToDB();
+  }
+  let manifest=null;
+  const scanned={};
+  const bust='?t='+Date.now();
+  const manifestP=(async()=>{
+    try{
+      const res=await fetch(CARD_DIR+'cards.json'+bust,{cache:'no-store'});
+      if(res.ok){
+        const data=await res.json();
+        if(data&&typeof data==='object')manifest=data;
+      }
+    }catch(e){}
+  })();
+  const scanPs=[];
+  CARD_ATTRS.forEach(attr=>{
+    scanned[attr]={};
+    CARD_RARS.forEach(rar=>{
+      scanPs.push(scanCardFolder(attr,rar).then(list=>{scanned[attr][rar]=list}));
+    });
+  });
+  await Promise.all([manifestP,...scanPs]);
+  const changed=rebuildMembers(manifest,scanned);
+  CARD_MANIFEST_LOADED=true;
+  if(UK&&changed){applyProfile({keepView:true});save();}
+  return changed;
 }
 const GUEST={n:'You',attr:'pure',uri:'assets/cards/pure/R/790You.png',partnerUri:'assets/chara-partner/790Transparent.png'};
-const RAR_BASE={R:2400,SR:3400,UR:4600},RAR_HP={R:2,SR:3,UR:4},CAP={R:40,SR:60,UR:80};
+const RAR_BASE={R:2400,SR:3400,SSR:4000,UR:4600},RAR_HP={R:2,SR:3,SSR:4,UR:4},CAP={R:40,SR:60,SSR:70,UR:80};
 
 function coverURI(s){
   const h1=(s.seed*47)%360,h2=(h1+60)%360,R=rng32(s.seed);
@@ -1512,16 +1744,59 @@ SONGS.forEach(s=>{if(!s.cover)s.cover=coverURI(s);s.coverImg=new Image();s.cover
 let curDiff=0,curCat='All',sortMode='rel',sortAsc=true,curSong=null;
 let unitIdx=0,order=[0,1,2,3,4,5,6,7,8],auto=false,evMode=false;
 const defOrder=()=>{const a=DB.own.filter(i=>i>=0&&i<MEM.length).slice(0,9);while(a.length<9&&MEM.length)a.push(a.length%MEM.length);return a};
-function applyProfile(){
+function ensureUnitsInit(){
+  const base=defOrder();
+  if(!Array.isArray(DB.units)||DB.units.length!==5){
+    DB.units=Array.from({length:5},(_,i)=>{const k=i%9;return i===0?base.slice():base.slice(k).concat(base.slice(0,k))});
+  }
+  DB.units=DB.units.map((u,ui)=>{
+    const fb=ui===0?base:base.slice(ui%9).concat(base.slice(0,ui%9));
+    if(!Array.isArray(u)||u.length!==9)return fb.slice();
+    return u.map((idx,slot)=>(typeof idx==='number'&&idx>=0&&idx<MEM.length&&DB.own.includes(idx))?idx:fb[slot]);
+  });
+}
+function syncActiveUnitToDB(){
+  ensureUnitsInit();
+  DB.unitIdx=clamp(unitIdx|0,0,4);
+  DB.units[DB.unitIdx]=order.slice(0,9);
+  DB.unitKeys=DB.units.map(u=>u.map(idx=>(MEM[idx]&&MEM[idx].key)||''));
+}
+function restoreUnitsFromDB(keepView){
+  const base=defOrder();
+  if(Array.isArray(DB.unitKeys)&&DB.unitKeys.length===5){
+    DB.units=DB.unitKeys.map((uk,ui)=>{
+      const fb=ui===0?base:base.slice(ui%9).concat(base.slice(0,ui%9));
+      if(!Array.isArray(uk)||uk.length!==9)return fb.slice();
+      return uk.map((key,slot)=>{
+        const found=key?MEM.findIndex(m=>m.key===key):-1;
+        return (found>=0&&DB.own.includes(found))?found:fb[slot];
+      });
+    });
+  }
+  ensureUnitsInit();
+  if(!keepView){
+    unitIdx=clamp((DB.unitIdx|0),0,4);
+    order=DB.units[unitIdx].slice();
+  }else{
+    order=order.map((idx,slot)=>(idx>=0&&idx<MEM.length&&DB.own.includes(idx))?idx:DB.units[clamp(unitIdx|0,0,4)][slot]);
+    syncActiveUnitToDB();
+  }
+}
+function applyProfile(opts){
+  MEM.forEach(m=>{if(m)m.lv=m.base});
   if(Array.isArray(DB.ownKeys)&&DB.ownKeys.length){
     const mapped=DB.ownKeys.map(k=>MEM.findIndex(m=>m.key===k)).filter(i=>i>=0);
     if(mapped.length)DB.own=[...new Set(mapped)];
   }
-  DB.own=DB.own.filter(i=>i>=0&&i<MEM.length);
+  DB.own=[...new Set((DB.own||[]).filter(i=>i>=0&&i<MEM.length))];
   MEM.forEach((m,i)=>{if(m.isDefault&&!DB.own.includes(i))DB.own.push(i)});
   if(!DB.own.length&&MEM.length)DB.own=MEM.slice(0,9).map((_,i)=>i);
   if(DB.mlvKeys&&typeof DB.mlvKeys==='object'){
-    MEM.forEach((m,i)=>{if(DB.mlvKeys[m.key]!=null)DB.mlv[i]=DB.mlvKeys[m.key]});
+    const nextMlv={};
+    MEM.forEach((m,i)=>{if(DB.mlvKeys[m.key]!=null)nextMlv[i]=DB.mlvKeys[m.key]});
+    DB.mlv=nextMlv;
+  }else if(!DB.mlv||typeof DB.mlv!=='object'){
+    DB.mlv={};
   }
   MEM.forEach((m,i)=>{m.lv=DB.mlv[i]||m.base});
   if(DB.homeKey){
@@ -1529,8 +1804,10 @@ function applyProfile(){
     if(hi>=0&&DB.own.includes(hi))DB.home=hi;
   }
   if(!DB.own.includes(DB.home)||!MEM[DB.home])DB.home=DB.own[0]||0;
+  DB.own.forEach(i=>ensureCardMedia(MEM[i]));
   if(!DB.homeBg||!HOME_BGS.some(b=>b.id===DB.homeBg))DB.homeBg='main-lobby';
-  order=defOrder();unitIdx=0;curSong=null;curDiff=0;curCat='All';
+  restoreUnitsFromDB(opts&&opts.keepView);
+  if(!(opts&&opts.keepView)){curSong=null;curDiff=0;curCat='All';}
 }
 
 /* ================= currency & header ================= */
@@ -1551,6 +1828,13 @@ function go(n){
   showScreen(SCR[n]);
   ({home:renderHome,member:renderMember,charaDet:()=>openCharaProfile(cpCurIdx),scout:renderScout,event:renderEvent,story:renderStory,select:renderAll})[n]();
   refreshCur();
+  if(n==='scout'||n==='member'){
+    loadExternalCards(true).then(changed=>{
+      if(!changed)return;
+      if(n==='scout'&&$('#scrScout').classList.contains('active'))renderScout();
+      if(n==='member'&&$('#scrMember').classList.contains('active'))renderMember();
+    });
+  }
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='select')curSong=null;go(g.dataset.go);return}
@@ -1590,9 +1874,32 @@ $('#btnStart').onclick=()=>{
   try{if(autoFS&&!isFS())enterFS(true)}catch(e){}
   openLogin();
 };
+function renderSavedLoginList(){
+  const wrap=$('#lgSavedWrap'),list=$('#lgSavedList');
+  if(!wrap||!list)return;
+  const accounts=listSavedUsers();
+  if(!accounts.length){wrap.style.display='none';list.innerHTML='';return}
+  wrap.style.display='block';
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  list.innerHTML=accounts.map(acc=>`<button type="button" class="lgSavedBtn" data-acc-key="${esc(acc.key)}"><span><b>${esc(acc.name)}</b>${acc.hasPin?' &middot; PIN':''}</span><span class="lgSavedMeta">Lv.${acc.plv} &middot; ${fmt(acc.gems)} Gems &middot; ${acc.cards} Cards</span></button>`).join('');
+  list.querySelectorAll('.lgSavedBtn').forEach(btn=>btn.onclick=()=>{
+    const acc=accounts.find(x=>x.key===btn.dataset.accKey);
+    if(!acc)return;
+    if(acc.key==='guest'){doLogin(true);return}
+    $('#inName').value=acc.name;
+    $('#inPin').value='';
+    if(acc.hasPin){
+      $('#lgErr').textContent='Enter PIN for '+acc.name+', then press Log In.';
+      $('#inPin').focus();
+    }else{
+      doLogin(false);
+    }
+  });
+}
 function openLogin(){
   showScreen('#scrLogin');$('#lgErr').textContent='';$('#inPin').value='';
   try{$('#inName').value=localStorage.getItem(LKEY)||''}catch(e){}
+  renderSavedLoginList();
 }
 function lgErr(m){$('#lgErr').textContent=m}
 function doLogin(guest){
@@ -1604,14 +1911,15 @@ function doLogin(guest){
   if(ex){
     if(ex.pin&&ex.pin!==hashPin(pin)){lgErr(pin?'Wrong PIN.':'This account uses a PIN.');return}
     DB=Object.assign(defDB(),ex);
-    if(!DB.ev)DB.ev={pt:0,claimed:[],wk:-1};
+    if(!DB.ev)DB.ev={pt:0,claimed:[],wk:-1,periodMs:1209600000,songs:[]};
     if(!DB.mis)DB.mis={date:'',p:{},c:{}};
     if(!DB.misW)DB.misW={wk:-1,p:{},c:{}};
   }else{
     DB=defDB();DB.name=name;DB.pin=pin?hashPin(pin):'';
     try{const old=JSON.parse(localStorage.getItem('idolBeatLive.v1')||'null');if(old&&old.rec)DB.rec=old.rec}catch(e){}
   }
-  UK=key;try{localStorage.setItem(LKEY,guest?'':name)}catch(e){}
+  UK=key;try{localStorage.setItem(LKEY,guest?'':DB.name)}catch(e){}
+  if(CARD_MANIFEST_LOADED)applyProfile();
   save();try{ensureAudio()}catch(e){}runLoading();
 }
 $('#btnLogin').onclick=()=>doLogin(false);
@@ -1629,7 +1937,7 @@ async function runLoading(){
   const steps=[
    ['Loading account & cards\u2026',async()=>{await loadExternalCards();applyProfile()}],
    ['Preparing audio\u2026',async()=>{ensureAudio();if(ac)await ac.resume().catch(()=>{})}],
-   ['Loading member cards & partners\u2026',()=>Promise.all([...MEM.flatMap(m=>[m.img.complete?1:loadImg(m.uri),m.partnerImg&&m.partnerImg.complete?1:loadImg(m.partnerUri)]),resolveHomeBg(DB.homeBg||'main-lobby')])],
+   ['Loading member cards & partners\u2026',()=>{const preloadIds=[...new Set([...order,...DB.own.slice(0,24)])];return Promise.race([Promise.all([...preloadIds.flatMap(idx=>{const m=MEM[idx];if(!m)return[];ensureCardMedia(m);return[m.img.complete?1:loadImg(m.uri),m.partnerImg&&m.partnerImg.complete?1:loadImg(m.partnerUri)]}),resolveHomeBg(DB.homeBg||'main-lobby')]),sleep(2500)])}],
    ['Building song covers\u2026',()=>Promise.all(SONGS.map(s=>loadImg(s.cover).then(img=>{if(img&&img.naturalWidth>0)s.coverImg=img})))],
    ['Loading charts & audio\u2026',async()=>{await Promise.all(SONGS.map(s=>Promise.all([...DIFFS.map((_,i)=>loadExternalChart(s,i)),probeAudioDuration(s)])));SONGS.forEach(s=>DIFFS.forEach((d,i)=>getChartNotes(s,i)))}],
    ['Syncing event & missions\u2026',async()=>{evSync();misSync();misWSync()}]
@@ -1651,7 +1959,33 @@ function dailyBonus(){
 
 /* ================= event / missions / story data ================= */
 const EV_REW=[[800,{g:50},'50 Gems'],[2000,{d:20000},'20,000 G'],[4000,{g:100},'100 Gems'],[7000,{d:50000},'50,000 G'],[12000,{g:250},'250 Gems']];
-const EV_SONGS=[11,12,13,16,19,21];
+const EV_PERIOD_MS=1209600000;
+const EV_SONG_COUNT=6;
+function pickEventSongs(prevIds){
+  const allIds=SONGS.map(s=>s.id);
+  if(!allIds.length)return[];
+  const count=Math.min(EV_SONG_COUNT,allIds.length);
+  const prev=new Set(Array.isArray(prevIds)?prevIds:[]);
+  const shuffle=arr=>{
+    const a=arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  };
+  const fresh=shuffle(allIds.filter(id=>!prev.has(id)));
+  const used=shuffle(allIds.filter(id=>prev.has(id)));
+  return fresh.concat(used).slice(0,count);
+}
+function getEventSongs(){
+  const ids=Array.isArray(DB.ev&&DB.ev.songs)?DB.ev.songs:[];
+  const list=ids.map(id=>SONGS.find(s=>s.id===id)).filter(Boolean);
+  if(list.length)return list;
+  const picked=pickEventSongs([]);
+  if(DB.ev){DB.ev.songs=picked;save();}
+  return picked.map(id=>SONGS.find(s=>s.id===id)).filter(Boolean);
+}
 const MIS=[['play','Complete 3 Lives',3,{g:30}],['rank','Reach Rank A or better (1x)',1,{g:50}],['combo','Reach Max Combo 50',50,{g:40}],['scout','Perform 1 Scout',1,{g:20}]];
 const MIS_W=[
   ['play','Complete 10 Lives (weekly)',10,{g:120},'play'],
@@ -1659,7 +1993,30 @@ const MIS_W=[
   ['scout','Perform 5 Scouts (weekly)',5,{g:80},'scout'],
   ['rank','Reach Rank S 3 times (weekly)',3,{g:150},'rankS']
 ];
-function evSync(){const wk=Math.floor((Date.now()-DB.made)/604800000);if(DB.ev.wk!==wk){DB.ev={pt:0,claimed:[],wk};save()}return{wk,end:DB.made+(wk+1)*604800000}}
+function evSync(){
+  const made=Number(DB.made)||Date.now();
+  const wk=Math.max(0,Math.floor((Date.now()-made)/EV_PERIOD_MS));
+  let changed=false;
+  if(!DB.ev||typeof DB.ev!=='object'){
+    DB.ev={pt:0,claimed:[],wk,periodMs:EV_PERIOD_MS,songs:pickEventSongs([])};
+    changed=true;
+  }else if(DB.ev.periodMs!==EV_PERIOD_MS){
+    const validSongs=Array.isArray(DB.ev.songs)?DB.ev.songs.filter(id=>SONGS.some(s=>s.id===id)):[];
+    DB.ev.periodMs=EV_PERIOD_MS;
+    DB.ev.wk=wk;
+    if(validSongs.length<Math.min(EV_SONG_COUNT,SONGS.length))DB.ev.songs=pickEventSongs(validSongs);
+    changed=true;
+  }else if(DB.ev.wk!==wk){
+    const prevSongs=Array.isArray(DB.ev.songs)?DB.ev.songs:[];
+    DB.ev={pt:0,claimed:[],wk,periodMs:EV_PERIOD_MS,songs:pickEventSongs(prevSongs)};
+    changed=true;
+  }else if(!Array.isArray(DB.ev.songs)||!DB.ev.songs.some(id=>SONGS.some(s=>s.id===id))){
+    DB.ev.songs=pickEventSongs([]);
+    changed=true;
+  }
+  if(changed)save();
+  return{wk,end:made+(wk+1)*EV_PERIOD_MS};
+}
 function misSync(){if(DB.mis.date!==today()){DB.mis={date:today(),p:{},c:{}};save()}}
 function misWSync(){
   const wk=Math.floor((Date.now()-DB.made)/604800000);
@@ -1871,6 +2228,7 @@ function renderHome(){
   if(!DB.homeBg||!HOME_BGS.some(b=>b.id===DB.homeBg))DB.homeBg='main-lobby';
   applyHomeBg(DB.homeBg);
   const m=MEM[DB.home]||MEM[0];
+  ensureCardMedia(m);
   const partnerSrc=m.partnerUri||m.uri;
   $('#hmCard').style.backgroundImage=`url("${partnerSrc}")`;
   $('#hmCard').style.filter=`drop-shadow(0 10px 26px ${hexA(m.col,.62)})`;
@@ -1884,7 +2242,7 @@ function renderHome(){
   $('#hmExp').style.width=(DB.exp/needExp(DB.plv)*100)+'%';
   const e=evSync();
   $('#hmBEv').innerHTML=`<small>EVENT CAMPAIGN</small><b>Star Festival</b><span>${leftTxt(e.end)} &middot; ${fmt(DB.ev.pt)} pt</span>`;
-  $('#hmBSc').innerHTML=`<small>FEATURED SCOUT</small><b>Festival Scout</b><span>${freeScout()?'FREE Scout today!':'UR rate up 12%'}</span>`;
+  $('#hmBSc').innerHTML=`<small>FEATURED SCOUT</small><b>Festival Scout</b><span>${freeScout()?'FREE Scout today!':'UR rate up 8%'}</span>`;
   const ns=nextStory();
   $('#hmBSt').innerHTML=`<small>STORY CHAPTER</small><b>${ns?ns.t:'All chapters complete'}</b><span>${ns?(ns.cond()?'Ready to read':'Locked'):'The End'}</span>`;
   $('#hmBannerDots').innerHTML=[0,1,2].map(k=>`<button type="button" class="hmDot ${k===hmBanIdx?'on':''}" data-bi="${k}" aria-label="Banner ${k+1}"></button>`).join('');
@@ -1908,7 +2266,7 @@ function renderHome(){
 
 /* ================= MEMBER ================= */
 let mbF='all',mbS='idx',mbSec='cards';
-const lvCost=m=>Math.round(300*(m.lv+1)*{R:1,SR:1.6,UR:2.4}[m.rar]);
+const lvCost=m=>Math.round(300*(m.lv+1)*({R:1,SR:1.6,SSR:2.0,UR:2.4}[m.rar]||1));
 function renderMember(){
   const isCard=(mbSec==='cards');
   $('#mbTabs').innerHTML=`
@@ -1940,8 +2298,8 @@ function renderMember(){
   let ids=[];
   if(isCard){
     ids=MEM.map((m,i)=>i).filter(i=>mbF==='all'||MEM[i].attr===mbF);
-    const rv={R:1,SR:2,UR:3};
-    ids.sort((a,b)=>{const oa=DB.own.includes(a)?0:1,ob=DB.own.includes(b)?0:1;if(oa!==ob)return oa-ob;if(mbS==='lv')return MEM[b].lv-MEM[a].lv||a-b;if(mbS==='rar')return rv[MEM[b].rar]-rv[MEM[a].rar]||a-b;return a-b});
+    const rv={R:1,SR:2,SSR:3,UR:4};
+    ids.sort((a,b)=>{const oa=DB.own.includes(a)?0:1,ob=DB.own.includes(b)?0:1;if(oa!==ob)return oa-ob;if(mbS==='lv')return MEM[b].lv-MEM[a].lv||a-b;if(mbS==='rar')return (rv[MEM[b].rar]||0)-(rv[MEM[a].rar]||0)||a-b;return a-b});
     $('#mbCount').style.display='block';
     $('#mbCount').textContent=`All Cards: ${ids.length}`;
     $('#mbGrid').style.gridTemplateColumns='repeat(6, 1fr)';
@@ -1962,7 +2320,7 @@ function renderMember(){
     if(!isCard){
       return `<div class="mc" data-i="${i}" style="border-color:${m.col};box-shadow:0 0 10px ${m.col};height:530px;display:flex;flex-direction:column"><img src="${m.uri}" alt="${m.n}" style="flex:1;object-fit:cover"><div class="mcLogo"><img src="assets/chara-logo/${meta.logo}" alt="${m.n}"></div><div style="background:${m.col};color:#fff;font-weight:800;font-size:13px;text-align:center;padding:6px 2px;line-height:1.2">${m.n}<br><small style="font-size:10px;opacity:.9">${meta.year}</small></div></div>`;
     }
-    return `<div class="mc ${!o?'lock':''}" data-i="${i}" style="border-color:${m.col};box-shadow:0 0 10px ${m.col}"><img src="${m.uri}" alt="${m.n}"><div class="mr ${m.rar}">${m.rar}</div><div class="ma" style="background:url('${ATTR[m.attr].uri}') no-repeat center/contain"></div><div class="mcLogo cardCorner"><img src="assets/chara-logo/${meta.logo}" alt="${m.n}"></div><div class="ml">${o?'Lv.'+m.lv:'Not owned'}</div>${!o?'<div class="mq">?</div>':''}${i===DB.home&&o?`<div class="mh">${ICO.star}</div>`:''}</div>`;
+    return `<div class="mc ${!o?'lock':''}" data-i="${i}" style="border-color:${m.col};box-shadow:0 0 10px ${m.col}"><img src="${m.uri}" alt="${m.n}" loading="lazy"><div class="mr ${m.rar}">${m.rar}</div><div class="ma" style="background:url('${ATTR[m.attr].uri}') no-repeat center/contain"></div><div class="mcLogo cardCorner"><img src="assets/chara-logo/${meta.logo}" alt="${m.n}"></div><div class="ml">${o?'Lv.'+m.lv:'Not owned'}</div>${!o?'<div class="mq">?</div>':''}${i===DB.home&&o?`<div class="mh">${ICO.star}</div>`:''}</div>`;
   }).join('');
   $('#mbGrid').querySelectorAll('.mc').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.i;
@@ -2061,20 +2419,22 @@ const CHARA_META={
   dia:{full:'Dia Kurosawa',unit:'azalea',year:'3rd Year',logo:'dia.png'},
   you:{full:'You Watanabe',unit:'cyaron',year:'2nd Year',logo:'you.png'},
   yoshiko:{full:'Yoshiko Tsushima',unit:'guiltykiss',year:'1st Year',logo:'yoshiko.png'},
+  yohane:{full:'Yoshiko Tsushima',unit:'guiltykiss',year:'1st Year',logo:'yoshiko.png'},
   hanamaru:{full:'Hanamaru Kunikida',unit:'azalea',year:'1st Year',logo:'hanamaru.png'},
   mari:{full:'Mari Ohara',unit:'guiltykiss',year:'3rd Year',logo:'mari.png'},
   ruby:{full:'Ruby Kurosawa',unit:'cyaron',year:'1st Year',logo:'ruby.png'}
 };
 function getCharaMeta(m){
-  const raw=(String((m&&m.n)||'')+' '+String((m&&m.file)||'')).toLowerCase();
-  const key=Object.keys(CHARA_META).find(k=>new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(raw)||raw.includes(k));
+  const raw=(String((m&&m.n)||'')+' '+String((m&&m.file)||'')).replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase();
+  const key=Object.keys(CHARA_META).find(k=>new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(raw));
   return CHARA_META[key]||{full:(m&&m.n)||'School Idol',unit:'cyaron',year:'Aqours',logo:'chara-logo.png'};
 }
 let mdCurIdx=0,mdShowPartner=false;
 function memDetail(i,keepView){
   mdCurIdx=i;
   if(!keepView)mdShowPartner=false;
-  const m=MEM[i],cap=CAP[m.rar],max=m.lv>=cap,meta=getCharaMeta(m),isHome=i===DB.home;
+  const m=MEM[i],cap=CAP[m.rar]||40,max=m.lv>=cap,meta=getCharaMeta(m),isHome=i===DB.home;
+  ensureCardMedia(m);
   const logoSrc='assets/chara-logo/'+meta.logo;
   showScreen('#scrMemDet');
   refreshCur();
@@ -2082,8 +2442,10 @@ function memDetail(i,keepView){
   $('#mdSub').innerHTML=`<img src="${ATTR[m.attr].uri}" alt="${ATTR[m.attr].n}"><img src="${logoSrc}" alt=""><span>${ATTR[m.attr].n} &middot; ${m.title||'School Idol'}</span>`;
   $('#mdFull').textContent=meta.full;
   const artSrc=(mdShowPartner&&m.partnerUri)?m.partnerUri:m.uri;
-  $('#mdArtImg').src=artSrc;
-  $('#mdArtImg').alt=meta.full;
+  const artImg=$('#mdArtImg');
+  artImg.onerror=()=>{if(artImg.src!==m.uri)artImg.src=m.uri};
+  artImg.src=artSrc;
+  artImg.alt=meta.full;
   $('#mdArtBox').style.boxShadow=`inset 0 0 42px ${hexA(m.col,.16)}`;
   $('#mdHomeTag').style.display=isHome?'flex':'none';
   $('#mdViewTog').innerHTML=`<img src="assets/images/navigasi/nav-partner.png" alt="" style="width:20px;height:20px;object-fit:contain"><span>${mdShowPartner?'Card View':'Partner View'}</span>`;
@@ -2144,39 +2506,45 @@ function lvUp(i,n){
 /* ================= SCOUT ================= */
 let scTab=0;
 const SC=[
- {n:'Star Scout',attr:'all',d:'All-attribute scout featuring Pure, Smile, and Cool members.',ur:.06,sr:.28,g:'linear-gradient(135deg,#7a6aff,#e06ad8)',cost:100,cost10:1000},
- {n:'Pure Scout',attr:'pure',d:'Scout Pure attribute members (R, SR, UR).',ur:.12,sr:.30,g:'linear-gradient(135deg,#43c87a,#24966e)',cost:120,cost10:1200},
- {n:'Smile Scout',attr:'smile',d:'Scout Smile attribute members (R, SR, UR).',ur:.12,sr:.30,g:'linear-gradient(135deg,#ff8a5a,#ff4aa2)',cost:120,cost10:1200},
- {n:'Cool Scout',attr:'cool',d:'Scout Cool attribute members (R, SR, UR).',ur:.12,sr:.30,g:'linear-gradient(135deg,#3fa9f5,#4a4ad8)',cost:120,cost10:1200}
+ {n:'Star Scout',attr:'all',d:'All-attribute scout featuring Pure, Smile, and Cool members.',ur:.05,ssr:.11,sr:.29,g:'linear-gradient(135deg,#7a6aff,#e06ad8)',cost:100,cost10:1000},
+ {n:'Pure Scout',attr:'pure',d:'Scout Pure attribute members (R, SR, SSR, UR).',ur:.08,ssr:.12,sr:.30,g:'linear-gradient(135deg,#43c87a,#24966e)',cost:120,cost10:1200},
+ {n:'Smile Scout',attr:'smile',d:'Scout Smile attribute members (R, SR, SSR, UR).',ur:.08,ssr:.12,sr:.30,g:'linear-gradient(135deg,#ff8a5a,#ff4aa2)',cost:120,cost10:1200},
+ {n:'Cool Scout',attr:'cool',d:'Scout Cool attribute members (R, SR, SSR, UR).',ur:.08,ssr:.12,sr:.30,g:'linear-gradient(135deg,#3fa9f5,#4a4ad8)',cost:120,cost10:1200}
 ];
-const DUP_GOLD={R:2000,SR:8000,UR:25000};
+const DUP_GOLD={R:2000,SR:8000,SSR:15000,UR:25000};
 function getScoutPool(b){
   return MEM.map((m,i)=>i).filter(i=>!MEM[i].isDefault&&(b.attr==='all'||MEM[i].attr===b.attr));
 }
 function getPoolRates(b,pool){
   const has={
     UR:pool.some(i=>MEM[i].rar==='UR'),
+    SSR:pool.some(i=>MEM[i].rar==='SSR'),
     SR:pool.some(i=>MEM[i].rar==='SR'),
     R:pool.some(i=>MEM[i].rar==='R')
   };
-  let ur=has.UR?b.ur:0, sr=has.SR?b.sr:0, r=has.R?Math.max(0,1-b.ur-b.sr):0;
-  const sum=ur+sr+r;
-  if(sum<=0)return{UR:0,SR:0,R:0};
-  return{UR:ur/sum,SR:sr/sum,R:r/sum};
+  const baseUR=Math.min(0.09,Math.max(0,b.ur||0));
+  const hasOther=has.SSR||has.SR||has.R;
+  if(!hasOther)return has.UR?{UR:1,SSR:0,SR:0,R:0}:{UR:0,SSR:0,SR:0,R:0};
+  const ur=has.UR?baseUR:0;
+  const rem=1-ur;
+  let wSSR=has.SSR?(b.ssr||0):0, wSR=has.SR?(b.sr||0):0, wR=has.R?Math.max(0,1-(b.ur||0)-(b.ssr||0)-(b.sr||0)):0;
+  const wSum=wSSR+wSR+wR;
+  if(wSum<=0)return{UR:0,SSR:0,SR:0,R:0};
+  return{UR:ur,SSR:rem*(wSSR/wSum),SR:rem*(wSR/wSum),R:rem*(wR/wSum)};
 }
 function pickFeatured(pool){
-  const ur=pool.filter(i=>MEM[i].rar==='UR');
-  if(ur.length)return ur.slice(0,4);
-  const sr=pool.filter(i=>MEM[i].rar==='SR');
-  if(sr.length)return sr.slice(0,4);
-  return pool.slice(0,4);
+  const rank={UR:4,SSR:3,SR:2,R:1};
+  return pool.slice().sort((a,b)=>(rank[MEM[b].rar]||0)-(rank[MEM[a].rar]||0)||a-b).slice(0,4);
 }
 function renderScout(){
   const b=SC[scTab],pool=getScoutPool(b),feat=pickFeatured(pool);
   const artIdx=feat.length?feat[0]:(pool[0]??-1);
   const m=artIdx>=0?MEM[artIdx]:null;
+  if(m)ensureCardMedia(m);
+  feat.forEach(i=>ensureCardMedia(MEM[i]));
   const cntR=pool.filter(i=>MEM[i].rar==='R').length;
   const cntSR=pool.filter(i=>MEM[i].rar==='SR').length;
+  const cntSSR=pool.filter(i=>MEM[i].rar==='SSR').length;
   const cntUR=pool.filter(i=>MEM[i].rar==='UR').length;
   const ownedInPool=pool.filter(i=>DB.own.includes(i)).length;
   $('#scTabs').innerHTML=SC.map((s,i)=>`<div class="tab ${i===scTab?'sel':''}" data-t="${i}">${s.n}</div>`).join('');
@@ -2184,7 +2552,7 @@ function renderScout(){
   $('#scArt').style.background=b.g;
   $('#scArt').innerHTML=`<div class="at">${b.n}</div>${m?`<img src="${m.uri}" alt="${m.n}">`:`<div style="position:absolute;left:50%;top:110px;width:280px;height:360px;margin-left:-140px;border-radius:16px;border:3px dashed rgba(255,255,255,.55);background:rgba(20,10,60,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;gap:10px"><div style="opacity:.85;display:flex;align-items:center;justify-content:center">${ICO.lock.replace('class="ico"','class="ico" style="width:52px;height:52px"')}</div><div style="font-size:18px;font-weight:800">No Featured Cards</div><div style="font-size:13px;opacity:.85;line-height:1.4">New members for this banner will appear here soon.</div></div>`}<div class="ab">${pool.length?(b.attr==='all'?'Pure &middot; Smile &middot; Cool':ATTR[b.attr].n+' Attribute ('+pool.length+' cards)'):(b.attr==='all'?'No featured cards available yet':'No '+ATTR[b.attr].n+' cards available yet')}</div>`;
   const folderNote=pool.length
-    ?`<div style="font-size:15px;opacity:.92;margin-bottom:10px">Lineup: <b>${cntR}</b> R &middot; <b>${cntSR}</b> SR &middot; <b>${cntUR}</b> UR</div>`
+    ?`<div style="font-size:15px;opacity:.92;margin-bottom:10px">Lineup: <b>${cntR}</b> R &middot; <b>${cntSR}</b> SR &middot; <b>${cntSSR}</b> SSR &middot; <b>${cntUR}</b> UR</div>`
     :`<div style="font-size:15px;background:rgba(255,80,120,.28);border:2px solid rgba(255,255,255,.45);border-radius:12px;padding:12px 16px;margin-bottom:14px;line-height:1.45">Starter members are already in your collection. New ${b.attr==='all'?'featured':ATTR[b.attr].n} members for this Scout are not available yet.</div>`;
   $('#scInfo').innerHTML=`<h2>${b.n}</h2><p>${b.d}<br>Duplicates are converted to Gold.</p>${folderNote}${feat.length?'<div class="feat">'+feat.map(i=>`<div><img src="${MEM[i].uri}" alt="${MEM[i].n}">${MEM[i].n} (${MEM[i].rar})</div>`).join('')+'</div>':''}<div class="own">${pool.length?`Collected: <b>${ownedInPool}/${pool.length}</b> &middot; Total: <b>${DB.own.length}/${MEM.length}</b>`:`Members owned: <b>${DB.own.length}</b>`}</div>`;
   const fr=freeScout(),empty=!pool.length;
@@ -2197,13 +2565,13 @@ function renderScout(){
 function rollRar(b,guar,pool){
   const rt=getPoolRates(b,pool);
   const r=Math.random();
-  let x=r<rt.UR?'UR':r<(rt.UR+rt.SR)?'SR':'R';
+  let x=r<rt.UR?'UR':r<(rt.UR+rt.SSR)?'SSR':r<(rt.UR+rt.SSR+rt.SR)?'SR':'R';
   if(guar&&x==='R'){
     if(rt.SR>0)x='SR';
-    else if(rt.UR>0)x='UR';
+    else if(rt.SSR>0)x='SSR';
   }
   if(!pool.some(i=>MEM[i].rar===x)){
-    x=rt.UR>0?'UR':rt.SR>0?'SR':'R';
+    x=rt.R>0?'R':rt.SR>0?'SR':rt.SSR>0?'SSR':'UR';
   }
   return x;
 }
@@ -2223,7 +2591,8 @@ function doScout(n){
   for(let k=0;k<n;k++){
     let rar=rollRar(b,n===10&&k===9&&!hasSR,pool);if(rar!=='R')hasSR=true;
     const i=pickMember(rar,pool),m=MEM[i],dup=DB.own.includes(i)||got.has(i);
-    if(dup){gold+=DUP_GOLD[m.rar]}else{got.add(i);DB.own.push(i)}
+    ensureCardMedia(m);
+    if(dup){gold+=(DUP_GOLD[m.rar]||2000)}else{got.add(i);DB.own.push(i)}
     res.push({i,dup});
   }
   DB.gold+=gold;DB.scouts++;misSync();DB.mis.p.scout=(DB.mis.p.scout||0)+1;
@@ -2241,7 +2610,8 @@ $('#scAgain').onclick=()=>{$('#scRes').classList.remove('on');doScout(lastN)};
 $('#scRate').onclick=()=>{
   const b=SC[scTab],pool=getScoutPool(b),rt=getPoolRates(b,pool);
   if(!pool.length){showModal('Scout Rates','No featured cards are available in this Scout yet.');return}
-  showModal('Scout Rates ('+b.n+')',`<table><tr><td>UR</td><td>${Math.round(rt.UR*100)}%</td></tr><tr><td>SR</td><td>${Math.round(rt.SR*100)}%</td></tr><tr><td>R</td><td>${Math.round(rt.R*100)}%</td></tr></table><div style="font-size:15px;color:#667;margin-top:8px">Rates reflect the available lineup (${pool.length} cards). 10-card Scout guarantees at least 1 SR when SR or UR cards are available.</div>`);
+  const fmtPct=v=>+(v*100).toFixed(1)+'%';
+  showModal('Scout Rates ('+b.n+')',`<table><tr><td>UR</td><td>${fmtPct(rt.UR)}</td></tr><tr><td>SSR</td><td>${fmtPct(rt.SSR)}</td></tr><tr><td>SR</td><td>${fmtPct(rt.SR)}</td></tr><tr><td>R</td><td>${fmtPct(rt.R)}</td></tr></table><div style="font-size:15px;color:#667;margin-top:8px">Rates reflect the available lineup (${pool.length} cards). 10-card Scout guarantees at least 1 SR or SSR when SR or SSR cards are available.</div>`);
 };
 $('#scShop').onclick=()=>showModal('Gem &amp; Gold Guide',`<table><tr><td>Daily Login</td><td>+300 ${ICO.gem} &middot; +10,000 G</td></tr><tr><td>First Song Clear</td><td>+30 ${ICO.gem}</td></tr><tr><td>Story Chapter</td><td>+60 ${ICO.gem}</td></tr><tr><td>Daily &amp; Weekly Missions</td><td>+20 ~ 150 ${ICO.gem}</td></tr><tr><td>Duplicate Cards</td><td>+2,000 ~ 25,000 G</td></tr></table><div style="font-size:15px;color:#667;margin-top:8px">Use Gems to Scout new members and Gold to level up members in Member Details.</div>`);
 
@@ -2258,8 +2628,8 @@ function renderEvent(){
     let rw='<div class="pnl" style="width:500px"><h4>Milestone Rewards</h4>';
     EV_REW.forEach((r,i)=>{const cl=DB.ev.claimed.includes(i),ok=pt>=r[0],lbl=r[1].g?`${r[1].g} ${ICO.gem}`:r[2];rw+=`<div class="rwRow"><b>${fmt(r[0])}</b><span>${lbl}</span>${cl?'<button class="mini off">Claimed</button>':ok?`<button class="mini" data-claim="${i}">Claim</button>`:`<button class="mini off">${fmt(r[0]-pt)} left</button>`}</div>`});
     rw+='</div>';
-    let sg='<div class="pnl" style="flex:1"><h4>Event Songs</h4><div class="dfc">'+DIFFS.map((d,i)=>`<button class="${i===evDiff?'sel':''}" data-df="${i}">${d}</button>`).join('')+'</div>';
-    EV_SONGS.forEach(id=>{const s=SONGS.find(x=>x.id===id);sg+=`<div class="evSong"><img src="${s.cover}" alt=""><div>${s.title}<small>${ATTR[s.attr].n} &middot; Lv ${s.lv[evDiff]}</small></div><button class="mini" data-live="${id}">Live</button></div>`});
+    let sg='<div class="pnl" style="flex:1"><h4>Event Songs <small style="font-size:13px;font-weight:700;color:#778">(Updates every 2 weeks)</small></h4><div class="dfc">'+DIFFS.map((d,i)=>`<button class="${i===evDiff?'sel':''}" data-df="${i}">${d}</button>`).join('')+'</div>';
+    getEventSongs().forEach(s=>{sg+=`<div class="evSong"><img src="${s.cover}" alt=""><div>${s.title}<small>${ATTR[s.attr].n} &middot; Lv ${s.lv[evDiff]}</small></div><button class="mini" data-live="${s.id}">Live</button></div>`});
     sg+='<div style="font-size:14px;color:#778;margin-top:8px">Points = score &divide; 100 + rank bonus (on clear only).</div></div>';
     w.innerHTML=`<div class="evBan"><h2>Star Festival</h2><div>${leftTxt(e.end)}</div><div class="pt"><small>EVENT POINTS</small>${fmt(pt)}</div></div><div class="evCols">${rw}${sg}</div>`;
     w.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{const i=+b.dataset.claim;if(DB.ev.claimed.includes(i))return;DB.ev.claimed.push(i);giveRew(EV_REW[i][1]);save();refreshCur();renderEvent();toast('Reward received: '+EV_REW[i][2])});
@@ -2436,7 +2806,7 @@ function unitStats(){
 }
 function openPrep(){
   if(!curSong){toast('Select a song first!');return}
-  if(lpNow()<10){DB.lp=101;DB.lpT=Date.now();toast('LP restored')}
+  if(lpNow()<10){DB.lp=101;DB.lpT=Date.now();save();toast('LP restored')}
   showScreen('#scrPrep');renderPrep();startPreview(curSong);
 }
 function renderPrep(){
@@ -2444,7 +2814,7 @@ function renderPrep(){
   $('#songBar').innerHTML=`<span class="df">${DIFFS[curDiff]}</span><span class="ai" style="background:url('${a.uri}') no-repeat center/contain"></span>${s.title}`;
   refreshCur();
   const ut=$('#unitTabs');ut.innerHTML='';
-  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='ut'+(i===unitIdx?' sel':'');d.innerHTML=(i===0?ICO.star:'')+String(i+1).padStart(2,'0');d.onclick=()=>{unitIdx=i;const b=defOrder(),k=i%9;order=i===0?b:b.slice(k).concat(b.slice(0,k));renderPrep()};ut.appendChild(d)}
+  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='ut'+(i===unitIdx?' sel':'');d.innerHTML=(i===0?ICO.star:'')+String(i+1).padStart(2,'0');d.onclick=()=>{syncActiveUnitToDB();unitIdx=i;DB.unitIdx=i;ensureUnitsInit();order=DB.units[i].slice();save();renderPrep()};ut.appendChild(d)}
   $('#unitName').innerHTML=`<span>${unitIdx===0?'MAIN':'SUB'}</span>Unit ${unitIdx+1}`;
   const cd=$('#cards');cd.innerHTML='';
   order.forEach((mi,p)=>{const m=MEM[mi]||MEM[0];const d=document.createElement('div');d.className='card';d.style.borderColor=m.col;d.style.boxShadow=`0 0 12px ${m.col},0 3px 8px rgba(0,0,0,.45)`;d.style.backgroundImage=`url("${m.uri}")`;d.style.backgroundSize='cover';
@@ -2461,17 +2831,188 @@ function renderPrep(){
   $('#gAv').style.backgroundImage=`url("${GUEST.uri}")`;
 }
 function openSwap(pos){
-  const a=curSong.attr;
-  const list=DB.own.slice().sort((x,y)=>memStat(MEM[y],a)-memStat(MEM[x],a));
-  let h='<div style="max-height:440px;overflow-y:auto;touch-action:pan-y">';
-  list.forEach(i=>{const m=MEM[i];h+=`<div class="swr" data-i="${i}" style="border-left:6px solid ${m.col}"><img src="${m.uri}" alt=""><div><b>${m.n}</b> ${m.rar} <img src="${ATTR[m.attr].uri}" alt="${ATTR[m.attr].n}" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;margin:0 3px"> Lv.${m.lv}</div><span>${memStat(m,a)}</span>${order.includes(i)?'<em>in unit</em>':''}</div>`});
-  showModal('Swap Member (slot '+(pos+1)+')',h+'</div>');
-  $('#mbox').querySelectorAll('.swr').forEach(el=>el.onclick=()=>{const i=+el.dataset.i,j=order.indexOf(i);if(j>=0)[order[pos],order[j]]=[order[j],order[pos]];else order[pos]=i;closeModal();renderPrep()});
+  const songAttr=(curSong&&curSong.attr)||'smile';
+  const rarRank={UR:4,SSR:3,SR:2,R:1};
+  const pageSize=18;
+  let activePos=Math.max(0,Math.min(8,pos|0));
+  let attrFilter='all';
+  let sortBy='power';
+  let onlyBench=false;
+  let page=0;
+
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function renderSwapModal(){
+    const st=unitStats();
+    const songTotal=st.tot[songAttr]+st.bonus[songAttr];
+    const activeIdx=order[activePos];
+    const activeMem=MEM[activeIdx]||MEM[0];
+    const activePow=activeMem?memStat(activeMem,songAttr):0;
+
+    let pool=DB.own.filter(i=>Boolean(MEM[i]));
+    if(attrFilter!=='all')pool=pool.filter(i=>MEM[i].attr===attrFilter);
+    if(onlyBench)pool=pool.filter(i=>!order.includes(i));
+    pool.sort((x,y)=>{
+      const mx=MEM[x],my=MEM[y];
+      if(sortBy==='lv')return (my.lv-mx.lv)||(memStat(my,songAttr)-memStat(mx,songAttr));
+      if(sortBy==='rar')return ((rarRank[my.rar]||0)-(rarRank[mx.rar]||0))||(memStat(my,songAttr)-memStat(mx,songAttr));
+      return (memStat(my,songAttr)-memStat(mx,songAttr))||((rarRank[my.rar]||0)-(rarRank[mx.rar]||0))||(my.lv-mx.lv);
+    });
+
+    const totalPages=Math.max(1,Math.ceil(pool.length/pageSize));
+    if(page>=totalPages)page=totalPages-1;
+    const slice=pool.slice(page*pageSize,(page+1)*pageSize);
+
+    const deckHtml=order.map((mi,idx)=>{
+      const m=MEM[mi]||MEM[0];
+      const p=m?memStat(m,songAttr):0;
+      const isCur=idx===activePos;
+      return `<button type="button" class="swSlot${isCur?' cur':''}" data-slot="${idx}" title="Slot ${idx+1}${idx===4?' (Center)':''}">
+        <img class="swSImg" src="${m.uri}" alt="${esc(m.n)}">
+        <span class="swSRar ${m.rar}">${m.rar}</span>
+        <span class="swSAttr"><img src="${ATTR[m.attr].uri}" alt="${ATTR[m.attr].n}"></span>
+        ${idx===4?'<span class="swSCtr">CENTER</span>':''}
+        <span class="swSBtm"><span>#${idx+1}${isCur?' · EDIT':''}</span><span>${fmt(p)}</span></span>
+      </button>`;
+    }).join('');
+
+    const attrTabs=[
+      {k:'all',label:'All'},
+      {k:'smile',label:'Smile',uri:ATTR.smile.uri},
+      {k:'pure',label:'Pure',uri:ATTR.pure.uri},
+      {k:'cool',label:'Cool',uri:ATTR.cool.uri}
+    ].map(t=>`<button type="button" class="swTab${attrFilter===t.k?' on':''}" data-attr="${t.k}">${t.uri?`<img src="${t.uri}" alt="">`:''}${t.label}</button>`).join('');
+
+    const sortTabs=[
+      {k:'power',label:'Song Power'},
+      {k:'rar',label:'Rarity'},
+      {k:'lv',label:'Level'}
+    ].map(t=>`<button type="button" class="swTab${sortBy===t.k?' on':''}" data-sort="${t.k}">${t.label}</button>`).join('');
+
+    let pagerHtml='';
+    if(totalPages>1){
+      let btns='';
+      if(totalPages<=5){
+        for(let p=0;p<totalPages;p++){
+          btns+=`<button type="button" class="swPgBtn${p===page?' on':''}" data-pg="${p}">${p+1}</button>`;
+        }
+      }else{
+        btns=`<span style="padding:0 6px;font-size:13px;font-weight:800;color:#2e3a59;font-variant-numeric:tabular-nums;white-space:nowrap">${page+1} / ${totalPages}</span>`;
+      }
+      pagerHtml=`<div class="swPager">
+        <button type="button" class="swPgBtn" data-pg="${page-1}" ${page===0?'disabled':''}>&lsaquo;</button>
+        ${btns}
+        <button type="button" class="swPgBtn" data-pg="${page+1}" ${page>=totalPages-1?'disabled':''}>&rsaquo;</button>
+      </div>`;
+    }
+
+    const cardsHtml=slice.length?slice.map(i=>{
+      const m=MEM[i];
+      const p=memStat(m,songAttr);
+      const diff=p-activePow;
+      const inPos=order.indexOf(i);
+      const isSame=i===activeIdx;
+      const diffCls=diff>0?'up':(diff<0?'dn':'eq');
+      const diffTxt=isSame?'ACTIVE':(diff>0?'+'+fmt(diff):(diff<0?'-'+fmt(Math.abs(diff)):'±0'));
+      const bandTxt=isSame?'EDITING':(inPos>=0?(inPos===4?'SLOT 5 · CTR':`SLOT ${inPos+1}`):'');
+      return `<button type="button" class="swCard${inPos>=0?' inUnit':''}${isSame?' isCur':''}" data-i="${i}">
+        <div class="swThumb">
+          <img class="swPhoto" src="${m.uri}" alt="${esc(m.n)}">
+          <span class="swRar ${m.rar}">${m.rar}</span>
+          <span class="swAttrIco"><img src="${ATTR[m.attr].uri}" alt="${ATTR[m.attr].n}"></span>
+          ${bandTxt?`<span class="swUnitBand">${bandTxt}</span>`:''}
+        </div>
+        <div class="swInfo">
+          <div class="swName">${esc(m.n)}</div>
+          <div class="swSub">Lv.${m.lv} · ${ATTR[m.attr].n}</div>
+          <div class="swPowRow">
+            <span class="swPow">${fmt(p)}</span>
+            <span class="swDiff ${diffCls}">${diffTxt}</span>
+          </div>
+        </div>
+      </button>`;
+    }).join(''):`<div class="swEmpty">
+      <div>No cards match this filter.</div>
+      <button type="button" class="swActBtn" id="swResetFilt">Show All Cards</button>
+    </div>`;
+
+    const mb=$('#mbox');
+    mb.classList.add('swapModal');
+    mb.innerHTML=`
+      <button class="mExit" id="mExit" title="Close"><img src="assets/button/btn-dashboard-exit.png" alt="Close"></button>
+      <div class="swTop">
+        <div class="swTitleWrap">
+          <h3 class="swTitle">Swap Deck</h3>
+          <div class="swMeta">
+            <span>Editing Slot ${activePos+1}${activePos===4?' (Center)':''}</span>
+            <span aria-hidden="true">&middot;</span>
+            <img src="${ATTR[songAttr].uri}" alt="${ATTR[songAttr].n}">
+            <span>${ATTR[songAttr].n} Power ${fmt(songTotal)}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>HP ${st.hp}</span>
+          </div>
+        </div>
+        <div class="swTopActs">
+          <button type="button" class="swActBtn" id="swAuto">Auto Best</button>
+          <button type="button" class="swActBtn pri" id="swDone">Done</button>
+        </div>
+      </div>
+      <div class="swDeck">${deckHtml}</div>
+      <div class="swBar">
+        <div class="swSeg">${attrTabs}</div>
+        <div class="swRightCtrls">
+          <button type="button" class="swActBtn${onlyBench?' pri':''}" id="swBench">${onlyBench?'Bench Only':'All &amp; Unit'}</button>
+          <div class="swSeg">${sortTabs}</div>
+          ${pagerHtml}
+        </div>
+      </div>
+      <div class="swGrid">${cardsHtml}</div>
+      <div class="swFoot">
+        <span>Tap a slot above to switch target, then tap any card to swap instantly.</span>
+        <span>${pool.length} cards${totalPages>1?` · Page ${page+1}/${totalPages}`:''}</span>
+      </div>
+    `;
+    $('#modal').classList.add('on');
+    $('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};
+    $('#mExit').onclick=closeModal;
+    $('#swDone').onclick=closeModal;
+    $('#swAuto').onclick=()=>{autoArrange();renderSwapModal();toast('Auto-arranged best unit for '+ATTR[songAttr].n)};
+    $('#swBench').onclick=()=>{onlyBench=!onlyBench;page=0;renderSwapModal()};
+    const rf=$('#swResetFilt');
+    if(rf)rf.onclick=()=>{attrFilter='all';onlyBench=false;page=0;renderSwapModal()};
+
+    mb.querySelectorAll('.swSlot').forEach(el=>el.onclick=()=>{
+      const next=+el.dataset.slot;
+      if(next!==activePos){activePos=next;renderSwapModal()}
+    });
+    mb.querySelectorAll('[data-attr]').forEach(el=>el.onclick=()=>{
+      attrFilter=el.dataset.attr;page=0;renderSwapModal();
+    });
+    mb.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{
+      sortBy=el.dataset.sort;page=0;renderSwapModal();
+    });
+    mb.querySelectorAll('[data-pg]').forEach(el=>el.onclick=()=>{
+      const np=+el.dataset.pg;
+      if(np>=0&&np<totalPages){page=np;renderSwapModal()}
+    });
+    mb.querySelectorAll('.swCard').forEach(el=>el.onclick=()=>{
+      const i=+el.dataset.i;
+      const j=order.indexOf(i);
+      if(j===activePos){closeModal();return}
+      if(j>=0)[order[activePos],order[j]]=[order[j],order[activePos]];
+      else order[activePos]=i;
+      syncActiveUnitToDB();
+      save();
+      renderPrep();
+      renderSwapModal();
+    });
+  }
+  renderSwapModal();
 }
 $('#pBack').onclick=()=>{const e=evMode;go(e?'event':'select')};
-$('#uReset').onclick=()=>{order=defOrder();renderPrep();toast('Unit reset')};
-$('#uShuffle').onclick=()=>{for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}renderPrep()};
-function autoArrange(){const a=curSong.attr;const pool=DB.own.slice().sort((x,y)=>memStat(MEM[y],a)-memStat(MEM[x],a)).slice(0,9);const best=pool[0],rest=pool.slice(1);rest.splice(4,0,best);order=rest;renderPrep()}
+$('#uReset').onclick=()=>{order=defOrder();syncActiveUnitToDB();save();renderPrep();toast('Unit reset')};
+$('#uShuffle').onclick=()=>{for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}syncActiveUnitToDB();save();renderPrep()};
+function autoArrange(){const a=curSong.attr;const pool=DB.own.slice().sort((x,y)=>memStat(MEM[y],a)-memStat(MEM[x],a)).slice(0,9);const best=pool[0],rest=pool.slice(1);rest.splice(4,0,best);order=rest;syncActiveUnitToDB();save();renderPrep()}
 $('#uAuto').onclick=()=>{autoArrange();toast('Unit auto-arranged')};
 $('#uRec').onclick=()=>{autoArrange();toast('Suggested unit for '+ATTR[curSong.attr].n)};
 $('#btnDetail').onclick=()=>{const st=unitStats();showModal('Unit Details',`<table><tr><td>Smile</td><td>${st.tot.smile+st.bonus.smile}</td></tr><tr><td>Pure</td><td>${st.tot.pure+st.bonus.pure}</td></tr><tr><td>Cool</td><td>${st.tot.cool+st.bonus.cool}</td></tr><tr><td>HP</td><td>${st.hp}</td></tr><tr><td>Song attribute</td><td>${ATTR[curSong.attr].n}</td></tr></table>`)};
@@ -3491,6 +4032,7 @@ async function startLive(){
   stopClear();
 
   const song=curSong,diff=curDiff;
+  order.forEach(idx=>ensureCardMedia(MEM[idx]));
   const cacheKey=song.charts?(song.id+'_'+diff):song.id;
   const tasks=[];
   if(resolveChartPath(song,diff)&&!EXTERNAL_CHARTS[cacheKey])tasks.push(loadExternalChart(song,diff));
