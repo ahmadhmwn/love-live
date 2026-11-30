@@ -1,4 +1,4 @@
-# Love Live!
+# Love Live! Project Sunshine
 
 **Love Live!**-themed web project built with HTML and static assets from Love Live! Project Sunshine Community. This repository contains the interface implementation and a lightweight game system, including a *scout* (card gacha) feature, login, and caching optimization.
 
